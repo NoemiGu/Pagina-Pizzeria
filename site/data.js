@@ -2094,77 +2094,108 @@ window.LANTICA={
    ]
   }
  },
- "promo": {
-  "name": "Promo del mes",
-  "price": 8900,
-  "line": "Pizza de 32 cm con salsa italiana y mozzarella, más un vegetal y una proteína a elección.",
-  "url": "https://lanticapizza.getjusto.com/pedir/f78PdSajHL2AtGNKg/promo-pizza-32",
-  "img": "assets/pizzas/promo.webp",
-  "veg": [
-   "Aceitunas",
-   "Albahaca",
-   "Alcaparras",
-   "Berenjena",
-   "Cebolla",
-   "Champiñón",
-   "Choclo",
-   "Espárragos",
-   "Palmitos",
-   "Pimientos",
-   "Rúcula"
-  ],
-  "prot": [
-   "Anchoa",
-   "Atún",
-   "Carne molida",
-   "Choricillo",
-   "Jamón ahumado",
-   "Panceta",
-   "Pollo",
-   "Salame"
-  ],
-  "extras": [
-   {
-    "name": "Palitos de focaccia",
-    "desc": "Con salsa italiana o BBQ",
-    "price": 2900
-   },
-   {
-    "name": "Palitos de queso",
-    "desc": "Con salsa italiana o BBQ",
-    "price": 2900
-   },
-   {
-    "name": "Panna cotta",
-    "desc": "Postre italiano",
-    "price": 2500
-   },
-   {
-    "name": "Tiramisú",
-    "desc": "Postre italiano",
-    "price": 2500
-   }
-  ]
- },
  "stores": [
   {
-   "name": "L'Antica Express",
-   "address": "Orompello 394, Concepción",
-   "phone": "+56963434931",
-   "hours": [
-    "Lunes a sábado, 12:00 a 22:00",
-    "Domingo, 12:00 a 22:00"
-   ]
-  },
-  {
-   "name": "L'Antica Concepción",
-   "address": "Angol 537, local 1, Concepción",
+   "id": "restaurante",
+   "name": "L'Antica Pizzería Restaurante",
+   "since": "Desde 2009 · Donde todo empezó",
+   "story": "L'Antica nació en Angol 537 con un horno, una mesa de amasado y una idea simple: hacer en Concepción la pizza que se come en Italia, de masa reposada y pocos ingredientes, pero buenos. Con los años la cocina creció y llegaron las pastas, la lasaña y los vinos. Hoy es nuestro salón para sentarse sin apuro, celebrar o almorzar en familia.",
+   "address": "Angol 537, Concepción",
    "phone": "+56412980827",
+   "whatsapp": "",
    "hours": [
     "Lunes a viernes, 12:30 a 23:00"
-   ]
+   ],
+   "reserve": { "days": [1, 2, 3, 4, 5], "from": "12:30", "to": "22:00", "daysText": "de lunes a viernes" }
+  },
+  {
+   "id": "express",
+   "name": "L'Antica Express",
+   "since": "Desde 2018 · La misma masa, más cerca",
+   "story": "Cuando los pedidos empezaron a cruzar la ciudad, abrimos L'Antica Express en Orompello 394. Es un local más pequeño y rápido, con la misma masa y las mismas recetas de la casa, pensado para pasar a buscar tu pedido, comer algo al paso o llevarte una familiar para la once.",
+   "address": "Orompello 394, Concepción",
+   "phone": "+56974938288",
+   "whatsapp": "+56974938288",
+   "hours": [
+    "Lunes a domingo, 12:00 a 22:00"
+   ],
+   "reserve": { "days": [0, 1, 2, 3, 4, 5, 6], "from": "12:00", "to": "21:00", "daysText": "todos los días" }
   }
  ],
+ "promoFamilies": [
+  { "id": "mes", "name": "Promo del mes" },
+  { "id": "compartir", "name": "Para compartir" },
+  { "id": "almuerzo", "name": "Almuerzo" }
+ ],
+ "promos": [
+  {
+   "slug": "promo-pizza-32", "family": "mes", "name": "Promo pizza 32",
+   "line": "Pizza mediana con salsa italiana y mozzarella, más un vegetal y una proteína que eliges tú.",
+   "tags": ["Salsa italiana", "Mozzarella", "1 vegetal", "1 proteína"],
+   "price": 8900, "note": "Mediana, 32 cm",
+   "img": "assets/pizzas/andrea-doria.webp", "props": ["olives", "rosemary"],
+   "url": "https://lanticapizza.getjusto.com/pedir/f78PdSajHL2AtGNKg/promo-pizza-32"
+  },
+  {
+   "slug": "martes-napolitana", "family": "mes", "name": "Martes napolitano", "ejemplo": true,
+   "line": "Todos los martes, dos napolitanas medianas al precio de una y media.",
+   "tags": ["2 pizzas medianas", "Napolitana", "Solo martes"],
+   "price": 19900, "note": "2 medianas, 32 cm",
+   "img": "assets/pizzas/napolitana.webp", "props": ["tomato-one", "basil-a"]
+  },
+  {
+   "slug": "diavola-bebida", "family": "mes", "name": "Diavola y bebida", "ejemplo": true,
+   "line": "La pizza más picante de la carta con una bebida de 1,5 litros para pasarla.",
+   "tags": ["Diavola mediana", "Bebida 1,5 L"],
+   "price": 15900, "note": "Mediana, 32 cm, con bebida",
+   "img": "assets/pizzas/diavola.webp", "props": ["chili", "basil-b"]
+  },
+  {
+   "slug": "duo-familiar", "family": "compartir", "name": "Dúo familiar", "ejemplo": true,
+   "line": "Dos pizzas familiares de la carta, a elección, para la mesa grande.",
+   "tags": ["2 familiares", "A elección", "38 cm"],
+   "price": 36900, "note": "2 familiares, 38 cm",
+   "img": "assets/pizzas/capricciosa.webp", "props": ["olives", "basil-a"]
+  },
+  {
+   "slug": "familiar-focaccia", "family": "compartir", "name": "Familiar y focaccia", "ejemplo": true,
+   "line": "Una familiar a elección con palitos de focaccia y salsa italiana para picar mientras llega.",
+   "tags": ["1 familiar", "Palitos de focaccia", "Salsa italiana"],
+   "price": 24900, "note": "Familiar, 38 cm, con focaccia",
+   "img": "assets/pizzas/tre-formaggio.webp", "props": ["rosemary", "tomato-vine"]
+  },
+  {
+   "slug": "noche-del-mar", "family": "compartir", "name": "Noche del mar", "ejemplo": true,
+   "line": "Frutti di mare familiar con una botella de vino blanco de la casa.",
+   "tags": ["Frutti di mare familiar", "Vino blanco"],
+   "price": 32900, "note": "Familiar, 38 cm, con vino",
+   "img": "assets/pizzas/frutti-di-mare.webp", "props": ["lemon", "basil-c"]
+  },
+  {
+   "slug": "individual-bebida", "family": "almuerzo", "name": "Individual y bebida", "ejemplo": true,
+   "line": "Para el almuerzo de semana: una individual de la carta y una bebida en lata.",
+   "tags": ["1 individual", "Bebida en lata", "Lunes a viernes"],
+   "price": 9900, "note": "Individual, 25 cm, con bebida",
+   "img": "assets/pizzas/prosciutto.webp", "props": ["basil-b", "olives"]
+  },
+  {
+   "slug": "individual-postre", "family": "almuerzo", "name": "Individual y postre", "ejemplo": true,
+   "line": "Una individual a elección y panna cotta o tiramisú para cerrar.",
+   "tags": ["1 individual", "Panna cotta o tiramisú"],
+   "price": 11900, "note": "Individual, 25 cm, con postre",
+   "img": "assets/pizzas/vegetariana.webp", "props": ["tomato-one", "rosemary"]
+  },
+  {
+   "slug": "almuerzo-para-dos", "family": "almuerzo", "name": "Almuerzo para dos", "ejemplo": true,
+   "line": "Dos individuales distintas y dos bebidas, para compartir y probar más de una.",
+   "tags": ["2 individuales", "2 bebidas"],
+   "price": 19900, "note": "2 individuales, 25 cm",
+   "img": "assets/pizzas/siciliana.webp", "props": ["olives", "basil-a"]
+  }
+ ],
+ // Carrito de compras ("Tu pedido" y botones "Añadir al pedido").
+ // false = apagado: la página solo muestra. Cambiar a true para volver a activarlo.
+ "pedidos": false,
  "order": "https://lanticapizza.getjusto.com/pedir",
  "instagram": "https://www.instagram.com/lanticapizzeria/",
  "facebook": "https://www.facebook.com/lanticapizzeria/"

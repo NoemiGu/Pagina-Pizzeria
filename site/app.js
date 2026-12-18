@@ -4,6 +4,9 @@
 (() => {
   "use strict";
   const D = window.LANTICA;
+  // carrito de compras: apagado mientras data.js tenga "pedidos": false
+  const PEDIDOS = D.pedidos !== false;
+  if (!PEDIDOS) document.documentElement.classList.add("sin-pedidos");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -16,6 +19,9 @@
   reduce.addEventListener?.("change", e => { RM = e.matches; });
   const dur = d => (RM ? 0.001 : d);
   const famName = id => D.families.find(f => f.id === id)?.name || "";
+  // the turntable shows promotions; the full menu lives in the carta below
+  const HF = D.promoFamilies, HI = D.promos;
+  const heroFamName = id => HF.find(f => f.id === id)?.name || "";
   const defaultSize = p => (p.sizes["32"] ? "32" : Object.keys(p.sizes)[0]);
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -32,14 +38,14 @@
     const p = (im.decode ? im.decode() : new Promise(r => { im.onload = r; })).catch(() => {});
     imgCache.set(src, p); return p;
   }
-  const familyAssets = fid => D.pizzas.filter(p => p.family === fid && !p.cartaOnly)
+  const familyAssets = fid => HI.filter(p => p.family === fid)
     .flatMap(p => [p.img, ...p.props.map(n => `assets/props/${n}.webp`)]);
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
 
   /* =================================================================
      TURNTABLE
   ================================================================= */
-  const hero = $("#hero"), stage = $("#stage"), board = $("#board"), edge = $("#boardEdge"), dishesLayer = $("#dishes");
+  const hero = $("#promos"), stage = $("#stage"), board = $("#board"), edge = $("#boardEdge"), dishesLayer = $("#dishes");
   const K = 0.74; // ellipse ratio, matches the 32 cm photo shoot (~48° camera)
   const PROP_SLOTS = [
     { ox: 0.5, oy: -0.42, s: 0.3, r: -12 },
@@ -125,7 +131,7 @@
 
   function buildFamily(fid) {
     dishesLayer.innerHTML = "";
-    const list = D.pizzas.filter(p => p.family === fid && !p.cartaOnly);
+    const list = HI.filter(p => p.family === fid);
     SP = 360 / list.length;
     items = list.map((p, i) => {
       const dish = el("div", "dish");
@@ -144,7 +150,7 @@
       return it;
     });
     // ring engraving
-    $("#ringText").textContent = `${famName(fid)}   L'Antica pizza artesana   Concepción   ${famName(fid)}   L'Antica pizza artesana   Concepción   `;
+    $("#ringText").textContent = `${heroFamName(fid)}   L'Antica pizza artesana   Concepción   ${heroFamName(fid)}   L'Antica pizza artesana   Concepción   `;
     buildDots();
   }
 
@@ -156,17 +162,18 @@
     return name.split(" ").map(w => `<span class="w"><span>${escapeHTML(w)}</span></span>`).join("");
   }
   function setText(i, animate = true) {
-    const p = items[i].p, sz = defaultSize(p), target = p.sizes[sz].price;
+    const p = items[i].p, target = p.price;
     $("#idxNow").textContent = String(i + 1).padStart(2, "0");
     $("#idxTotal").textContent = String(items.length).padStart(2, "0");
     gsap.to("#idxBar", { scaleX: (i + 1) / items.length, duration: dur(0.8), ease: "power3.inOut" });
-    const others = Object.keys(p.sizes).filter(s => s !== sz).map(s => s).join(" y ");
     const fill = () => {
       title.innerHTML = titleHTML(p.name);
       title.setAttribute("aria-label", p.name);
       line.textContent = p.line;
-      tags.innerHTML = p.tags.map(t => `<li>${escapeHTML(t)}</li>`).join("");
-      sizeEl.textContent = `${SIZE_NAME[sz]}, ${sz} cm${others ? `. También en ${others} cm` : ""}`;
+      tags.innerHTML = p.tags.map(t => `<li>${escapeHTML(t)}</li>`).join("") + (p.ejemplo ? `<li class="tag--ejemplo">Promo de ejemplo</li>` : "");
+      sizeEl.textContent = p.note;
+      const cta = $("#heroCta");
+      cta.hidden = !PEDIDOS;
     };
     textTl?.kill();
     if (!animate || RM) {
@@ -229,7 +236,7 @@
 
   /* --- families --- */
   const famWrap = $("#families");
-  famWrap.innerHTML = `<span class="families__pill" aria-hidden="true"></span>` + D.families.map((f, i) =>
+  famWrap.innerHTML = `<span class="families__pill" aria-hidden="true"></span>` + HF.map((f, i) =>
     `<button type="button" role="tab" aria-selected="${i === 0}" data-f="${i}"><span>${escapeHTML(f.name)}</span></button>`).join("");
   const famPill = $(".families__pill");
   function placePill(animate) {
@@ -240,7 +247,7 @@
   famWrap.addEventListener("click", e => { const b = e.target.closest("button[data-f]"); if (b) switchFamily(+b.dataset.f); });
   famWrap.addEventListener("keydown", e => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const n = mod(famIdx + (e.key === "ArrowRight" ? 1 : -1), D.families.length);
+    const n = mod(famIdx + (e.key === "ArrowRight" ? 1 : -1), HF.length);
     switchFamily(n); $(`[data-f="${n}"]`, famWrap).focus(); e.preventDefault();
   });
   let switching = false;
@@ -251,7 +258,7 @@
     $$("button[data-f]", famWrap).forEach(b => b.setAttribute("aria-selected", +b.dataset.f === fi ? "true" : "false"));
     placePill(true);
     $(`[data-f="${fi}"]`, famWrap).scrollIntoView?.({ inline: "center", block: "nearest", behavior: RM ? "auto" : "smooth" });
-    const fid = D.families[fi].id;
+    const fid = HF[fi].id;
     const ready = Promise.all(familyAssets(fid).map(loadImg));
     rotTween?.kill(); lagTween?.kill();
     const old = items;
@@ -304,7 +311,7 @@
     if (!d.moved) {
       // tap on the front dish opens it
       const r = G.dishW / 2, fx = G.ax + view.shiftX, fy = G.ay + view.shiftY;
-      if (e && Math.hypot((e.clientX - fx) / r, (e.clientY - fy) / (r * K)) < 1) openDrawer(items[active].p, { fromHero: true });
+      if (e && Math.hypot((e.clientX - fx) / r, (e.clientY - fy) / (r * K)) < 1) heroAction(items[active].p);
       return;
     }
     const degPerPx = SP / (G.mobile ? G.W * 0.6 : G.W * 0.32);
@@ -319,8 +326,9 @@
   window.addEventListener("keydown", e => {
     if (drawerOpen || cartOpen) return;
     if (e.target.closest("input,textarea,select,[role=tablist]")) return;
+    // arrows turn the board only while the promotions fill most of the screen
     const r = hero.getBoundingClientRect();
-    if (r.bottom < window.innerHeight * 0.4) return;
+    if (r.bottom < window.innerHeight * 0.4 || r.top > window.innerHeight * 0.6) return;
     if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
     if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
   });
@@ -330,17 +338,18 @@
   let hintHidden = false;
   function hideHint() { if (hintHidden) return; hintHidden = true; gsap.to(hint, { opacity: 0, duration: 0.4 }); }
 
-  $("#heroCta").addEventListener("click", () => openDrawer(items[active].p, { fromHero: true }));
+  function heroAction(p) {
+    if (!PEDIDOS) return;
+    addToCart({ name: p.name, detail: p.note, unit: p.price, qty: 1, note: "", url: p.url || D.order });
+    toast(`${p.name} quedó en el pedido`);
+  }
+  $("#heroCta").addEventListener("click", () => heroAction(items[active].p));
 
   /* --- ticker only while hero is visible --- */
   let heroVisible = true;
   new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }, { threshold: 0 }).observe(hero);
   gsap.ticker.add(() => { if (heroVisible) render(); });
 
-  /* promo */
-  const promo = $("#promo");
-  promo.innerHTML = `<b>${escapeHTML(D.promo.name)}</b>${escapeHTML(D.promo.line)} <span class="price">${fmt(D.promo.price)}</span>`;
-  promo.href = "#promo-mes";
 
   /* =================================================================
      DRAWER
@@ -446,7 +455,7 @@
   try { cart = JSON.parse(localStorage.getItem("lantica-cart") || "[]"); } catch { cart = []; }
   let cartOpen = false;
   function saveCart() { try { localStorage.setItem("lantica-cart", JSON.stringify(cart)); } catch {} }
-  function addToCart(item) { cart.push(item); saveCart(); renderCart(true); }
+  function addToCart(item) { if (!PEDIDOS) return; cart.push(item); saveCart(); renderCart(true); }
   function renderCart(bump) {
     const n = cart.reduce((a, b) => a + b.qty, 0);
     $("#cartCount").textContent = n;
@@ -484,51 +493,6 @@
       .fromTo(toastEl, { yPercent: 140, opacity: 0 }, { yPercent: 0, opacity: 1, duration: dur(0.5), ease: "power3.out" })
       .to(toastEl, { yPercent: 140, opacity: 0, duration: dur(0.4), ease: "power2.in" }, "+=2.4");
   }
-
-  /* =================================================================
-     PROMO DEL MES (1 vegetal + 1 proteína, extras opcionales)
-  ================================================================= */
-  (() => {
-    const P = D.promo;
-    const chip = (name, group, type, price) =>
-      `<label class="pchip"><input type="${type}" name="${group}" value="${escapeHTML(name)}" data-price="${price || 0}"><span>${escapeHTML(name)}${price ? ` <i>+${fmt(price)}</i>` : ""}</span></label>`;
-    $("#promoVeg").innerHTML = P.veg.map(n => chip(n, "pveg", "radio")).join("");
-    $("#promoProt").innerHTML = P.prot.map(n => chip(n, "pprot", "radio")).join("");
-    $("#promoExtra").innerHTML = P.extras.map(x => chip(x.name, "pext", "checkbox", x.price)).join("");
-    $("#promoPrice").textContent = fmt(P.price);
-    const band = $("#promo-mes"), msg = $("#promoMsg");
-    const state = { v: P.price };
-    const picked = n => band.querySelector(`input[name="${n}"]:checked`);
-    function total() {
-      const sum = P.price + $$('input[name="pext"]:checked', band).reduce((a, i) => a + +i.dataset.price, 0);
-      gsap.to(state, { v: sum, duration: dur(0.45), ease: "power2.out", onUpdate: () => { $("#promoTotal").textContent = fmt(Math.round(state.v / 10) * 10); } });
-      return sum;
-    }
-    band.addEventListener("change", () => { msg.textContent = ""; total(); });
-    $("#promoAdd").addEventListener("click", () => {
-      const v = picked("pveg"), pr = picked("pprot");
-      if (!v || !pr) {
-        msg.textContent = !v && !pr ? "Elige un vegetal y una proteína." : !v ? "Te falta elegir el vegetal." : "Te falta elegir la proteína.";
-        band.querySelector(!v ? 'input[name="pveg"]' : 'input[name="pprot"]').focus({ preventScroll: true });
-        if (!RM) gsap.fromTo(!v ? "#promoVeg" : "#promoProt", { x: -6 }, { x: 0, duration: 0.5, ease: "elastic.out(1,.3)" });
-        return;
-      }
-      const extras = $$('input[name="pext"]:checked', band).map(i => i.value);
-      addToCart({ name: "Promo pizza 32 cm", detail: `${v.value} y ${pr.value}${extras.length ? `. Con ${extras.join(", ").toLowerCase()}` : ""}`, unit: total(), qty: 1, note: "", url: P.url });
-      toast(`Promo con ${v.value.toLowerCase()} y ${pr.value.toLowerCase()} añadida al pedido`);
-      msg.textContent = "";
-    });
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      // the pizza rolls onto the band once, then drifts slightly with scroll
-      gsap.timeline({ scrollTrigger: { trigger: band, start: "top 80%" } })
-        .from("#promoPizza", { xPercent: 40, rotate: 70, opacity: 0, duration: 1.3, ease: "power4.out" })
-        .from(".promo-band__shadow", { opacity: 0, scale: 0.7, duration: 1.1, ease: "power3.out" }, 0.1)
-        .from(".promo-band__prop", { y: -60, opacity: 0, rotate: -20, duration: 0.9, ease: "back.out(1.5)", stagger: 0.12 }, 0.45)
-        .from("#promoPrice", { yPercent: 40, opacity: 0, duration: 0.9, ease: "power4.out" }, 0.3)
-        .from(".pgroup, .promo-band__cta", { y: 18, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.08 }, 0.5);
-      gsap.to(".promo-band__art", { yPercent: -5, ease: "none", scrollTrigger: { trigger: band, start: "top bottom", end: "bottom top", scrub: true } });
-    });
-  })();
 
   /* =================================================================
      STORY: one recipe, three sizes (pinned scrub)
@@ -671,7 +635,7 @@
       groupsWrap.innerHTML = cfg.groups.map((g, gi) => {
         const single = g.max === 1;
         const rule = g.name === "Base" ? "Elige una" : g.max && g.max > 1 ? `Hasta ${g.max}` : g.name === "Doble masa" ? "Opcional" : "Sin límite";
-        return `<fieldset class="agroup" data-g="${gi}"><legend>${escapeHTML(g.name)} <small>${rule}${g.note ? `. ${escapeHTML(g.note)}` : ""}</small></legend><div class="chips">
+        return `<fieldset class="agroup" data-g="${gi}"><legend>${escapeHTML(g.name)} <small>${rule}${g.note && PEDIDOS ? `. ${escapeHTML(g.note)}` : ""}</small></legend><div class="chips">
           ${g.options.map(o => `<label class="chip"><input type="${single && g.name === "Base" ? "radio" : "checkbox"}" name="g${gi}" value="${escapeHTML(o.name)}" data-price="${o.price}" ${isChosen(o.name) || (g.name === "Base" && !hasBase(g) && o === g.options[0]) ? "checked" : ""}><span>${escapeHTML(o.name)}${o.price ? ` <i>+${fmt(o.price)}</i>` : ""}</span></label>`).join("")}
         </div><p class="agroup__msg" aria-live="polite"></p></fieldset>`;
       }).join("");
@@ -860,22 +824,67 @@
   /* =================================================================
      LOCALES + FORM
   ================================================================= */
+  const phoneText = ph => ph.replace(/^\+56(9|41)(\d{3,4})(\d{4})$/, "+56 $1 $2 $3");
   $("#stores").innerHTML = D.stores.map(s => `<article class="store fade">
-      <h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.address)}</p>
-      <ul>${s.hours.map(h => `<li>${escapeHTML(h)}</li>`).join("")}</ul>
+      <p class="store__since">${escapeHTML(s.since)}</p>
+      <h3>${escapeHTML(s.name)}</h3>
+      <p class="store__story">${escapeHTML(s.story)}</p>
+      <dl class="store__facts">
+        <div><dt>Dirección</dt><dd>${escapeHTML(s.address)}</dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:${s.phone}">${phoneText(s.phone)}</a></dd></div>
+        <div><dt>Horario</dt><dd>${s.hours.map(escapeHTML).join("<br>")}</dd></div>
+      </dl>
       <div class="store__links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + ", Chile")}" target="_blank" rel="noopener">Cómo llegar</a>
-      <a href="tel:${s.phone}">Llamar al ${s.phone.replace(/^\+56(9|41)(\d{3,4})(\d{4})$/, "+56 $1 $2 $3")}</a></div></article>`).join("");
-  $("#footLinks").innerHTML = `<a href="${D.order}" target="_blank" rel="noopener">Pedir en línea</a><a href="${D.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${D.facebook}" target="_blank" rel="noopener">Facebook</a>`;
-  $("#eventForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = e.target, err = $("#eventError");
-    const miss = ["nombre", "telefono", "fecha", "personas"].filter(n => !f[n].value.trim());
-    if (miss.length) { err.textContent = "Completa nombre, teléfono, fecha y número de personas para enviar."; f[miss[0]].focus(); return; }
-    err.textContent = "";
-    const msg = `Hola L'Antica, soy ${f.nombre.value.trim()}. Quiero cotizar un pedido para ${f.personas.value} personas el ${f.fecha.value}.${f.detalle.value.trim() ? " " + f.detalle.value.trim() : ""} Mi teléfono: ${f.telefono.value.trim()}.`;
-    const phone = D.stores[0].phone.replace(/\D/g, "");
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  });
+      ${s.whatsapp ? `<a href="https://wa.me/${s.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+      <a href="#reservas" data-reserve="${s.id}">Reservar aquí</a></div></article>`).join("");
+  $("#footLinks").innerHTML = `${PEDIDOS ? `<a href="${D.order}" target="_blank" rel="noopener">Pedir en línea</a>` : ""}<a href="${D.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${D.facebook}" target="_blank" rel="noopener">Facebook</a>`;
+
+  /* --- reservas: table booking, sent to the chosen local --- */
+  (() => {
+    const f = $("#reservaForm"), err = $("#reservaError"), hint = $("#reservaHint"), send = $("#reservaSend");
+    const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    $("#reservaLocal").insertAdjacentHTML("beforeend", D.stores.map((s, i) =>
+      `<label><input type="radio" name="local" value="${s.id}" ${i === 0 ? "checked" : ""}><span><b>${escapeHTML(s.name)}</b><i>${escapeHTML(s.address)}</i></span></label>`).join(""));
+    const pad = n => String(n).padStart(2, "0");
+    const t = new Date();
+    f.fecha.min = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+    const store = () => D.stores.find(s => s.id === f.local.value);
+    function sync() {
+      const s = store(), r = s.reserve;
+      f.hora.min = r.from; f.hora.max = r.to;
+      hint.textContent = `Reservas ${r.daysText}, de ${r.from} a ${r.to} horas.`;
+      send.textContent = s.whatsapp ? "Reservar por WhatsApp" : `Llamar al ${phoneText(s.phone)}`;
+      err.textContent = "";
+    }
+    f.addEventListener("change", e => { if (e.target.name === "local") sync(); });
+    sync();
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-reserve]"); if (!a) return;
+      const r = f.querySelector(`input[name="local"][value="${a.dataset.reserve}"]`);
+      if (r) { r.checked = true; sync(); }
+    });
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const s = store(), r = s.reserve;
+      const miss = ["nombre", "telefono", "fecha", "hora", "personas"].filter(n => !f[n].value.trim());
+      if (miss.length) { err.textContent = "Completa nombre, teléfono, fecha, hora y número de personas."; f[miss[0]].focus(); return; }
+      const [y, m, d] = f.fecha.value.split("-").map(Number), day = new Date(y, m - 1, d);
+      if (f.fecha.value < f.fecha.min) { err.textContent = "Elige una fecha desde hoy en adelante."; f.fecha.focus(); return; }
+      if (!r.days.includes(day.getDay())) { err.textContent = `${s.name} recibe reservas ${r.daysText}. El ${DAYS[day.getDay()]} está cerrado.`; f.fecha.focus(); return; }
+      if (f.hora.value < r.from || f.hora.value > r.to) { err.textContent = `En ${s.name} reservamos entre ${r.from} y ${r.to} horas.`; f.hora.focus(); return; }
+      const n = +f.personas.value;
+      if (!(n >= 1 && n <= 40)) { err.textContent = "Indica entre 1 y 40 personas. Para grupos más grandes, llámanos."; f.personas.focus(); return; }
+      err.textContent = "";
+      const fecha = `${DAYS[day.getDay()]} ${d}/${m}/${y}`;
+      if (s.whatsapp) {
+        const msg = `Hola ${s.name}, soy ${f.nombre.value.trim()}. Quiero reservar una mesa para ${n} ${n === 1 ? "persona" : "personas"} el ${fecha} a las ${f.hora.value}.${f.detalle.value.trim() ? " " + f.detalle.value.trim() + "." : ""} Mi teléfono: ${f.telefono.value.trim()}.`;
+        window.open(`https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      } else {
+        hint.textContent = `Llama y pide tu mesa para ${n} el ${fecha} a las ${f.hora.value}.`;
+        window.location.href = `tel:${s.phone}`;
+      }
+    });
+  })();
 
   /* =================================================================
      SCROLL REVEALS (section heads only — one gesture per section)
@@ -895,31 +904,50 @@
   });
 
   /* =================================================================
+     PRESENTACIÓN: the board and the house pizza arrive, then drift with scroll
+  ================================================================= */
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.timeline({ delay: 0.1 })
+      .from(".intro__board", { rotate: -40, scale: 0.9, opacity: 0, duration: 1.8, ease: "power3.out" }, 0)
+      .from(".intro__pizza", { y: -60, rotate: -25, opacity: 0, duration: 1.4, ease: "power3.out" }, 0.3)
+      .from(".intro__shadow", { opacity: 0, duration: 1.2 }, 0.5)
+      .from(".intro__prop", { y: -40, opacity: 0, rotate: -15, duration: 1, ease: "back.out(1.6)", stagger: 0.12 }, 0.8)
+      .from(".intro__copy > *", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.08 }, 0.4);
+    gsap.to(".intro__art", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".intro", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".intro__pizza", { rotate: 25, ease: "none", scrollTrigger: { trigger: ".intro", start: "top top", end: "bottom top", scrub: true } });
+  });
+
+  /* =================================================================
      INIT
   ================================================================= */
   async function init() {
-    const first = D.families[0].id;
+    const first = HF[0].id;
     buildFamily(first);
     geometry();
     placePill(false);
     renderCart(false);
     active = 0; markDots(); setText(0, false);
     await Promise.all(familyAssets(first).map(loadImg));
-    // opening: the board settles in and the first dish arrives with a quarter turn
+    // the board settles in and the first dish arrives with a quarter turn when the promotions scroll into view
     if (!RM) {
       items.forEach(it => { it.vis = 0; it.sc = 1.08; it.lift = -30; });
       T.board = -60; T.t = SP; T.lag = SP;
-      gsap.timeline()
-        .from(board, { opacity: 0, duration: 1.2, ease: "power2.out" }, 0)
-        .from(edge, { opacity: 0, duration: 1.2 }, 0)
+      const parts = [line, buy, ".hero__index", ".hero__controls", "#families", ".hero__kicker"];
+      gsap.set([title, tags, ...parts], { opacity: 0 });
+      const arrive = () => gsap.timeline()
         .to(T, { board: 0, duration: 2.2, ease: "power3.out" }, 0)
         .to(T, { t: 0, duration: 1.9, ease: "power3.out" }, 0.15)
         .to(T, { lag: 0, duration: 2.3, ease: "power3.out" }, 0.25)
         .to(items, { vis: 1, sc: 1, lift: 0, duration: 1.1, ease: "power3.out", stagger: 0.1 }, 0.3)
+        .set([title, tags], { opacity: 1 }, 0.6)
         .from($$(".w > span", title), { yPercent: 110, duration: 1, ease: "power4.out", stagger: 0.08 }, 0.6)
-        .from([line, $$("li", tags), buy, ".hero__index", ".hero__controls", "#families"].flat(), { opacity: 0, y: 14, duration: 0.8, ease: "power3.out", stagger: 0.05 }, 0.8);
+        .from($$("li", tags), { opacity: 0, y: 10, duration: 0.6, ease: "power3.out", stagger: 0.05 }, 0.8)
+        .fromTo(parts, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.05 }, 0.4);
+      ScrollTrigger.create({ trigger: hero, start: "top 70%", once: true, onEnter: arrive });
     }
-    idle(() => D.families.slice(1).forEach(f => familyAssets(f.id).forEach(loadImg)));
+    // triggers were created out of page order (the pinned sizes section sits mid-page): recompute in page order
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
+    idle(() => HF.slice(1).forEach(f => familyAssets(f.id).forEach(loadImg)));
   }
   let rz;
   window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { geometry(); placePill(false); ScrollTrigger.refresh(); }, 120); });
