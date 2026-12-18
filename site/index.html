@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Antica · Pizza artesana en Concepción</title>
+<meta name="description" content="Pizzas artesanales de masa reposada, trabajadas a mano y horneadas. 23 recetas en tres tamaños. Pide en línea o visítanos en Concepción.">
+<meta name="theme-color" content="#191410">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/board.webp">
+<link rel="preload" as="image" href="assets/pizzas/lantica.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#carta">Saltar a la carta</a>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="L'Antica, inicio"><img src="assets/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241"></a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#carta">La carta</a>
+    <a href="#arma">Arma tu pizza</a>
+    <a href="#locales">Locales</a>
+  </nav>
+  <button class="nav__order" id="openCart" type="button" aria-haspopup="dialog">
+    <span>Tu pedido</span><span class="nav__count" id="cartCount" aria-live="polite">0</span>
+  </button>
+</header>
+
+<main id="top">
+  <!-- ============ HERO / TURNTABLE ============ -->
+  <section class="hero" id="hero" aria-label="Pizzas destacadas">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage__edge" id="boardEdge"></div>
+      <div class="stage__board" id="board">
+        <img src="assets/board.webp" alt="" draggable="false">
+        <svg class="stage__ring" viewBox="0 0 1000 1000">
+          <defs><path id="ringPath" d="M500,500 m-438,0 a438,438 0 1,1 876,0 a438,438 0 1,1 -876,0"/></defs>
+          <circle cx="500" cy="500" r="462" fill="none" stroke="rgba(25,20,16,.55)" stroke-width="2"/>
+          <circle cx="500" cy="500" r="414" fill="none" stroke="rgba(25,20,16,.35)" stroke-width="1.2"/>
+          <text><textPath href="#ringPath" id="ringText" textLength="2740" lengthAdjust="spacing"></textPath></text>
+        </svg>
+      </div>
+      <div class="stage__dishes" id="dishes"></div>
+      <div class="stage__light"></div>
+    </div>
+
+    <div class="hero__ui">
+      <div class="families" role="tablist" aria-label="Familias de pizzas" id="families"></div>
+
+      <div class="hero__info" id="heroInfo">
+        <p class="hero__index"><span id="idxNow">01</span><span class="hero__index-line"><i id="idxBar"></i></span><span id="idxTotal">04</span></p>
+        <h1 class="hero__title" id="heroTitle" aria-live="polite"></h1>
+        <p class="hero__line" id="heroLine"></p>
+        <ul class="tags" id="heroTags"></ul>
+        <div class="hero__buy" id="heroBuy">
+          <p class="hero__price"><span class="price" id="heroPrice">$0</span><span class="hero__size" id="heroSize">Mediana, 32 cm</span></p>
+          <button class="btn btn--fire" id="heroCta" type="button">Ver y pedir</button>
+        </div>
+      </div>
+
+      <div class="hero__controls">
+        <button class="round" id="prev" type="button" aria-label="Pizza anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <ol class="dots" id="dots" aria-label="Pizzas de esta familia"></ol>
+        <button class="round" id="next" type="button" aria-label="Pizza siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="hero__hint" id="hint">Arrastra la tabla para girarla</p>
+    </div>
+
+    <a class="promo" id="promo" href="#promo-mes"></a>
+  </section>
+
+  <!-- ============ PROMO DEL MES ============ -->
+  <section class="promo-band" id="promo-mes" aria-labelledby="promoTitle">
+    <div class="promo-band__art" aria-hidden="true">
+      <div class="promo-band__shadow"></div>
+      <img class="promo-band__pizza" id="promoPizza" src="assets/pizzas/promo.webp" alt="" loading="lazy">
+      <img class="promo-band__prop promo-band__prop--a" src="assets/props/basil-a.webp" alt="" loading="lazy">
+      <img class="promo-band__prop promo-band__prop--b" src="assets/props/tomato-vine.webp" alt="" loading="lazy">
+    </div>
+    <div class="promo-band__copy">
+      <p class="promo-band__kicker">Promo del mes</p>
+      <h2 class="promo-band__title" id="promoTitle">Tu pizza de 32 cm con dos ingredientes</h2>
+      <p class="promo-band__price"><span class="price" id="promoPrice">$8.900</span></p>
+      <p class="promo-band__line">Salsa italiana y mozzarella, más un vegetal y una proteína que eliges tú.</p>
+    </div>
+    <div class="promo-band__pick">
+      <fieldset class="pgroup"><legend>1. Elige un vegetal</legend><div class="pchips" id="promoVeg"></div></fieldset>
+      <fieldset class="pgroup"><legend>2. Elige una proteína</legend><div class="pchips" id="promoProt"></div></fieldset>
+      <fieldset class="pgroup"><legend>3. Agrega si quieres</legend><div class="pchips pchips--extra" id="promoExtra"></div></fieldset>
+      <div class="promo-band__cta">
+        <button class="btn btn--ink" id="promoAdd" type="button">Añadir promo al pedido <span class="price" id="promoTotal">$8.900</span></button>
+        <p class="promo-band__msg" id="promoMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="historia">
+    <div class="story__pin" id="storyPin">
+      <div class="story__text">
+        <h2 class="display reveal">Una receta,<br>tres tamaños.</h2>
+        <p class="story__lead fade">Masas reposadas, trabajadas con instrumentos artesanos y horneadas. Así trabaja L'Antica cada pizza de la carta, desde la individual hasta la familiar.</p>
+        <dl class="stats">
+          <div><dt>recetas de pizza</dt><dd data-count="23">0</dd></div>
+          <div><dt>tamaños por receta</dt><dd data-count="3">0</dd></div>
+          <div><dt>locales en Concepción</dt><dd data-count="2">0</dd></div>
+        </dl>
+      </div>
+      <div class="story__sizes" aria-hidden="true">
+        <div class="sizes__rings">
+          <span class="ring ring--38"></span><span class="ring ring--32"></span><span class="ring ring--25"></span>
+        </div>
+        <img class="sizes__pizza" id="sizesPizza" src="assets/pizzas/lantica.webp" alt="" loading="lazy">
+        <img class="sizes__prop sizes__prop--a" src="assets/props/basil-a.webp" alt="" loading="lazy">
+        <img class="sizes__prop sizes__prop--b" src="assets/props/tomato-vine.webp" alt="" loading="lazy">
+      </div>
+      <ol class="sizes__legend" id="sizesLegend">
+        <li data-s="25"><b>25 cm</b><span>Individual</span><em></em></li>
+        <li data-s="32"><b>32 cm</b><span>Mediana</span><em></em></li>
+        <li data-s="38"><b>38 cm</b><span>Familiar</span><em></em></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CARTA ============ -->
+  <section class="carta" id="carta" aria-labelledby="cartaTitle">
+    <header class="section-head">
+      <h2 class="display reveal" id="cartaTitle">La carta completa</h2>
+      <p class="fade">Cada receta en sus tres tamaños. Toca una pizza para ver el detalle y agregarla a tu pedido.</p>
+    </header>
+    <div class="filter" role="tablist" aria-label="Filtrar pizzas" id="cartaFilter"></div>
+    <div class="index">
+      <div class="index__head" aria-hidden="true">
+        <span>Pizza</span><span class="index__ing-h">Ingredientes</span>
+        <span>25 cm</span><span>32 cm</span><span>38 cm</span>
+      </div>
+      <div id="indexRows"></div>
+    </div>
+    <img class="index__float" id="indexFloat" alt="" aria-hidden="true">
+
+    <div class="more">
+      <div class="more__tabs" role="tablist" aria-label="Más de la carta" id="moreTabs"></div>
+      <div class="more__panel" id="morePanel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- ============ ARMA TU PIZZA ============ -->
+  <section class="arma" id="arma" aria-labelledby="armaTitle">
+    <header class="section-head">
+      <h2 class="display reveal" id="armaTitle">Arma tu pizza</h2>
+      <p class="fade">Elige el tamaño y la base, y suma los ingredientes que quieras. El precio se actualiza a medida que eliges.</p>
+    </header>
+    <div class="arma__grid">
+      <div class="arma__visual" aria-hidden="true">
+        <div class="arma__board" id="armaBoard"><div class="arma__edge"></div><div class="arma__disc"><div class="arma__spin" id="armaDisc"><img src="assets/board.webp" alt="" loading="lazy"></div></div></div>
+        <div class="arma__pizza" id="armaPizza">
+          <div class="arma__lift" id="armaLift">
+            <img class="alayer" data-layer="L_dough" src="assets/arma/L_dough.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_dough_double" src="assets/arma/L_dough_double.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_sauce_tomato" src="assets/arma/L_sauce_tomato.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_sauce_cream" src="assets/arma/L_sauce_cream.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_cheese" src="assets/arma/L_cheese.webp" alt="" decoding="async">
+            <div class="arma__tops" id="armaTops"></div>
+          </div>
+        </div>
+      </div>
+      <div class="arma__form">
+        <fieldset class="sizes" id="armaSizes"><legend>Tamaño</legend></fieldset>
+        <div id="armaGroups"></div>
+      </div>
+    </div>
+    <div class="arma__bar" id="armaBar">
+      <p><span id="armaSummary">Mediana, 32 cm</span><span class="price" id="armaTotal">$9.500</span></p>
+      <button class="btn btn--fire" id="armaAdd" type="button">Añadir al pedido</button>
+    </div>
+  </section>
+
+  <!-- ============ LOCALES + FORM ============ -->
+  <section class="locales" id="locales" aria-labelledby="localesTitle">
+    <header class="section-head">
+      <h2 class="display reveal" id="localesTitle">Dos locales en Concepción</h2>
+    </header>
+    <div class="locales__grid" id="stores"></div>
+
+    <form class="event" id="eventForm" novalidate>
+      <div class="event__intro">
+        <h3>¿Pedido para un grupo?</h3>
+        <p>Cuéntanos cuántas personas son y para cuándo. Te respondemos por WhatsApp para coordinar.</p>
+      </div>
+      <div class="event__fields">
+        <label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label class="field"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="field"><span>Fecha</span><input name="fecha" type="date" required></label>
+        <label class="field"><span>Personas</span><input name="personas" type="number" min="2" max="200" inputmode="numeric" required></label>
+        <label class="field field--wide"><span>Detalle (opcional)</span><textarea name="detalle" rows="2"></textarea></label>
+        <p class="event__error" id="eventError" role="alert"></p>
+        <button class="btn btn--fire" type="submit">Enviar por WhatsApp</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="assets/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241" loading="lazy">
+  <p>Pizza artesana en Concepción, Chile.</p>
+  <nav aria-label="Redes y pedidos" id="footLinks"></nav>
+</footer>
+
+<!-- ============ DRAWER ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="drawer__grip" id="drawerGrip" aria-hidden="true"></div>
+  <button class="drawer__close round" id="dClose" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="drawer__body">
+    <img class="drawer__img" id="dImg" alt="">
+    <p class="drawer__family" id="dFamily"></p>
+    <h2 class="drawer__title" id="dTitle"></h2>
+    <p class="drawer__line" id="dLine"></p>
+    <h3 class="drawer__h">Ingredientes</h3>
+    <ul class="tags" id="dTags"></ul>
+    <h3 class="drawer__h">Contiene</h3>
+    <ul class="tags tags--quiet" id="dAllergens"></ul>
+    <fieldset class="seg" id="dSizes"><legend class="drawer__h">Tamaño</legend></fieldset>
+    <label class="drawer__h" for="dNote">Instrucciones para la cocina</label>
+    <textarea class="note" id="dNote" rows="2" placeholder="Por ejemplo: sin cebolla, bien cocida"></textarea>
+    <div class="qty" aria-label="Cantidad">
+      <button type="button" class="round" id="qMinus" aria-label="Quitar una">−</button>
+      <output id="qVal">1</output>
+      <button type="button" class="round" id="qPlus" aria-label="Agregar una">+</button>
+    </div>
+  </div>
+  <div class="drawer__foot">
+    <button class="btn btn--fire btn--block" id="dAdd" type="button">Añadir al pedido <span class="price" id="dPrice"></span></button>
+  </div>
+</aside>
+
+<!-- ============ CART ============ -->
+<aside class="drawer drawer--cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <button class="drawer__close round" id="cClose" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="drawer__body">
+    <h2 class="drawer__title" id="cTitle">Tu pedido</h2>
+    <ul class="cart" id="cartList"></ul>
+    <p class="cart__empty" id="cartEmpty">Aún no agregas nada. Gira la tabla o revisa la carta para elegir tu pizza.</p>
+  </div>
+  <div class="drawer__foot">
+    <p class="cart__total"><span>Total</span><span class="price" id="cartTotal">$0</span></p>
+    <a class="btn btn--fire btn--block" id="cartGo" target="_blank" rel="noopener">Continuar en Justo</a>
+    <p class="cart__note">El pago, el despacho o el retiro se completan en la tienda en línea de L'Antica.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
