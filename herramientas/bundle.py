@@ -26,11 +26,15 @@ def jsref(js):  # every literal asset path in JS becomes a lookup, so each image
         if not os.path.exists(os.path.join(SITE, path)): return m.group(0)
         dyn[path] = uri(path); return '__A(%s%s%s)' % (q, path, q)
     return re.sub(r'(["\'])(' + ASSET_RE + r')\1', f, js)
-for folder in ('props', 'arma'):
+for folder in ('props', 'arma', 'hero/m'):
     for f in os.listdir(os.path.join(SITE, 'assets', folder)):
         dyn['assets/%s/%s' % (folder, f)] = uri('assets/%s/%s' % (folder, f))
-app = re.sub(r'`(assets/(?:props|arma)/[^`]*)`', r'__A(`\1`)', app)
+app = re.sub(r'`(assets/(?:props|arma|hero)/[^`]*)`', r'__A(`\1`)', app)
 assert '__A(`assets/arma/T_${k}.webp`)' in app, 'dynamic arma path not rewritten'
+# the single file carries only the light hero sequence (640 px, one frame in two)
+hero_set = 'const SET = innerWidth <= 900 ? "m" : "d"'
+assert hero_set in app, 'hero sequence selector not found'
+app = app.replace(hero_set, 'const SET = "m"')
 app = jsref(app)
 data = jsref(data)
 lookup_fn = lambda: 'window.__AS=%s;window.__A=function(p){return window.__AS[p]||p};' % json.dumps(dyn)

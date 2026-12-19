@@ -1243,28 +1243,6 @@ window.LANTICA={
    "title": "Para beber",
    "groups": [
     {
-     "title": "Bebidas",
-     "note": "Coca Cola, Fanta, Sprite, versiones zero y light, jugo Andina naranja y agua mineral.",
-     "items": [
-      {
-       "id": "qPrscp2tHRF8o8uY7",
-       "name": "Bebida 1.5l",
-       "desc": "",
-       "price": 3000,
-       "url": "https://lanticapizza.getjusto.com/pedir/qPrscp2tHRF8o8uY7/bebida-15l",
-       "img": "assets/carta/p-qPrscp2tHRF8o8uY7.webp"
-      },
-      {
-       "id": "3GbwcBtK3JyxHDynR",
-       "name": "Bebida 350cc",
-       "desc": "",
-       "price": 1900,
-       "url": "https://lanticapizza.getjusto.com/pedir/3GbwcBtK3JyxHDynR/bebida-350cc",
-       "img": "assets/carta/p-3GbwcBtK3JyxHDynR.webp"
-      }
-     ]
-    },
-    {
      "title": "Cerveza artesanal Fuzz",
      "items": [
       {
@@ -1318,35 +1296,6 @@ window.LANTICA={
      ]
     },
     {
-     "title": "Vinos blancos",
-     "items": [
-      {
-       "id": "CmFdLnP8JJcAcZRg6",
-       "name": "Quelhue Tierra Roja",
-       "desc": "Moscatel de Alejandria · 12°",
-       "price": 9600,
-       "url": "https://lanticapizza.getjusto.com/pedir/CmFdLnP8JJcAcZRg6/quelhue-tierra-roja",
-       "img": "assets/carta/p-CmFdLnP8JJcAcZRg6.webp"
-      },
-      {
-       "id": "2sh6ZMZnL2hJNoaGE",
-       "name": "Quelhue Tierra Roja",
-       "desc": "Semillon · 12.3°",
-       "price": 9600,
-       "url": "https://lanticapizza.getjusto.com/pedir/2sh6ZMZnL2hJNoaGE/quelhue-tierra-roja",
-       "img": "assets/carta/p-2sh6ZMZnL2hJNoaGE.webp"
-      },
-      {
-       "id": "rXce2DjaaZCxLfh2w",
-       "name": "Rupanantu",
-       "desc": "Moscatel de Alejandria cosecha tardia · 12°",
-       "price": 9600,
-       "url": "https://lanticapizza.getjusto.com/pedir/rXce2DjaaZCxLfh2w/rupanantu",
-       "img": "assets/carta/p-rXce2DjaaZCxLfh2w.webp"
-      }
-     ]
-    },
-    {
      "title": "Vinos tintos",
      "items": [
       {
@@ -1396,6 +1345,58 @@ window.LANTICA={
        "price": 11900,
        "url": "https://lanticapizza.getjusto.com/pedir/WmhusWCQqQFQM7DWb/santa-ema-gr",
        "img": "assets/carta/p-WmhusWCQqQFQM7DWb.webp"
+      }
+     ]
+    },
+    {
+     "title": "Vinos blancos",
+     "items": [
+      {
+       "id": "CmFdLnP8JJcAcZRg6",
+       "name": "Quelhue Tierra Roja",
+       "desc": "Moscatel de Alejandria · 12°",
+       "price": 9600,
+       "url": "https://lanticapizza.getjusto.com/pedir/CmFdLnP8JJcAcZRg6/quelhue-tierra-roja",
+       "img": "assets/carta/p-CmFdLnP8JJcAcZRg6.webp"
+      },
+      {
+       "id": "2sh6ZMZnL2hJNoaGE",
+       "name": "Quelhue Tierra Roja",
+       "desc": "Semillon · 12.3°",
+       "price": 9600,
+       "url": "https://lanticapizza.getjusto.com/pedir/2sh6ZMZnL2hJNoaGE/quelhue-tierra-roja",
+       "img": "assets/carta/p-2sh6ZMZnL2hJNoaGE.webp"
+      },
+      {
+       "id": "rXce2DjaaZCxLfh2w",
+       "name": "Rupanantu",
+       "desc": "Moscatel de Alejandria cosecha tardia · 12°",
+       "price": 9600,
+       "url": "https://lanticapizza.getjusto.com/pedir/rXce2DjaaZCxLfh2w/rupanantu",
+       "img": "assets/carta/p-rXce2DjaaZCxLfh2w.webp"
+      }
+     ]
+    },
+    {
+     "title": "Bebidas",
+     "wide": true,
+     "note": "Coca Cola, Fanta, Sprite, versiones zero y light, jugo Andina naranja y agua mineral.",
+     "items": [
+      {
+       "id": "qPrscp2tHRF8o8uY7",
+       "name": "Bebida 1.5l",
+       "desc": "",
+       "price": 3000,
+       "url": "https://lanticapizza.getjusto.com/pedir/qPrscp2tHRF8o8uY7/bebida-15l",
+       "img": "assets/carta/p-qPrscp2tHRF8o8uY7.webp"
+      },
+      {
+       "id": "3GbwcBtK3JyxHDynR",
+       "name": "Bebida 350cc",
+       "desc": "",
+       "price": 1900,
+       "url": "https://lanticapizza.getjusto.com/pedir/3GbwcBtK3JyxHDynR/bebida-350cc",
+       "img": "assets/carta/p-3GbwcBtK3JyxHDynR.webp"
       }
      ]
     }
@@ -2101,6 +2102,7 @@ window.LANTICA={
    "since": "Desde 2009 · Donde todo empezó",
    "story": "L'Antica nació en Angol 537 con un horno, una mesa de amasado y una idea simple: hacer en Concepción la pizza que se come en Italia, de masa reposada y pocos ingredientes, pero buenos. Con los años la cocina creció y llegaron las pastas, la lasaña y los vinos. Hoy es nuestro salón para sentarse sin apuro, celebrar o almorzar en familia.",
    "address": "Angol 537, Concepción",
+   "photo": "assets/locales/angol.webp",
    "phone": "+56412980827",
    "whatsapp": "",
    "hours": [
@@ -2114,6 +2116,7 @@ window.LANTICA={
    "since": "Desde 2018 · La misma masa, más cerca",
    "story": "Cuando los pedidos empezaron a cruzar la ciudad, abrimos L'Antica Express en Orompello 394. Es un local más pequeño y rápido, con la misma masa y las mismas recetas de la casa, pensado para pasar a buscar tu pedido, comer algo al paso o llevarte una familiar para la once.",
    "address": "Orompello 394, Concepción",
+   "photo": "assets/locales/orompello.webp",
    "phone": "+56974938288",
    "whatsapp": "+56974938288",
    "hours": [

@@ -602,11 +602,14 @@
   function renderMore(i, animate) {
     const m = D.more[i];
     morePanel.setAttribute("aria-labelledby", `mt-${m.id}`);
-    const html = m.groups.map(g => `<div class="mgroup"><h3>${escapeHTML(g.title)}</h3>${g.note ? `<p>${escapeHTML(g.note)}</p>` : ""}
-      ${g.items.map(it => `<div class="mitem"><a class="mitem__name" href="${it.url}" target="_blank" rel="noopener">${escapeHTML(it.name)}</a><span class="mitem__price">${fmt(it.price)}</span>${it.desc ? `<span class="mitem__desc">${escapeHTML(it.desc)}</span>` : ""}</div>`).join("")}</div>`).join("");
-    if (!animate) { morePanel.innerHTML = html; return; }
+    // one column per group (up to 3); a "wide" group goes underneath, across all of them
+    const cols = Math.min(3, Math.max(1, m.groups.filter(g => !g.wide).length));
+    const html = m.groups.map(g => `<div class="mgroup${g.wide ? " mgroup--wide" : ""}"><h3>${escapeHTML(g.title)}</h3>${g.note ? `<p>${escapeHTML(g.note)}</p>` : ""}
+      <div class="mgroup__items">${g.items.map(it => `<div class="mitem"><a class="mitem__name" href="${it.url}" target="_blank" rel="noopener">${escapeHTML(it.name)}</a><span class="mitem__price">${fmt(it.price)}</span>${it.desc ? `<span class="mitem__desc">${escapeHTML(it.desc)}</span>` : ""}</div>`).join("")}</div></div>`).join("");
+    const put = () => { morePanel.style.setProperty("--cols", cols); morePanel.style.setProperty("--cols-md", Math.min(cols, 2)); morePanel.innerHTML = html; };
+    if (!animate) { put(); return; }
     gsap.to(morePanel, { opacity: 0, y: 10, duration: dur(0.2), onComplete: () => {
-      morePanel.innerHTML = html;
+      put();
       gsap.to(morePanel, { opacity: 1, y: 0, duration: dur(0.45), ease: "power3.out" });
       ScrollTrigger.refresh();
     } });
@@ -841,7 +844,12 @@
 
   /* --- reservas: table booking, sent to the chosen local --- */
   (() => {
-    const f = $("#reservaForm"), err = $("#reservaError"), hint = $("#reservaHint"), send = $("#reservaSend");
+    const f = $("#reservaForm"), err = $("#reservaError"), hint = $("#reservaHint"), send = $("#reservaSend"), note = $("#reservaNote"), photo = $("#reservaPhoto");
+    const ICON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.1L4 20Z"/><path d="M9 9.2c0 3 2.6 5.8 5.8 5.8l1-1.4-1.9-.9-.8.8a4.5 4.5 0 0 1-2.4-2.4l.8-.8-.9-1.9L9 9.2Z"/></svg>`;
+    const ICON_TEL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>`;
+    $("#reservaStores").innerHTML = D.stores.map(s => `<button type="button" class="rstore" data-reserve="${s.id}">
+        <b>${escapeHTML(s.name)}</b><span>${escapeHTML(s.address)}</span>
+        <small>${s.whatsapp ? ICON_WA + "Confirmación por WhatsApp" : ICON_TEL + "Confirmación por teléfono"}</small></button>`).join("");
     const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
     $("#reservaLocal").insertAdjacentHTML("beforeend", D.stores.map((s, i) =>
       `<label><input type="radio" name="local" value="${s.id}" ${i === 0 ? "checked" : ""}><span><b>${escapeHTML(s.name)}</b><i>${escapeHTML(s.address)}</i></span></label>`).join(""));
@@ -852,11 +860,24 @@
     function sync() {
       const s = store(), r = s.reserve;
       f.hora.min = r.from; f.hora.max = r.to;
-      hint.textContent = `Reservas ${r.daysText}, de ${r.from} a ${r.to} horas.`;
-      send.textContent = s.whatsapp ? "Reservar por WhatsApp" : `Llamar al ${phoneText(s.phone)}`;
+      hint.textContent = `${r.daysText[0].toUpperCase() + r.daysText.slice(1)}, de ${r.from} a ${r.to} hrs.`;
+      send.innerHTML = s.whatsapp ? ICON_WA + "Reservar por WhatsApp" : ICON_TEL + `Llamar al ${phoneText(s.phone)}`;
+      note.textContent = s.whatsapp ? "Se abrirá WhatsApp con tu reserva lista para enviar." : `${s.name} confirma las reservas por teléfono.`;
+      $$(".rstore").forEach(b => b.classList.toggle("is-on", b.dataset.reserve === s.id));
+      if (photo.getAttribute("src") !== s.photo) {
+        photo.classList.add("is-swap");
+        const img = new Image();
+        img.onload = () => { photo.src = img.src; photo.classList.remove("is-swap"); };
+        img.src = s.photo;
+      }
+      photo.alt = `Fachada de ${s.name}, ${s.address}`;
       err.textContent = "";
     }
     f.addEventListener("change", e => { if (e.target.name === "local") sync(); });
+    f.addEventListener("click", e => {
+      const b = e.target.closest("[data-step]"); if (!b) return;
+      f.personas.value = Math.min(40, Math.max(1, (+f.personas.value || 0) + +b.dataset.step));
+    });
     sync();
     document.addEventListener("click", e => {
       const a = e.target.closest("[data-reserve]"); if (!a) return;
@@ -880,7 +901,7 @@
         const msg = `Hola ${s.name}, soy ${f.nombre.value.trim()}. Quiero reservar una mesa para ${n} ${n === 1 ? "persona" : "personas"} el ${fecha} a las ${f.hora.value}.${f.detalle.value.trim() ? " " + f.detalle.value.trim() + "." : ""} Mi teléfono: ${f.telefono.value.trim()}.`;
         window.open(`https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       } else {
-        hint.textContent = `Llama y pide tu mesa para ${n} el ${fecha} a las ${f.hora.value}.`;
+        note.textContent = `Llama y pide tu mesa para ${n} el ${fecha} a las ${f.hora.value}.`;
         window.location.href = `tel:${s.phone}`;
       }
     });
@@ -904,18 +925,125 @@
   });
 
   /* =================================================================
-     PRESENTACIÓN: the board and the house pizza arrive, then drift with scroll
+     PRESENTACIÓN: pizza de pepperoni con albahaca en 3D (Blender + Cycles, blender/pizza_hero.py) en 120 fotogramas con fondo transparente.
+     El scroll recorre la secuencia (la sección queda fija mientras tanto; hacia arriba se invierte):
+       1. pizza entera y quieta, con vapor suave
+       2. el pepperoni y la albahaca se despegan hacia arriba (leve giro y profundidad) y se ve la base
+       3. todos vuelven exactamente a su lugar
+       4. ya asentados, un trozo se separa hacia afuera y sube un poco, con su propia sombra
+       5. el trozo vuelve y la escena queda igual que al inicio
+     Carga progresiva: primero el fotograma 1 (también es la imagen fija del HTML y sirve para todo el reposo),
+     luego uno de cada 16, 8, 4, 2 y 1;
+     mientras tanto se dibuja el fotograma cargado más cercano, así nunca parpadea.
+     Con movimiento reducido o ahorro de datos queda el fotograma 1 fijo y la sección no se fija.
   ================================================================= */
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.timeline({ delay: 0.1 })
-      .from(".intro__board", { rotate: -40, scale: 0.9, opacity: 0, duration: 1.8, ease: "power3.out" }, 0)
-      .from(".intro__pizza", { y: -60, rotate: -25, opacity: 0, duration: 1.4, ease: "power3.out" }, 0.3)
-      .from(".intro__shadow", { opacity: 0, duration: 1.2 }, 0.5)
-      .from(".intro__prop", { y: -40, opacity: 0, rotate: -15, duration: 1, ease: "back.out(1.6)", stagger: 0.12 }, 0.8)
-      .from(".intro__copy > *", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.08 }, 0.4);
-    gsap.to(".intro__art", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".intro", start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(".intro__pizza", { rotate: 25, ease: "none", scrollTrigger: { trigger: ".intro", start: "top top", end: "bottom top", scrub: true } });
-  });
+  (() => {
+    const canvas = $("#introCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const N = 120, VW = 1320, VH = 1104;                       // fotogramas y lienzo del render
+    const T_START = 1.0, T_END = 12.2;                         // línea de tiempo (la misma de pizza_hero.py)
+    const CX = 650, CY = 600;                                  // centro de la pizza en el lienzo (para el vapor)
+    const net = navigator.connection || {};
+    const LITE = RM || net.saveData || /(^|-)2g$/.test(net.effectiveType || "");
+    const SET = innerWidth <= 900 ? "m" : "d", STEP = SET === "m" ? 2 : 1;   // en celular, uno de cada dos
+    const src = i => `assets/hero/${SET}/${String(i).padStart(3, "0")}.webp`;
+    const frames = new Array(N + 1);
+    const load = i => new Promise(res => { const im = new Image(); im.decoding = "async"; im.onload = () => { frames[i] = im; res(im); }; im.onerror = () => res(null); im.src = src(i); });
+    const layer = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d")); return c; };
+    // vapor: una voluta suave generada una sola vez
+    const wisp = layer(260, 480, g => {
+      // un trazo ondulado y difuminado; se guarda con alfa alto y se dibuja muy tenue (evita bandas)
+      g.filter = "blur(18px)"; g.lineCap = "round";
+      for (let j = 0; j < 3; j++) {
+        g.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const t = i / 40, x = 130 + Math.sin(t * 4.2 + j * 1.7) * (14 + 46 * t), y = 450 - t * 410;
+          i ? g.lineTo(x, y) : g.moveTo(x, y);
+        }
+        const gr = g.createLinearGradient(0, 450, 0, 40);
+        gr.addColorStop(0, "rgba(255,240,225,0)"); gr.addColorStop(.3, "rgba(255,240,225,.5)"); gr.addColorStop(1, "rgba(255,240,225,0)");
+        g.strokeStyle = gr; g.lineWidth = 26 + j * 10; g.stroke();
+      }
+    });
+    let k = 1, running = false, raf = 0, ready = false;
+    const seq = { t: T_START };
+    // en reposo (antes de empezar, entre las dos partes y al final) la pizza es la misma del fotograma 1
+    const REST = t => t <= 1.8 || (t >= 6.4 && t <= 7.2) || t >= 11.7;
+    const tOf = i => T_START + (i - 1) / (N - 1) * (T_END - T_START);
+    const frameAt = t => REST(t) ? 1 : Math.round(1 + (t - T_START) / (T_END - T_START) * (N - 1));
+    const nearest = i => {                                     // el fotograma cargado más cercano
+      for (let d = 0; d < N; d++) {
+        if (frames[i - d]) return frames[i - d];
+        if (frames[i + d]) return frames[i + d];
+      }
+      return null;
+    };
+    const fit = () => {
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+      if (w && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
+      k = canvas.width / VW;
+      if (ready && !running) draw(seq.t, 0);
+    };
+    const steam = now => {
+      ctx.save(); ctx.globalCompositeOperation = "screen";
+      for (let i = 0; i < 3; i++) {
+        const q = ((now / 7.5) + i / 3) % 1, a = Math.sin(Math.PI * q);
+        ctx.globalAlpha = a * .16;
+        const x = CX - 150 + i * 150 + Math.sin(now * .6 + i * 2) * 18, y = CY - 60 - q * 230;
+        ctx.drawImage(wisp, x - 130, y - 450, 260, 480);
+      }
+      ctx.restore();
+    };
+    function draw(t, now) {
+      const im = nearest(Math.max(1, Math.min(N, frameAt(t))));
+      if (!im) return;
+      ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, VW, VH);
+      ctx.drawImage(im, 0, 0, VW, VH);
+      if (now) steam(now);
+    }
+    const loop = now => { draw(seq.t, now / 1000); raf = requestAnimationFrame(loop); };
+    const play = on => {
+      if (on === running) return;
+      running = on;
+      if (on) raf = requestAnimationFrame(loop);
+      else { cancelAnimationFrame(raf); draw(seq.t, 0); }
+    };
+    load(1).then(first => {
+      if (!first) return;                                      // sin secuencia: queda la imagen fija
+      ready = true;
+      new ResizeObserver(fit).observe(canvas); fit(); draw(seq.t, 0);
+      canvas.classList.add("is-ready");
+      let visible = true;
+      const update = () => play(visible && !LITE && !document.hidden);
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(canvas);
+      document.addEventListener("visibilitychange", update);
+      reduce.addEventListener?.("change", () => setTimeout(update));
+      update();
+      if (LITE) return;
+      // el resto, de lo grueso a lo fino, de a pocos en paralelo
+      const order = [];
+      for (const step of [16, 8, 4, 2, 1]) for (let i = 1; i <= N; i += step * STEP) if (!REST(tOf(i)) && !order.includes(i)) order.push(i);
+      let next = 0;
+      const pump = () => { if (next < order.length) load(order[next++]).then(pump); };
+      for (let c = 0; c < 4; c++) pump();
+    });
+    if (LITE) return;
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.timeline({ delay: .1 })
+        .from(".intro__art", { opacity: 0, y: 20, duration: 1.4, ease: "power3.out" }, 0)
+        .from(".intro__copy > *", { y: 24, opacity: 0, duration: 1, ease: "power3.out", stagger: .08 }, .3);
+      // la sección se fija y el scroll avanza (o retrocede) por la secuencia
+      gsap.fromTo(seq, { t: T_START }, {
+        t: T_END, ease: "none",
+        scrollTrigger: { trigger: ".intro", start: "top top", end: () => "+=" + Math.round(innerHeight * (innerWidth <= 900 ? 2 : 2.6)),
+                         pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true },
+        onUpdate: () => { if (!running && ready) draw(seq.t, 0); }
+      });
+      return () => { seq.t = T_START; if (ready) draw(seq.t, 0); };
+    });
+  })();
 
   /* =================================================================
      INIT

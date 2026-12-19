@@ -10,8 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/board.webp">
-<link rel="preload" as="image" href="assets/pizzas/lantica.webp">
+<link rel="preload" as="image" href="assets/hero/d/001.webp" imagesrcset="assets/hero/m/001.webp 640w, assets/hero/d/001.webp 1100w" imagesizes="(max-width: 900px) 100vw, 50vw" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,12 +33,10 @@
 <main id="top">
   <!-- ============ PRESENTACIÓN ============ -->
   <section class="intro" id="inicio" aria-labelledby="introTitle">
+    <!-- pizza 3D renderizada en Blender (blender/pizza_hero.py); el canvas recorre la secuencia con el scroll (ver app.js, PRESENTACIÓN) -->
     <div class="intro__art" aria-hidden="true">
-      <div class="intro__board"><img src="assets/board.webp" alt=""></div>
-      <div class="intro__shadow"></div>
-      <img class="intro__pizza" src="assets/pizzas/lantica.webp" alt="">
-      <img class="intro__prop intro__prop--a" src="assets/props/basil-c.webp" alt="">
-      <img class="intro__prop intro__prop--b" src="assets/props/tomato-vine.webp" alt="">
+      <img class="intro__still" src="assets/hero/d/001.webp" srcset="assets/hero/m/001.webp 640w, assets/hero/d/001.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="" width="1100" height="920" fetchpriority="high" decoding="async">
+      <canvas class="intro__canvas" id="introCanvas"></canvas>
     </div>
     <div class="intro__copy">
       <p class="intro__kicker">Pizza artesana en Concepción</p>
@@ -88,24 +85,40 @@
 
   <!-- ============ RESERVAS ============ -->
   <section class="reservas" id="reservas" aria-labelledby="reservaTitle">
-    <form class="event" id="reservaForm" novalidate>
-      <div class="event__intro">
-        <h2 class="event__title" id="reservaTitle">Reserva tu mesa</h2>
-        <p>Elige el local, el día y la hora. En L'Antica Express te confirmamos por WhatsApp y en el Restaurante, por teléfono.</p>
+    <div class="reserva">
+      <div class="reserva__copy">
+        <p class="reserva__badge">Asegura tu lugar</p>
+        <h2 class="reserva__title" id="reservaTitle">Reserva tu mesa</h2>
+        <p class="reserva__lead">Elige tu local, el día y la hora. Disfruta de nuestra masa reposada recién salida del horno.</p>
+        <div class="reserva__aside">
+          <div class="reserva__col">
+            <div class="reserva__stores" id="reservaStores"></div>
+            <p class="reserva__hours"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="reservaHint"></span></p>
+          </div>
+          <figure class="reserva__photo"><img id="reservaPhoto" src="assets/locales/angol.webp" alt="" loading="lazy" decoding="async"></figure>
+        </div>
       </div>
-      <div class="event__fields">
-        <fieldset class="seg seg--2 field--wide" id="reservaLocal"><legend class="field__label">Local</legend></fieldset>
-        <label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
-        <label class="field"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
-        <label class="field"><span>Fecha</span><input name="fecha" type="date" required></label>
-        <label class="field"><span>Hora</span><input name="hora" type="time" step="900" required></label>
-        <label class="field"><span>Personas</span><input name="personas" type="number" min="1" max="40" inputmode="numeric" required></label>
-        <label class="field"><span>Comentario (opcional)</span><input name="detalle" placeholder="Cumpleaños, silla de bebé…"></label>
-        <p class="event__hint field--wide" id="reservaHint"></p>
+
+      <form class="reserva__card" id="reservaForm" novalidate>
+        <fieldset class="reserva__seg field--wide" id="reservaLocal"><legend class="sr-only">Local</legend></fieldset>
+        <label class="rfield"><span>Nombre completo</span><input name="nombre" autocomplete="name" placeholder="Ej. Andrea Soto" required></label>
+        <label class="rfield"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" required></label>
+        <label class="rfield"><span>Fecha</span><input name="fecha" type="date" required></label>
+        <label class="rfield"><span>Hora</span><input name="hora" type="time" step="900" required></label>
+        <div class="rfield field--wide"><label for="reservaPersonas">Personas</label>
+          <div class="stepper">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.6a3 3 0 0 1 0 5.8"/></svg>
+            <input id="reservaPersonas" name="personas" type="number" min="1" max="40" value="2" inputmode="numeric" required>
+            <button type="button" data-step="-1" aria-label="Una persona menos">−</button>
+            <button type="button" data-step="1" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <label class="rfield field--wide"><span>Comentario (opcional)</span><textarea name="detalle" rows="3" placeholder="Cumpleaños, silla de bebé…"></textarea></label>
         <p class="event__error" id="reservaError" role="alert"></p>
-        <button class="btn btn--fire" type="submit" id="reservaSend">Reservar por WhatsApp</button>
-      </div>
-    </form>
+        <button class="btn btn--fire reserva__send" type="submit" id="reservaSend">Reservar por WhatsApp</button>
+        <p class="reserva__note" id="reservaNote"></p>
+      </form>
+    </div>
   </section>
 
   <!-- ============ LA CARTA (introducción a las 3 partes) ============ -->
