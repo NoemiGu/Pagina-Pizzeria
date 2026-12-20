@@ -67,19 +67,51 @@
           <div><dt>locales en Concepción</dt><dd data-count="2">0</dd></div>
         </dl>
       </div>
-      <div class="story__sizes" aria-hidden="true">
-        <div class="sizes__rings">
-          <span class="ring ring--38"></span><span class="ring ring--32"></span><span class="ring ring--25"></span>
+      <div class="story__visual">
+        <div class="story__sizes" aria-hidden="true">
+          <!-- Suaviza las sombras incluidas en la albahaca y los tomates sobre el fondo claro. -->
+          <svg width="0" height="0" focusable="false">
+            <defs>
+              <filter id="sizesPropLight">
+                <feComponentTransfer>
+                  <feFuncA type="gamma" amplitude="1" exponent="23" offset="0"/>
+                </feComponentTransfer>
+              </filter>
+            </defs>
+          </svg>
+          <div class="sizes__rings">
+            <span class="ring ring--38"></span><span class="ring ring--32"></span><span class="ring ring--25"></span>
+          </div>
+          <img class="sizes__pizza" id="sizesPizza" src="assets/pizzas/lantica.webp" alt="" width="1100" height="814" loading="lazy" decoding="async">
+          <img class="sizes__prop sizes__prop--a" src="assets/props/basil-a.webp" alt="" loading="lazy">
+          <img class="sizes__prop sizes__prop--b" src="assets/props/tomato-vine.webp" alt="" loading="lazy">
         </div>
-        <img class="sizes__pizza" id="sizesPizza" src="assets/pizzas/lantica.webp" alt="" loading="lazy">
-        <img class="sizes__prop sizes__prop--a" src="assets/props/basil-a.webp" alt="" loading="lazy">
-        <img class="sizes__prop sizes__prop--b" src="assets/props/tomato-vine.webp" alt="" loading="lazy">
+        <ol class="sizes__legend" id="sizesLegend">
+          <li data-s="25"><b>25 cm</b><span>Individual</span><em></em></li>
+          <li data-s="32"><b>32 cm</b><span>Mediana</span><em></em></li>
+          <li data-s="38"><b>38 cm</b><span>Familiar</span><em></em></li>
+        </ol>
       </div>
-      <ol class="sizes__legend" id="sizesLegend">
-        <li data-s="25"><b>25 cm</b><span>Individual</span><em></em></li>
-        <li data-s="32"><b>32 cm</b><span>Mediana</span><em></em></li>
-        <li data-s="38"><b>38 cm</b><span>Familiar</span><em></em></li>
-      </ol>
+    </div>
+  </section>
+
+  <!-- ============ MÁS QUE PIZZA ============ -->
+  <section class="sabores" id="sabores" aria-labelledby="saboresTitle" aria-roledescription="carrusel">
+    <header class="section-head fade">
+      <h2 class="display" id="saboresTitle">Más que pizza.</h2>
+      <p>Descubre los sabores que completan tu experiencia.</p>
+    </header>
+    <div class="sabores__slider swiper">
+      <div class="swiper-wrapper"></div>
+    </div>
+    <div class="sabores__controls">
+      <button class="round" type="button" data-prev aria-label="Plato anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <ol class="dots" aria-label="Elegir plato"></ol>
+      <button class="round" type="button" data-next aria-label="Plato siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="round" type="button" data-play aria-label="Pausar carrusel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg>
+      </button>
     </div>
   </section>
 
@@ -285,6 +317,7 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/swiper-bundle.min.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

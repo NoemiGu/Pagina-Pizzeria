@@ -898,6 +898,26 @@ window.LANTICA={
    "cartaOnly": true
   }
  ],
+ "sabores": [
+  {
+   "name": "Insalata di casa",
+   "img": "assets/sabores/slider-4.jpeg",
+   "alt": "Ensalada de hojas verdes con manzana, nueces y queso de cabra",
+   "stars": 5
+  },
+  {
+   "name": "Empanada de camarón",
+   "img": "assets/sabores/slider-5.jpeg",
+   "alt": "Empanadas al horno, una abierta con camarón y mozzarella fundida",
+   "stars": 5
+  },
+  {
+   "name": "Pie de limón",
+   "img": "assets/sabores/slider-6.jpeg",
+   "alt": "Pie de limón con merengue tostado y una porción cortada",
+   "stars": 5
+  }
+ ],
  "more": [
   {
    "id": "entradas",
@@ -2099,7 +2119,10 @@ window.LANTICA={
   {
    "id": "restaurante",
    "name": "L'Antica Pizzería Restaurante",
-   "since": "Desde 2009 · Donde todo empezó",
+   "year": "2009",
+   "tagline": "Donde todo empezó",
+   "street": "Angol 537",
+   "photoAlt": "Salón de L'Antica Pizzería Restaurante: mesas con mantel blanco, muro de ladrillo y el letrero verde de la casa",
    "story": "L'Antica nació en Angol 537 con un horno, una mesa de amasado y una idea simple: hacer en Concepción la pizza que se come en Italia, de masa reposada y pocos ingredientes, pero buenos. Con los años la cocina creció y llegaron las pastas, la lasaña y los vinos. Hoy es nuestro salón para sentarse sin apuro, celebrar o almorzar en familia.",
    "address": "Angol 537, Concepción",
    "photo": "assets/locales/angol.webp",
@@ -2113,7 +2136,10 @@ window.LANTICA={
   {
    "id": "express",
    "name": "L'Antica Express",
-   "since": "Desde 2018 · La misma masa, más cerca",
+   "year": "2018",
+   "tagline": "La misma masa, más cerca",
+   "street": "Orompello 394",
+   "photoAlt": "Salón de L'Antica Express con luz natural, mesas largas preparadas para una celebración",
    "story": "Cuando los pedidos empezaron a cruzar la ciudad, abrimos L'Antica Express en Orompello 394. Es un local más pequeño y rápido, con la misma masa y las mismas recetas de la casa, pensado para pasar a buscar tu pedido, comer algo al paso o llevarte una familiar para la once.",
    "address": "Orompello 394, Concepción",
    "photo": "assets/locales/orompello.webp",

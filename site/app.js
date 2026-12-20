@@ -527,6 +527,118 @@
   })();
 
   /* =================================================================
+     MÁS QUE PIZZA — las estrellas indican la selección de la casa
+  ================================================================= */
+  (() => {
+    const root = $("#sabores"), slider = $(".sabores__slider", root);
+    if (!window.Swiper || !D.sabores?.length) { root.hidden = true; return; }
+    const track = $(".swiper-wrapper", root), dots = $(".dots", root), play = $("[data-play]", root);
+    const dishes = D.sabores, count = dishes.length;
+    const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.4 7 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6L1 9.1 8.6 8Z"/></svg>';
+
+    // Repetir ciclos completos deja espacio a ambos lados sin duplicar los indicadores.
+    const copies = Math.ceil(9 / count);
+    dishes.forEach((dish, i) => {
+      const li = el("li");
+      const button = el("button");
+      button.type = "button";
+      button.setAttribute("aria-label", dish.name);
+      button.addEventListener("click", () => {
+        const delta = mod(i - swiper.realIndex, count);
+        if (delta && !swiper.animating) {
+          const nearest = delta > count / 2 ? delta - count : delta;
+          swiper.slideToLoop(mod(swiper.realIndex + nearest, count * copies));
+        }
+      });
+      li.append(button);
+      dots.append(li);
+    });
+    for (let i = 0; i < count * copies; i++) {
+      const dish = dishes[i % count];
+      const slide = el("div", "swiper-slide", `
+        <figure class="sabor">
+          <img loading="lazy" decoding="async" draggable="false" alt="${escapeHTML(dish.alt)}">
+          <figcaption>
+            <h3>${escapeHTML(dish.name)}</h3>
+            <span class="sabor__rating">
+              <span class="sabor__stars" role="img" aria-label="${dish.stars} de 5 estrellas">${star.repeat(dish.stars)}</span>
+              <span class="sabor__source">Selección de la casa</span>
+            </span>
+          </figcaption>
+        </figure>`);
+      $("img", slide).src = dish.img;
+      track.append(slide);
+    }
+
+    const swiper = new Swiper(slider, {
+      effect: "coverflow", centeredSlides: true, slidesPerView: "auto",
+      grabCursor: true, slideToClickedSlide: true, loop: true, loopAdditionalSlides: 1,
+      initialSlide: 1, speed: RM ? 0 : 850,
+      coverflowEffect: { rotate: 0, stretch: "3%", depth: 120, modifier: 2.5, slideShadows: false },
+      autoplay: { enabled: false, delay: 3000, waitForTransition: false, disableOnInteraction: false },
+      a11y: false, // Se anuncia solo la foto central y se omiten las repeticiones.
+    });
+    const indicators = $$("button", dots);
+    function markCurrent() {
+      indicators.forEach((btn, i) => btn.setAttribute("aria-current", i === swiper.realIndex % count));
+      swiper.slides.forEach((slide, i) => slide.setAttribute("aria-hidden", i !== swiper.activeIndex));
+    }
+    swiper.on("slideChange", markCurrent);
+    markCurrent();
+    $("[data-prev]", root).addEventListener("click", () => swiper.slidePrev());
+    $("[data-next]", root).addEventListener("click", () => swiper.slideNext());
+    root.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      if (e.key === "ArrowLeft") swiper.slidePrev();
+      else swiper.slideNext();
+    });
+
+    let visible = false, hovered = false, dragging = false, paused = RM;
+    function syncPlayback() {
+      const running = visible && !document.hidden && !paused && !hovered && !dragging;
+      if (running !== swiper.autoplay.running) {
+        if (running) swiper.autoplay.start();
+        else swiper.autoplay.stop();
+      }
+      track.setAttribute("aria-live", running ? "off" : "polite");
+      play.classList.toggle("is-paused", paused);
+      play.setAttribute("aria-label", paused ? "Reanudar carrusel" : "Pausar carrusel");
+    }
+    play.addEventListener("click", () => { paused = !paused; syncPlayback(); });
+    root.addEventListener("focusin", e => {
+      if (!root.contains(e.relatedTarget) && e.target.matches(":focus-visible")) {
+        paused = true;
+        syncPlayback();
+      }
+    });
+    slider.addEventListener("pointerenter", e => { hovered = e.pointerType === "mouse"; syncPlayback(); });
+    slider.addEventListener("pointerleave", () => { hovered = false; syncPlayback(); });
+    swiper.on("touchStart", () => { dragging = true; syncPlayback(); });
+    swiper.on("touchEnd", () => { dragging = false; syncPlayback(); });
+    document.addEventListener("visibilitychange", syncPlayback);
+    reduce.addEventListener?.("change", () => {
+      swiper.params.speed = RM ? 0 : 850;
+      if (RM) paused = true;
+      syncPlayback();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      // Una descarga durante el giro haría que Swiper recalculara el ancho a mitad de la transición.
+      if (visible) $$('img[loading="lazy"]', track).forEach(img => { img.loading = "eager"; });
+      syncPlayback();
+    }, { threshold: .25 }).observe(slider);
+
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from($$(".sabor", root), {
+        opacity: 0, y: 24, duration: 1, ease: "power3.out",
+        stagger: { each: .09, from: swiper.activeIndex },
+        scrollTrigger: { trigger: slider, start: "top 88%", once: true },
+      });
+    });
+  })();
+
+  /* =================================================================
      CARTA — index of recipes
   ================================================================= */
   const rowsWrap = $("#indexRows");
@@ -828,18 +940,35 @@
      LOCALES + FORM
   ================================================================= */
   const phoneText = ph => ph.replace(/^\+56(9|41)(\d{3,4})(\d{4})$/, "+56 $1 $2 $3");
-  $("#stores").innerHTML = D.stores.map(s => `<article class="store fade">
-      <p class="store__since">${escapeHTML(s.since)}</p>
-      <h3>${escapeHTML(s.name)}</h3>
-      <p class="store__story">${escapeHTML(s.story)}</p>
-      <dl class="store__facts">
-        <div><dt>Dirección</dt><dd>${escapeHTML(s.address)}</dd></div>
-        <div><dt>Teléfono</dt><dd><a href="tel:${s.phone}">${phoneText(s.phone)}</a></dd></div>
-        <div><dt>Horario</dt><dd>${s.hours.map(escapeHTML).join("<br>")}</dd></div>
-      </dl>
-      <div class="store__links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + ", Chile")}" target="_blank" rel="noopener">Cómo llegar</a>
-      ${s.whatsapp ? `<a href="https://wa.me/${s.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-      <a href="#reservas" data-reserve="${s.id}">Reservar aquí</a></div></article>`).join("");
+  // each local is one chapter of the story: photo, the year it opened, then the details
+  // full literal paths, so herramientas/bundle.py can inline them in the single-file copy
+  const PHOTO = {
+    restaurante: ["assets/locales/angol-salon-800.webp", "assets/locales/angol-salon-1400.webp"],
+    express: ["assets/locales/orompello-salon-800.webp", "assets/locales/orompello-salon-1400.webp"],
+  };
+  $("#stores").innerHTML = D.stores.map(s => `<article class="store" aria-labelledby="store-${s.id}">
+      <figure class="store__media">
+        <div class="store__frame"><img src="${PHOTO[s.id][0]}" srcset="${PHOTO[s.id][0]} 800w, ${PHOTO[s.id][1]} 1400w" sizes="(min-width: 900px) 62vw, 100vw" alt="${escapeHTML(s.photoAlt)}" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        <figcaption class="store__plate">${escapeHTML(s.street)}</figcaption>
+      </figure>
+      <div class="store__body">
+        <p class="store__year"><span class="sr-only">Desde </span>${escapeHTML(s.year)}</p>
+        <div class="store__card">
+          <p class="store__tag">${escapeHTML(s.tagline)}</p>
+          <h3 id="store-${s.id}">${escapeHTML(s.name)}</h3>
+          <p class="store__story">${escapeHTML(s.story)}</p>
+          <dl class="store__facts">
+            <div><dt>Dirección</dt><dd>${escapeHTML(s.address)}</dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:${s.phone}">${phoneText(s.phone)}</a></dd></div>
+            <div><dt>Horario</dt><dd>${s.hours.map(escapeHTML).join("<br>")}</dd></div>
+          </dl>
+          <div class="store__links">
+            <a class="btn btn--fire store__go" href="#reservas" data-reserve="${s.id}">Reservar mesa</a>
+            <a class="store__link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + ", Chile")}" target="_blank" rel="noopener">Cómo llegar</a>
+            ${s.whatsapp ? `<a class="store__link" href="https://wa.me/${s.whatsapp.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+          </div>
+        </div>
+      </div></article>`).join("");
   $("#footLinks").innerHTML = `${PEDIDOS ? `<a href="${D.order}" target="_blank" rel="noopener">Pedir en línea</a>` : ""}<a href="${D.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${D.facebook}" target="_blank" rel="noopener">Facebook</a>`;
 
   /* --- reservas: table booking, sent to the chosen local --- */
@@ -920,6 +1049,16 @@
     $$(".reveal").forEach(h => gsap.from($$(".ln > span", h), { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.09, scrollTrigger: { trigger: h, start: "top 85%" } }));
     $$(".fade").forEach(f => gsap.from(f, { opacity: 0, y: 24, duration: 1, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } }));
     gsap.from(".index", { opacity: 0, y: 30, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".index", start: "top 85%" } });
+    // historia: each storefront opens like a window as it scrolls in, and the year it opened rises into place
+    $$(".store").forEach(st => {
+      const frame = $(".store__frame", st), img = $("img", frame);
+      const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: "top 92%", end: "top 30%", scrub: 0.6 } });
+      tl.fromTo(frame, { clipPath: "inset(9% 7% 9% 7% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "none" }, 0)
+        .fromTo(img, { scale: 1.16 }, { scale: 1, ease: "none" }, 0)
+        .fromTo($(".store__plate", st), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.15, ease: "none" }, 0.35);
+      gsap.from($(".store__year", st), { yPercent: 35, opacity: 0, duration: 1.1, ease: "power4.out", scrollTrigger: { trigger: st, start: "top 60%" } });
+      gsap.from($(".store__card", st), { y: 30, opacity: 0, duration: 1, delay: 0.1, ease: "power3.out", scrollTrigger: { trigger: st, start: "top 60%" } });
+    });
     // the board in "Arma tu pizza" turns slowly as you scroll past it
     gsap.fromTo("#armaDisc", { rotate: -25 }, { rotate: 30, ease: "none", scrollTrigger: { trigger: ".arma", start: "top bottom", end: "bottom top", scrub: true } });
   });
