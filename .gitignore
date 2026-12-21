@@ -1,3 +1,6 @@
 # PNG intermedios del render de Blender (se regeneran con blender/pizza_hero.py)
 blender/render/
 *.blend1
+
+# Configuración personal de Claude Code (no compartir)
+.claude/settings.local.json
