@@ -41,6 +41,8 @@ lookup_fn = lambda: 'window.__AS=%s;window.__A=function(p){return window.__AS[p]
 safe = lambda js: js.replace('</script', '<\\/script')
 
 html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
+# etiquetas para compartir y datos de restaurante: solo sirven publicadas en un dominio; en el archivo único no se incrustan
+html = re.sub(r'<!-- Compartir.*?</script>\n', '', html, flags=re.S)
 html = static(html)  # HTML attributes only, before scripts go in
 html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>\n%s\n</style>' % static(css))
 html = re.sub(r'<script src="(vendor/[\w.-]+\.js)"></script>',

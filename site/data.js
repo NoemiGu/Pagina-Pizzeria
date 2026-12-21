@@ -901,19 +901,19 @@ window.LANTICA={
  "sabores": [
   {
    "name": "Insalata di casa",
-   "img": "assets/sabores/slider-4.jpeg",
+   "img": "assets/sabores/slider-4.webp",
    "alt": "Ensalada de hojas verdes con manzana, nueces y queso de cabra",
    "stars": 5
   },
   {
    "name": "Empanada de camarón",
-   "img": "assets/sabores/slider-5.jpeg",
+   "img": "assets/sabores/slider-5.webp",
    "alt": "Empanadas al horno, una abierta con camarón y mozzarella fundida",
    "stars": 5
   },
   {
    "name": "Pie de limón",
-   "img": "assets/sabores/slider-6.jpeg",
+   "img": "assets/sabores/slider-6.webp",
    "alt": "Pie de limón con merengue tostado y una porción cortada",
    "stars": 5
   }

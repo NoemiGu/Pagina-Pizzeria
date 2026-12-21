@@ -6,6 +6,50 @@
 <title>L'Antica · Pizza artesana en Concepción</title>
 <meta name="description" content="Pizzas artesanales de masa reposada, trabajadas a mano y horneadas. 23 recetas en tres tamaños. Revisa la carta y visítanos en Concepción.">
 <meta name="theme-color" content="#191410">
+<!-- Compartir (WhatsApp, Facebook, X…). Al publicar en un dominio: poner la URL completa en og:image/twitter:image
+     (https://tu-dominio/assets/og.jpg) y agregar <link rel="canonical"> y <meta property="og:url"> con la dirección del sitio. -->
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="L'Antica">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="L'Antica · Pizza artesana en Concepción">
+<meta property="og:description" content="Pizzas de masa reposada, trabajadas a mano y horneadas. Dos locales en Concepción: Angol 537 y Orompello 394. Revisa la carta y reserva tu mesa.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Salón de L'Antica Pizzería Restaurante en Angol 537, Concepción">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L'Antica · Pizza artesana en Concepción">
+<meta name="twitter:description" content="Pizzas de masa reposada, trabajadas a mano y horneadas. Dos locales en Concepción.">
+<meta name="twitter:image" content="assets/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Restaurant",
+      "name": "L'Antica Pizzería Restaurante",
+      "image": "assets/og.jpg",
+      "servesCuisine": ["Pizza", "Italiana"],
+      "telephone": "+56412980827",
+      "address": { "@type": "PostalAddress", "streetAddress": "Angol 537", "addressLocality": "Concepción", "addressRegion": "Biobío", "addressCountry": "CL" },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "12:30", "closes": "23:00" }],
+      "acceptsReservations": true,
+      "sameAs": ["https://www.instagram.com/lanticapizzeria/", "https://www.facebook.com/lanticapizzeria/"]
+    },
+    {
+      "@type": "Restaurant",
+      "name": "L'Antica Express",
+      "image": "assets/og.jpg",
+      "servesCuisine": ["Pizza", "Italiana"],
+      "telephone": "+56974938288",
+      "address": { "@type": "PostalAddress", "streetAddress": "Orompello 394", "addressLocality": "Concepción", "addressRegion": "Biobío", "addressCountry": "CL" },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "12:00", "closes": "22:00" }],
+      "acceptsReservations": true,
+      "sameAs": ["https://www.instagram.com/lanticapizzeria/", "https://www.facebook.com/lanticapizzeria/"]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +62,7 @@
 
 <header class="nav" id="nav">
   <a class="nav__logo" href="#inicio" aria-label="L'Antica, inicio"><img src="assets/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241"></a>
-  <nav class="nav__links" aria-label="Secciones">
+  <nav class="nav__links" id="navLinks" aria-label="Secciones">
     <a href="#locales">Historia</a>
     <a href="#reservas">Reservas</a>
     <a href="#la-carta">La carta</a>
@@ -28,6 +72,7 @@
   <button class="nav__order" id="openCart" type="button" aria-haspopup="dialog" data-pedido>
     <span>Tu pedido</span><span class="nav__count" id="cartCount" aria-live="polite">0</span>
   </button>
+  <button class="nav__menu" id="navMenu" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú"><span></span><span></span></button>
 </header>
 
 <main id="top">
@@ -133,22 +178,22 @@
 
       <form class="reserva__card" id="reservaForm" novalidate>
         <fieldset class="reserva__seg field--wide" id="reservaLocal"><legend class="sr-only">Local</legend></fieldset>
-        <label class="rfield"><span>Nombre completo</span><input name="nombre" autocomplete="name" placeholder="Ej. Andrea Soto" required></label>
-        <label class="rfield"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" required></label>
-        <label class="rfield"><span>Fecha</span><input name="fecha" type="date" required></label>
-        <label class="rfield"><span>Hora</span><input name="hora" type="time" step="900" required></label>
+        <label class="rfield"><span>Nombre completo</span><input name="nombre" autocomplete="name" placeholder="Ej. Andrea Soto" maxlength="60" aria-describedby="reservaError" required></label>
+        <label class="rfield"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" maxlength="20" aria-describedby="reservaError" required></label>
+        <label class="rfield"><span>Fecha</span><input name="fecha" type="date" aria-describedby="reservaError" required></label>
+        <label class="rfield"><span>Hora</span><input name="hora" type="time" step="900" aria-describedby="reservaError" required></label>
         <div class="rfield field--wide"><label for="reservaPersonas">Personas</label>
           <div class="stepper">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 10.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.6a3 3 0 0 1 0 5.8"/></svg>
-            <input id="reservaPersonas" name="personas" type="number" min="1" max="40" value="2" inputmode="numeric" required>
+            <input id="reservaPersonas" name="personas" type="number" min="1" max="40" value="2" inputmode="numeric" aria-describedby="reservaError" required>
             <button type="button" data-step="-1" aria-label="Una persona menos">−</button>
             <button type="button" data-step="1" aria-label="Una persona más">+</button>
           </div>
         </div>
-        <label class="rfield field--wide"><span>Comentario (opcional)</span><textarea name="detalle" rows="3" placeholder="Cumpleaños, silla de bebé…"></textarea></label>
+        <label class="rfield field--wide"><span>Comentario (opcional)</span><textarea name="detalle" rows="3" maxlength="300" placeholder="Cumpleaños, silla de bebé…"></textarea></label>
         <p class="event__error" id="reservaError" role="alert"></p>
         <button class="btn btn--fire reserva__send" type="submit" id="reservaSend">Reservar por WhatsApp</button>
-        <p class="reserva__note" id="reservaNote"></p>
+        <p class="reserva__note" id="reservaNote" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -317,7 +362,7 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/swiper-bundle.min.js"></script>
+<script src="vendor/swiper-lite.min.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

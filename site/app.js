@@ -10,7 +10,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const fmt = n => "$" + Math.round(n).toLocaleString("es-CL");
+  const CLP = new Intl.NumberFormat("es-CL");                 // one formatter for every price (toLocaleString builds a new one per call)
+  const fmt = n => "$" + CLP.format(Math.round(n));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const mod = (n, m) => ((n % m) + m) % m;
   const SIZE_NAME = { "25": "Individual", "32": "Mediana", "38": "Familiar" };
@@ -990,8 +991,8 @@
       const s = store(), r = s.reserve;
       f.hora.min = r.from; f.hora.max = r.to;
       hint.textContent = `${r.daysText[0].toUpperCase() + r.daysText.slice(1)}, de ${r.from} a ${r.to} hrs.`;
-      send.innerHTML = s.whatsapp ? ICON_WA + "Reservar por WhatsApp" : ICON_TEL + `Llamar al ${phoneText(s.phone)}`;
-      note.textContent = s.whatsapp ? "Se abrirá WhatsApp con tu reserva lista para enviar." : `${s.name} confirma las reservas por teléfono.`;
+      send.innerHTML = label(s);
+      resetNote(s);
       $$(".rstore").forEach(b => b.classList.toggle("is-on", b.dataset.reserve === s.id));
       if (photo.getAttribute("src") !== s.photo) {
         photo.classList.add("is-swap");
@@ -1000,12 +1001,36 @@
         img.src = s.photo;
       }
       photo.alt = `Fachada de ${s.name}, ${s.address}`;
-      err.textContent = "";
+      clearErrors();
     }
+    // aviso bajo el botón: explica cómo se confirma; tras reservar pasa a confirmación (.is-ok)
+    const resetNote = s => {
+      note.classList.remove("is-ok");
+      note.textContent = s.whatsapp ? "Se abrirá WhatsApp con tu reserva lista para enviar." : `${s.name} confirma las reservas por teléfono.`;
+    };
+    const label = s => s.whatsapp ? ICON_WA + "Reservar por WhatsApp" : ICON_TEL + `Llamar al ${phoneText(s.phone)}`;
+    // errores: el campo queda marcado (aria-invalid) y el mensaje se lee en voz alta (role=alert)
+    function clearErrors() { $$("[aria-invalid]", f).forEach(i => i.removeAttribute("aria-invalid")); err.textContent = ""; }
+    function fail(names, msg) {
+      clearErrors();
+      if (note.classList.contains("is-ok")) resetNote(store());
+      [].concat(names).forEach(n => f[n].setAttribute("aria-invalid", "true"));
+      err.textContent = msg;
+      f[[].concat(names)[0]].focus();
+    }
+    // al corregir un campo se quita su marca; el mensaje se va cuando no queda ninguno
+    f.addEventListener("input", e => {
+      if (!e.target.hasAttribute("aria-invalid")) return;
+      e.target.removeAttribute("aria-invalid");
+      if (!$("[aria-invalid]", f)) err.textContent = "";
+    });
+    // teléfono chileno: 9 dígitos, con o sin +56; se aceptan espacios, guiones y paréntesis
+    const phoneOk = v => /^(\+?56)?\d{9}$/.test(v.replace(/[\s().-]/g, ""));
     f.addEventListener("change", e => { if (e.target.name === "local") sync(); });
     f.addEventListener("click", e => {
       const b = e.target.closest("[data-step]"); if (!b) return;
       f.personas.value = Math.min(40, Math.max(1, (+f.personas.value || 0) + +b.dataset.step));
+      f.personas.dispatchEvent(new Event("input", { bubbles: true }));
     });
     sync();
     document.addEventListener("click", e => {
@@ -1015,20 +1040,29 @@
     });
     f.addEventListener("submit", e => {
       e.preventDefault();
+      if (send.classList.contains("is-busy")) return;
       const s = store(), r = s.reserve;
       const miss = ["nombre", "telefono", "fecha", "hora", "personas"].filter(n => !f[n].value.trim());
-      if (miss.length) { err.textContent = "Completa nombre, teléfono, fecha, hora y número de personas."; f[miss[0]].focus(); return; }
+      if (miss.length) return fail(miss, "Completa nombre, teléfono, fecha, hora y número de personas.");
+      if (f.nombre.value.trim().length < 2 || !/\p{L}/u.test(f.nombre.value)) return fail("nombre", "Escribe tu nombre para la reserva.");
+      if (!phoneOk(f.telefono.value)) return fail("telefono", "Revisa el teléfono: son 9 dígitos, por ejemplo +56 9 1234 5678.");
       const [y, m, d] = f.fecha.value.split("-").map(Number), day = new Date(y, m - 1, d);
-      if (f.fecha.value < f.fecha.min) { err.textContent = "Elige una fecha desde hoy en adelante."; f.fecha.focus(); return; }
-      if (!r.days.includes(day.getDay())) { err.textContent = `${s.name} recibe reservas ${r.daysText}. El ${DAYS[day.getDay()]} está cerrado.`; f.fecha.focus(); return; }
-      if (f.hora.value < r.from || f.hora.value > r.to) { err.textContent = `En ${s.name} reservamos entre ${r.from} y ${r.to} horas.`; f.hora.focus(); return; }
+      if (f.fecha.value < f.fecha.min) return fail("fecha", "Elige una fecha desde hoy en adelante.");
+      if (!r.days.includes(day.getDay())) return fail("fecha", `${s.name} recibe reservas ${r.daysText}. El ${DAYS[day.getDay()]} está cerrado.`);
+      if (f.hora.value < r.from || f.hora.value > r.to) return fail("hora", `En ${s.name} reservamos entre ${r.from} y ${r.to} horas.`);
       const n = +f.personas.value;
-      if (!(n >= 1 && n <= 40)) { err.textContent = "Indica entre 1 y 40 personas. Para grupos más grandes, llámanos."; f.personas.focus(); return; }
-      err.textContent = "";
+      if (!(n >= 1 && n <= 40)) return fail("personas", "Indica entre 1 y 40 personas. Para grupos más grandes, llámanos.");
+      clearErrors();
+      // estado de envío: el botón se bloquea un momento mientras se abre WhatsApp o el teléfono
+      send.classList.add("is-busy"); send.setAttribute("aria-disabled", "true");
+      send.innerHTML = (s.whatsapp ? ICON_WA + "Abriendo WhatsApp…" : ICON_TEL + "Abriendo el teléfono…");
+      setTimeout(() => { send.classList.remove("is-busy"); send.removeAttribute("aria-disabled"); send.innerHTML = label(store()); }, 1800);
+      note.classList.add("is-ok");
       const fecha = `${DAYS[day.getDay()]} ${d}/${m}/${y}`;
       if (s.whatsapp) {
         const msg = `Hola ${s.name}, soy ${f.nombre.value.trim()}. Quiero reservar una mesa para ${n} ${n === 1 ? "persona" : "personas"} el ${fecha} a las ${f.hora.value}.${f.detalle.value.trim() ? " " + f.detalle.value.trim() + "." : ""} Mi teléfono: ${f.telefono.value.trim()}.`;
         window.open(`https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        note.textContent = "Listo: se abrió WhatsApp con tu reserva. Solo falta enviar el mensaje.";
       } else {
         note.textContent = `Llama y pide tu mesa para ${n} el ${fecha} a las ${f.hora.value}.`;
         window.location.href = `tel:${s.phone}`;
@@ -1044,6 +1078,20 @@
     h.innerHTML = parts.map(p => `<span class="ln"><span>${p}</span></span>`).join("");
   });
   const nav = $("#nav");
+  /* menú móvil: el botón abre los enlaces en un panel; se cierra al elegir, con Esc, al tocar fuera o al pasar a escritorio */
+  (() => {
+    const btn = $("#navMenu"), links = $("#navLinks");
+    const set = open => {
+      nav.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open);
+      btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    };
+    btn.addEventListener("click", () => set(!nav.classList.contains("is-open")));
+    links.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("click", e => { if (nav.classList.contains("is-open") && !nav.contains(e.target)) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("is-open")) { set(false); btn.focus(); } });
+    matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) set(false); });
+  })();
   ScrollTrigger.create({ start: 40, end: "max", onToggle: self => nav.classList.toggle("is-solid", self.isActive) });
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     $$(".reveal").forEach(h => gsap.from($$(".ln > span", h), { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.09, scrollTrigger: { trigger: h, start: "top 85%" } }));
@@ -1053,7 +1101,8 @@
     $$(".store").forEach(st => {
       const frame = $(".store__frame", st), img = $("img", frame);
       const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: "top 92%", end: "top 30%", scrub: 0.6 } });
-      tl.fromTo(frame, { clipPath: "inset(9% 7% 9% 7% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "none" }, 0)
+      // the window grows to full size with a transform (GPU only); animating clip-path repainted the photo every frame
+      tl.fromTo(frame, { scale: .86 }, { scale: 1, ease: "none" }, 0)
         .fromTo(img, { scale: 1.16 }, { scale: 1, ease: "none" }, 0)
         .fromTo($(".store__plate", st), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.15, ease: "none" }, 0.35);
       gsap.from($(".store__year", st), { yPercent: 35, opacity: 0, duration: 1.1, ease: "power4.out", scrollTrigger: { trigger: st, start: "top 60%" } });
@@ -1090,10 +1139,12 @@
     const frames = new Array(N + 1);
     const load = i => new Promise(res => { const im = new Image(); im.decoding = "async"; im.onload = () => { frames[i] = im; res(im); }; im.onerror = () => res(null); im.src = src(i); });
     const layer = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d")); return c; };
-    // vapor: una voluta suave generada una sola vez
-    const wisp = layer(260, 480, g => {
+    // vapor: una voluta suave, generada recién la primera vez que se dibuja (el desenfoque del canvas es caro
+    // y no debe frenar el arranque) y a la mitad de resolución: igual es borrosa y se ve idéntica
+    let wisp = null;
+    const makeWisp = () => layer(130, 240, g => {
       // un trazo ondulado y difuminado; se guarda con alfa alto y se dibuja muy tenue (evita bandas)
-      g.filter = "blur(18px)"; g.lineCap = "round";
+      g.scale(.5, .5); g.filter = "blur(9px)"; g.lineCap = "round";
       for (let j = 0; j < 3; j++) {
         g.beginPath();
         for (let i = 0; i <= 40; i++) {
@@ -1126,6 +1177,7 @@
       if (ready && !running) draw(seq.t, 0);
     };
     const steam = now => {
+      wisp = wisp || makeWisp();
       ctx.save(); ctx.globalCompositeOperation = "screen";
       for (let i = 0; i < 3; i++) {
         const q = ((now / 7.5) + i / 3) % 1, a = Math.sin(Math.PI * q);
