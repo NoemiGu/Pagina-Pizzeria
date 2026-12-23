@@ -1,0 +1,47 @@
+/* ==========================================================
+   Arma tu pizza
+   ========================================================== */
+.arma{background:linear-gradient(180deg,var(--carbon-1) 0%,var(--carbon) 100%)}
+.arma__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:start}
+.arma__visual{position:sticky;top:calc(var(--nav-h) + 30px);aspect-ratio:1/.74}
+.arma__board{position:absolute;inset:0}
+.arma__disc,.arma__edge{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translateY(-50%) scaleY(.74)}
+.arma__edge{top:calc(50% + 14px);background:var(--tabla);box-shadow:0 40px 70px rgba(0,0,0,.6)}
+.arma__spin,.arma__spin img{width:100%;height:100%}
+/* layered Blender renders: every layer shares one camera, so they stack pixel-aligned */
+.arma__pizza{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1000/760;translate:-50% -50%;pointer-events:none}
+.arma__lift,.arma__tops{position:absolute;inset:0;transform-origin:50% 55%}
+.arma__tops{z-index:5}
+.arma__pizza .alayer{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity,clip-path}
+.sizes{display:flex;gap:12px;border:0;padding:0;margin:0 0 34px}
+.sizes legend,.agroup legend{font:500 var(--fs-sm)/1 var(--f-text);letter-spacing:.08em;color:var(--marfil-3);margin-bottom:14px;padding:0}
+.sizes label{flex:1;cursor:pointer}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes .sz{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--hair);transition:border-color .3s, background-color .3s}
+.sizes .sz b{font:700 var(--fd-lg)/1 var(--f-display)}
+.sizes .sz span{font-size:var(--fs-sm);color:var(--marfil-2)}
+.sizes .sz em{font-style:normal;font-size:var(--fs-sm);color:var(--marfil-3);font-variant-numeric:tabular-nums}
+.sizes input:checked + .sz{border-color:var(--fuego);background:var(--fuego-velo)}
+.sizes input:focus-visible + .sz{outline:2px solid var(--fuego-hi);outline-offset:3px}
+.agroup{border:0;padding:0;margin:0 0 28px}
+.agroup legend{display:flex;gap:10px;align-items:baseline;width:100%}
+.agroup legend small{font-size:var(--fs-xs);letter-spacing:.02em;color:var(--marfil-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--hair);font-size:var(--fs-ui);transition:background-color .25s, border-color .25s, color .25s}
+.chip span i{font-style:normal;color:var(--marfil-3);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.chip input:checked + span{background:var(--marfil);color:var(--carbon);border-color:var(--marfil)}
+.chip input:checked + span i{color:var(--nogal)}
+.chip input:focus-visible + span{outline:2px solid var(--fuego-hi);outline-offset:2px}
+.chip input:disabled + span{opacity:.35;cursor:not-allowed}
+.agroup__msg{font-size:var(--fs-sm);color:var(--fuego-hi);margin:10px 0 0;min-height:1em}
+.arma__bar{
+  position:sticky;bottom:18px;z-index:20;margin:40px auto 0;max-width:720px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 24px;border-radius:var(--r-pill);
+  background:var(--vidrio);border:1px solid var(--hair);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+}
+.arma__bar p{margin:0;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.sin-pedidos .arma__bar{max-width:420px;padding:14px 26px}
+.arma__bar #armaSummary{font-size:var(--fs-ui);color:var(--marfil-2)}
+.arma__bar .price{font:700 var(--fd-lg)/1 var(--f-display)}

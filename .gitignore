@@ -1,6 +1,8 @@
-# PNG intermedios del render de Blender (se regeneran con blender/pizza_hero.py)
-blender/render/
-*.blend1
-
 # Configuración personal de Claude Code (no compartir)
 .claude/settings.local.json
+
+# Copia en un solo archivo (se genera con herramientas/bundle.py)
+lantica-sitio.html
+
+# Archivos temporales de Playwright MCP
+.playwright-mcp/

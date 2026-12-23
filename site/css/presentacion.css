@@ -1,0 +1,43 @@
+/* ==========================================================
+   Presentación (primera pantalla)
+   ========================================================== */
+/* tipografías propias de esta pantalla (licencia OFL en la misma carpeta) */
+@font-face{font-family:HornoText;src:url(../assets/fonts/DMSans-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:HornoDisplay;src:url(../assets/fonts/CormorantGaramond-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:HornoDisplay;src:url(../assets/fonts/CormorantGaramond-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+.intro{position:relative;background:#100a06;color:#f7e8d2}
+.oven__stage{position:relative;height:100vh;height:100svh;isolation:isolate;overflow:hidden}
+.oven__poster,.oven__canvas,.oven__shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.oven__poster{object-fit:cover;object-position:center}
+/* capas vivas sobre el fotograma: luz en la pared, llama y vapor (horno.js las ubica) */
+.oven__wall{position:absolute;visibility:hidden;pointer-events:none;mix-blend-mode:soft-light}
+.oven__combustion{position:absolute;visibility:hidden;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.oven__combustion img{display:block;max-width:none;transform-origin:0 0;will-change:transform}
+.oven__air{position:absolute;visibility:hidden;pointer-events:none}
+.oven__air canvas{display:block;width:100%;height:100%}
+/* el velo de arriba y abajo es fijo; el lateral acompaña al título y se va con él (--intro) */
+.oven__shade{background:linear-gradient(180deg,rgba(12,6,2,.48),transparent 22%,transparent 80%,rgba(12,6,2,.77))}
+.oven__shade::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,7,2,.77),rgba(19,9,3,.42) 32%,transparent 63%);opacity:var(--intro,1)}
+.oven__title{position:absolute;top:51%;left:calc(var(--pad) - .045em);transform:translateY(-50%);pointer-events:none;
+  font-size:min(10.45vw,18vh);text-shadow:0 2px 27px rgba(11,5,1,.24)}
+.oven__title p{display:flex;align-items:center;gap:1.25em;margin:0 0 min(3vh,2.1vw) .55em;
+  font:400 clamp(11px,.87vw,16px)/1.4 HornoText,var(--f-text);letter-spacing:.24em;text-transform:uppercase}
+.oven__title p i{flex:none;width:3.1em;height:1px;background:#efa060}
+.oven__title h1{margin:0;font:500 1em/.83 HornoDisplay,Georgia,serif;letter-spacing:-.057em}
+.oven__title h1 span{letter-spacing:-.11em}
+.oven__title em{display:block;margin-top:.05em;font-size:.98em;letter-spacing:-.04em;padding-right:.13em}
+.oven__cta{display:flex;width:fit-content;margin:clamp(20px,4vh,40px) 0 0 3px;pointer-events:auto;text-shadow:none}
+@media (orientation:portrait){
+  .oven__title{top:16%;left:0;right:0;transform:none;text-align:center;font-size:min(19vw,10.6svh)}
+  .oven__title p{justify-content:center;margin:0 auto 1.8svh;font-size:clamp(10px,2.4vw,14px)}
+  .oven__title p i{display:none}
+  .oven__cta{margin:clamp(18px,3svh,28px) auto 0}
+  .oven__shade::before{background:linear-gradient(#11090594,rgba(15,7,3,.15) 34%,transparent 54%)}
+}
+@media (orientation:landscape) and (max-height:540px){.oven__title{top:57%;font-size:15.5vh}.oven__cta{margin-top:14px;height:44px}}
+@media (prefers-reduced-motion:reduce){
+  .oven__canvas,.oven__wall,.oven__combustion,.oven__air{display:none}
+  .oven__title{top:19%;transform:none;font-size:min(6.8vw,10vh)}
+  .oven__shade::before{opacity:.4}
+}
+@media (prefers-reduced-motion:reduce) and (orientation:portrait){.oven__title{top:14%;font-size:min(18vw,10svh)}}

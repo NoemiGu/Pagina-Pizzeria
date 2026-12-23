@@ -1,0 +1,86 @@
+/* ==========================================================
+   La carta: introducción a las tres partes
+   ========================================================== */
+.part-kicker{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 var(--fs-sm)/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;color:var(--marfil-2)}
+.part-kicker b{font-weight:600;color:var(--fuego-hi)}
+.carta-intro{padding:clamp(90px,13vh,160px) var(--pad) clamp(60px,8vh,100px)}
+.carta-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.carta-parts a{display:flex;flex-direction:column;gap:8px;height:100%;padding:26px 26px 24px;border-radius:var(--r-lg);text-decoration:none;
+  border:1px solid var(--hair);transition:border-color .3s, background-color .3s}
+.carta-parts a:hover{border-color:var(--fuego);background:var(--fuego-velo)}
+.carta-parts b{font:600 var(--fs-sm)/1 var(--f-text);letter-spacing:.14em;color:var(--fuego-hi)}
+.carta-parts span{font:700 clamp(24px,2.2vw,32px)/1.05 var(--f-display);letter-spacing:-.02em;margin-top:18px}
+.carta-parts i{font-style:normal;font-size:var(--fs-md);color:var(--marfil-3)}
+
+/* ==========================================================
+   Hero / turntable
+   ========================================================== */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 70% 60%, #2a1f18 0%, var(--carbon) 62%),
+    var(--carbon);
+  touch-action:pan-y;
+}
+.stage{position:absolute;inset:0;cursor:grab;z-index:0;isolation:isolate}
+.stage.is-dragging{cursor:grabbing}
+.stage__board,.stage__edge{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.stage__board{border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.stage__board img{width:100%;height:100%;user-select:none;pointer-events:none}
+.stage__edge{border-radius:50%;background:var(--tabla);
+  box-shadow:0 40px 80px rgba(0,0,0,.55), 0 10px 22px rgba(0,0,0,.6)}
+.stage__ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage__ring text{font:700 30px var(--f-display);letter-spacing:.32em;fill:rgba(20,13,9,.5)}
+.stage__dishes{position:absolute;inset:0;pointer-events:none}
+.dish,.dish-shadow,.prop{position:absolute;left:0;top:0;will-change:transform,opacity;transform-origin:50% 50%}
+.dish img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.dish__shade{position:absolute;inset:0;background:#120c08;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:0}
+.dish-shadow{border-radius:50%;
+  background:radial-gradient(closest-side, rgba(8,5,3,.82), rgba(8,5,3,.5) 55%, rgba(8,5,3,0) 100%);
+  filter:blur(6px)}
+.prop img{width:100%;height:auto;user-select:none}
+.stage__light{position:absolute;inset:0;pointer-events:none;z-index:400;
+  background:
+    linear-gradient(90deg, rgba(25,20,16,.92) 0%, rgba(25,20,16,.72) 26%, rgba(25,20,16,0) 52%),
+    linear-gradient(180deg, rgba(25,20,16,.85) 0%, rgba(25,20,16,0) 24%, rgba(25,20,16,0) 78%, rgba(25,20,16,.9) 100%),
+    radial-gradient(60% 55% at 64% 62%, rgba(255,196,140,.10), rgba(255,196,140,0) 70%);
+}
+
+.hero__ui{position:absolute;inset:0;z-index:2;pointer-events:none;padding:calc(var(--nav-h) + 14px) var(--pad) 40px}
+.hero__ui > *{pointer-events:auto}
+.hero__kicker{margin-bottom:16px}
+.families{display:flex;gap:6px;flex-wrap:wrap;position:relative;width:max-content;max-width:100%}
+.families button{
+  position:relative;height:38px;padding:0 16px;border-radius:var(--r-pill);font-size:var(--fs-ui);letter-spacing:.04em;color:var(--marfil-2);
+  transition:color .3s;
+}
+.families button[aria-selected="true"]{color:var(--carbon)}
+.families button:hover:not([aria-selected="true"]){color:var(--marfil)}
+.families__pill{position:absolute;left:0;top:0;height:38px;border-radius:var(--r-pill);background:var(--marfil);z-index:-1}
+.families button span{position:relative;z-index:1}
+
+.hero__info{position:absolute;left:var(--pad);top:50%;transform:translateY(-44%);width:min(36vw,500px)}
+.hero__index{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:500 var(--fs-sm)/1 var(--f-text);letter-spacing:.14em;color:var(--marfil-2);font-variant-numeric:tabular-nums}
+.hero__index-line{width:72px;height:1px;background:var(--hair);position:relative;overflow:hidden}
+.hero__index-line i{position:absolute;inset:0;background:var(--fuego);transform-origin:0 50%;transform:scaleX(.25)}
+.hero__title{
+  margin:0 0 20px;font:800 clamp(52px,6.6vw,112px)/.9 var(--f-display);letter-spacing:-.04em;font-variation-settings:"opsz" 96;
+  min-height:1.8em;display:flex;flex-wrap:wrap;align-content:flex-end;
+}
+.hero__title .w{display:inline-block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em;margin-right:.22em}
+.hero__title .w:last-child{margin-right:0}
+.hero__title .w > span{display:inline-block;will-change:transform}
+.hero__line{margin:0 0 22px;max-width:40ch;color:var(--marfil-2);font-size:var(--fs-lg);line-height:1.55;min-height:3.1em}
+.hero__buy{display:flex;align-items:center;gap:22px;margin-top:30px}
+.hero__price{margin:0;display:flex;flex-direction:column;gap:4px}
+.hero__price .price{font:700 34px/1 var(--f-display);letter-spacing:-.02em}
+.hero__size{font-size:var(--fs-sm);letter-spacing:.06em;color:var(--marfil-3)}
+
+.hero__controls{position:absolute;right:var(--pad);bottom:40px;display:flex;align-items:center;gap:16px}
+.dots{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.dots button{width:30px;height:30px;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--marfil-3);transition:transform .35s var(--ease), background-color .35s}
+.dots button[aria-current="true"]::before{background:var(--fuego);transform:scale(1.5)}
+.hero__hint{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);margin:0;font-size:var(--fs-sm);letter-spacing:.08em;color:var(--marfil-3);pointer-events:none}
+
+.tags li.tag--ejemplo{border-style:dashed;color:var(--fuego-hi);border-color:rgba(213,108,72,.5)}

@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L'Antica · Pizza artesana en Concepción</title>
-<meta name="description" content="Pizzas artesanales de masa reposada, trabajadas a mano y horneadas. 23 recetas en tres tamaños. Revisa la carta y visítanos en Concepción.">
+<title>L'Antica Pizzería · Pizza artesana en Concepción</title>
+<meta name="description" content="Pizzería en el centro de Concepción: 23 pizzas artesanas de masa reposada, en tres tamaños. Visítanos en Angol 537 u Orompello 394 y reserva tu mesa.">
 <meta name="theme-color" content="#191410">
 <!-- Compartir (WhatsApp, Facebook, X…). Al publicar en un dominio: poner la URL completa en og:image/twitter:image
-     (https://tu-dominio/assets/og.jpg) y agregar <link rel="canonical"> y <meta property="og:url"> con la dirección del sitio. -->
+     (https://tu-dominio/assets/marca/og.jpg) y agregar <link rel="canonical"> y <meta property="og:url"> con la dirección del sitio. -->
 <meta property="og:type" content="restaurant">
 <meta property="og:site_name" content="L'Antica">
 <meta property="og:locale" content="es_CL">
-<meta property="og:title" content="L'Antica · Pizza artesana en Concepción">
-<meta property="og:description" content="Pizzas de masa reposada, trabajadas a mano y horneadas. Dos locales en Concepción: Angol 537 y Orompello 394. Revisa la carta y reserva tu mesa.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:title" content="L'Antica Pizzería · Pizza artesana en Concepción">
+<meta property="og:description" content="Pizzas de masa reposada, trabajadas a mano y horneadas. Dos locales en Concepción: Angol 537 y Orompello 394. Reserva tu mesa.">
+<meta property="og:image" content="assets/marca/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Salón de L'Antica Pizzería Restaurante en Angol 537, Concepción">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="L'Antica · Pizza artesana en Concepción">
+<meta name="twitter:title" content="L'Antica Pizzería · Pizza artesana en Concepción">
 <meta name="twitter:description" content="Pizzas de masa reposada, trabajadas a mano y horneadas. Dos locales en Concepción.">
-<meta name="twitter:image" content="assets/og.jpg">
+<meta name="twitter:image" content="assets/marca/og.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +28,7 @@
     {
       "@type": "Restaurant",
       "name": "L'Antica Pizzería Restaurante",
-      "image": "assets/og.jpg",
+      "image": "assets/marca/og.jpg",
       "servesCuisine": ["Pizza", "Italiana"],
       "telephone": "+56412980827",
       "address": { "@type": "PostalAddress", "streetAddress": "Angol 537", "addressLocality": "Concepción", "addressRegion": "Biobío", "addressCountry": "CL" },
@@ -39,7 +39,7 @@
     {
       "@type": "Restaurant",
       "name": "L'Antica Express",
-      "image": "assets/og.jpg",
+      "image": "assets/marca/og.jpg",
       "servesCuisine": ["Pizza", "Italiana"],
       "telephone": "+56974938288",
       "address": { "@type": "PostalAddress", "streetAddress": "Orompello 394", "addressLocality": "Concepción", "addressRegion": "Biobío", "addressCountry": "CL" },
@@ -50,18 +50,27 @@
   ]
 }
 </script>
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="assets/marca/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero/d/001.webp" imagesrcset="assets/hero/m/001.webp 640w, assets/hero/d/001.webp 1100w" imagesizes="(max-width: 900px) 100vw, 50vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/presentacion.css">
+<link rel="stylesheet" href="css/promociones.css">
+<link rel="stylesheet" href="css/tamanos.css">
+<link rel="stylesheet" href="css/carta.css">
+<link rel="stylesheet" href="css/arma.css">
+<link rel="stylesheet" href="css/locales.css">
+<link rel="stylesheet" href="css/sabores.css">
+<link rel="stylesheet" href="css/reservas.css">
+<link rel="stylesheet" href="css/paneles.css">
+<link rel="stylesheet" href="css/adaptable.css">
 </head>
 <body>
 <a class="skip" href="#la-carta">Saltar a la carta</a>
 
 <header class="nav" id="nav">
-  <a class="nav__logo" href="#inicio" aria-label="L'Antica, inicio"><img src="assets/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241"></a>
+  <a class="nav__logo" href="#inicio" aria-label="L'Antica, inicio"><img src="assets/marca/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241"></a>
   <nav class="nav__links" id="navLinks" aria-label="Secciones">
     <a href="#locales">Historia</a>
     <a href="#reservas">Reservas</a>
@@ -78,16 +87,24 @@
 <main id="top">
   <!-- ============ PRESENTACIÓN ============ -->
   <section class="intro" id="inicio" aria-labelledby="introTitle">
-    <!-- pizza 3D renderizada en Blender (blender/pizza_hero.py); el canvas recorre la secuencia con el scroll (ver app.js, PRESENTACIÓN) -->
-    <div class="intro__art" aria-hidden="true">
-      <img class="intro__still" src="assets/hero/d/001.webp" srcset="assets/hero/m/001.webp 640w, assets/hero/d/001.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="" width="1100" height="920" fetchpriority="high" decoding="async">
-      <canvas class="intro__canvas" id="introCanvas"></canvas>
-    </div>
-    <div class="intro__copy">
-      <p class="intro__kicker">Pizza artesana en Concepción</p>
-      <h1 class="intro__title" id="introTitle">L'Antica</h1>
-      <p class="intro__lead">Masa reposada, trabajada a mano y horneada. Recetas de la casa en tres tamaños, en dos locales del centro de Concepción.</p>
-      <p class="intro__places"><a href="#locales">Angol 537</a><span aria-hidden="true">·</span><a href="#locales">Orompello 394</a></p>
+    <!-- horno de leña: el scroll recorre la cocción (240 fotogramas) y el fuego, las brasas y el vapor siguen vivos en pausa (assets/horno/horno.js) -->
+    <div class="oven__stage">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" sizes="100vw" srcset="assets/horno/poster-mobile-240-small.webp 540w, assets/horno/poster-mobile-240.webp 1080w">
+        <source media="(prefers-reduced-motion: reduce)" sizes="100vw" srcset="assets/horno/poster-main-240-small.webp 960w, assets/horno/poster-main-240.webp 1920w">
+        <source media="(orientation: portrait)" sizes="100vw" srcset="assets/horno/poster-mobile-001-small.webp 540w, assets/horno/poster-mobile-001.webp 1080w">
+        <img class="oven__poster" src="assets/horno/poster-main-001.webp" sizes="100vw" srcset="assets/horno/poster-main-001-small.webp 960w, assets/horno/poster-main-001.webp 1920w" alt="Pizza Margherita en un horno de piedra con leña encendida" fetchpriority="high">
+      </picture>
+      <canvas class="oven__canvas" aria-hidden="true"></canvas>
+      <canvas class="oven__wall" aria-hidden="true"></canvas>
+      <div class="oven__combustion" aria-hidden="true"><img alt="" draggable="false"></div>
+      <div class="oven__air" aria-hidden="true"></div>
+      <div class="oven__shade"></div>
+      <div class="oven__title">
+        <p><i></i>Pizza artesana en Concepción</p>
+        <h1 id="introTitle">L<span>’</span>Antica <em>Pizzería</em></h1>
+        <a class="btn btn--fire oven__cta" href="#reservas">Reservar mesa</a>
+      </div>
     </div>
   </section>
 
@@ -127,7 +144,7 @@
           <div class="sizes__rings">
             <span class="ring ring--38"></span><span class="ring ring--32"></span><span class="ring ring--25"></span>
           </div>
-          <img class="sizes__pizza" id="sizesPizza" src="assets/pizzas/lantica.webp" alt="" width="1100" height="814" loading="lazy" decoding="async">
+          <img class="sizes__pizza" id="sizesPizza" src="assets/pizzas/tres-tamanos.webp" alt="" width="937" height="714" loading="lazy" decoding="async">
           <img class="sizes__prop sizes__prop--a" src="assets/props/basil-a.webp" alt="" loading="lazy">
           <img class="sizes__prop sizes__prop--b" src="assets/props/tomato-vine.webp" alt="" loading="lazy">
         </div>
@@ -216,7 +233,7 @@
     <div class="stage" id="stage" aria-hidden="true">
       <div class="stage__edge" id="boardEdge"></div>
       <div class="stage__board" id="board">
-        <img src="assets/board.webp" alt="" draggable="false">
+        <img src="assets/props/board.webp" alt="" draggable="false" loading="lazy">
         <svg class="stage__ring" viewBox="0 0 1000 1000">
           <defs><path id="ringPath" d="M500,500 m-438,0 a438,438 0 1,1 876,0 a438,438 0 1,1 -876,0"/></defs>
           <circle cx="500" cy="500" r="462" fill="none" stroke="rgba(25,20,16,.55)" stroke-width="2"/>
@@ -229,12 +246,12 @@
     </div>
 
     <div class="hero__ui">
-      <p class="part-kicker hero__kicker" id="promosKicker"><b>01</b> Promociones</p>
+      <h3 class="part-kicker hero__kicker" id="promosKicker"><b>01</b> Promociones</h3>
       <div class="families" role="tablist" aria-label="Tipos de promoción" id="families"></div>
 
       <div class="hero__info" id="heroInfo">
         <p class="hero__index"><span id="idxNow">01</span><span class="hero__index-line"><i id="idxBar"></i></span><span id="idxTotal">04</span></p>
-        <h3 class="hero__title" id="heroTitle" aria-live="polite"></h3>
+        <h4 class="hero__title" id="heroTitle" aria-live="polite"></h4>
         <p class="hero__line" id="heroLine"></p>
         <ul class="tags" id="heroTags"></ul>
         <div class="hero__buy" id="heroBuy">
@@ -257,19 +274,19 @@
   <section class="arma" id="arma" aria-labelledby="armaTitle">
     <p class="part-kicker"><b>02</b> Arma tu pizza</p>
     <header class="section-head">
-      <h2 class="display reveal" id="armaTitle">Arma tu pizza</h2>
+      <h3 class="display reveal" id="armaTitle">Arma tu pizza</h3>
       <p class="fade">Elige el tamaño y la base, y suma los ingredientes que quieras. El precio se actualiza a medida que eliges.</p>
     </header>
     <div class="arma__grid">
       <div class="arma__visual" aria-hidden="true">
-        <div class="arma__board" id="armaBoard"><div class="arma__edge"></div><div class="arma__disc"><div class="arma__spin" id="armaDisc"><img src="assets/board.webp" alt="" loading="lazy"></div></div></div>
+        <div class="arma__board" id="armaBoard"><div class="arma__edge"></div><div class="arma__disc"><div class="arma__spin" id="armaDisc"><img src="assets/props/board.webp" alt="" loading="lazy"></div></div></div>
         <div class="arma__pizza" id="armaPizza">
           <div class="arma__lift" id="armaLift">
-            <img class="alayer" data-layer="L_dough" src="assets/arma/L_dough.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_dough_double" src="assets/arma/L_dough_double.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_sauce_tomato" src="assets/arma/L_sauce_tomato.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_sauce_cream" src="assets/arma/L_sauce_cream.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_cheese" src="assets/arma/L_cheese.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_dough" loading="lazy" src="assets/arma/L_dough.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_dough_double" loading="lazy" src="assets/arma/L_dough_double.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_sauce_tomato" loading="lazy" src="assets/arma/L_sauce_tomato.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_sauce_cream" loading="lazy" src="assets/arma/L_sauce_cream.webp" alt="" decoding="async">
+            <img class="alayer" data-layer="L_cheese" loading="lazy" src="assets/arma/L_cheese.webp" alt="" decoding="async">
             <div class="arma__tops" id="armaTops"></div>
           </div>
         </div>
@@ -289,7 +306,7 @@
   <section class="carta" id="carta" aria-labelledby="cartaTitle">
     <p class="part-kicker"><b>03</b> La carta completa</p>
     <header class="section-head">
-      <h2 class="display reveal" id="cartaTitle">La carta completa</h2>
+      <h3 class="display reveal" id="cartaTitle">La carta completa</h3>
       <p class="fade">Cada receta en sus tres tamaños. Toca una pizza para ver el detalle<span data-pedido> y agregarla a tu pedido</span>.</p>
     </header>
     <div class="filter" role="tablist" aria-label="Filtrar pizzas" id="cartaFilter"></div>
@@ -310,7 +327,7 @@
 </main>
 
 <footer class="footer">
-  <img src="assets/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241" loading="lazy">
+  <img src="assets/marca/logo.webp" alt="L'Antica Pizza Artesana" width="800" height="241" loading="lazy">
   <p>Pizza artesana en Concepción, Chile.</p>
   <nav aria-label="Redes y pedidos" id="footLinks"></nav>
 </footer>
@@ -363,7 +380,20 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/swiper-lite.min.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="js/data.js"></script>
+<script src="js/horno.js"></script>
+<!-- las secciones comparten variables: respetar este orden (utilidades primero, inicio al final) -->
+<script src="js/utilidades.js"></script>
+<script src="js/promociones.js"></script>
+<script src="js/detalle.js"></script>
+<script src="js/pedido.js"></script>
+<script src="js/tamanos.js"></script>
+<script src="js/sabores.js"></script>
+<script src="js/carta.js"></script>
+<script src="js/arma.js"></script>
+<script src="js/locales.js"></script>
+<script src="js/reservas.js"></script>
+<script src="js/navegacion.js"></script>
+<script src="js/inicio.js"></script>
 </body>
 </html>
