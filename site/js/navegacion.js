@@ -23,7 +23,8 @@ const nav = $("#nav");
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("is-open")) { set(false); btn.focus(); } });
   matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) set(false); });
 })();
-ScrollTrigger.create({ start: 40, end: "max", onToggle: self => nav.classList.toggle("is-solid", self.isActive) });
+// Transparente durante el horno; se oscurece al llegar a la primera sección (refreshPriority bajo: se calcula después del pin del horno).
+ScrollTrigger.create({ trigger: "#locales", start: () => "top " + nav.offsetHeight + "px", end: "max", refreshPriority: -1, onToggle: self => nav.classList.toggle("is-solid", self.isActive) });
 gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
   $$(".reveal").forEach(h => gsap.from($$(".ln > span", h), { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.09, scrollTrigger: { trigger: h, start: "top 85%" } }));
   $$(".fade").forEach(f => gsap.from(f, { opacity: 0, y: 24, duration: 1, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } }));

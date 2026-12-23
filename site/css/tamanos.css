@@ -17,18 +17,15 @@
 .stats dt{font-size:var(--fs-sm);font-weight:500;letter-spacing:.05em;color:var(--size-muted);max-width:12ch}
 .story__visual{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,32px);min-width:0;width:100%}
 /* the box is 1 : .74, close to the pizza photo (937x714, object-fit: contain), and is capped by the viewport height so pizza + legend always fit */
-.story__sizes{position:relative;aspect-ratio:1/.74;width:min(100%, 760px, calc((100svh - var(--nav-h) - 190px) / .74));min-width:240px}
+.story__sizes{position:relative;transform-origin:50% 50%;aspect-ratio:1/.74;width:min(100%, 760px, calc((100svh - var(--nav-h) - 190px) / .74));min-width:240px}
 .sizes__rings{position:absolute;inset:0}
 .ring{position:absolute;left:50%;top:50%;border:1px dashed rgba(130,77,40,.46);border-radius:50%;transform:translate(-50%,-50%)}
-.ring--38{width:100%;height:100%}
+.sizes__ring38{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:block}
 .ring--32{width:84.2%;height:84.2%}
 .ring--25{width:65.8%;height:65.8%}
 /* centred with offsets, not translate(-50%): GSAP scales/rotates this element and would bake a 0px offset in if the lazy image had no height yet */
 .sizes__pizza{position:absolute;left:17.1%;top:17.1%;width:65.8%;height:65.8%;object-fit:contain;transform-origin:50% 50%;
   filter:drop-shadow(4px 6px 4px rgba(80,41,13,.18)) drop-shadow(9px 15px 14px rgba(87,48,18,.22))}
-.sizes__prop{position:absolute;width:20%;filter:url(#sizesPropLight) drop-shadow(3px 6px 5px rgba(69,35,13,.2))}
-.sizes__prop--a{left:-4%;top:58%}
-.sizes__prop--b{right:-3%;top:-6%;width:22%}
 .sizes__legend{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:clamp(20px,3vw,44px)}
 .sizes__legend li{position:relative;display:flex;flex-direction:column;gap:2px;color:var(--size-muted);transition:color .4s}
 .sizes__legend li.is-on{color:var(--size-accent)}
@@ -37,5 +34,4 @@
 .sizes__legend li.is-on::after{transform:scaleX(1)}
 .sizes__legend b{font:700 var(--fd-md)/1 var(--f-display)}
 .sizes__legend span{font-size:var(--fs-sm);font-weight:500;letter-spacing:.05em}
-.sizes__legend em{font-style:normal;font-weight:600;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.sizes__legend li,.sizes__legend li::after{transition:none}}

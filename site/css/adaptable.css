@@ -62,8 +62,6 @@
   .story__lead{font-size:var(--fs-base);margin:18px 0 26px}
   .story__pin{height:auto;min-height:100svh;padding-bottom:40px}
   .story__sizes{width:min(88%, 420px)}
-  .sizes__prop--b{top:6%;width:18%}
-  .sizes__prop--a{top:48%;width:17%}
   .sizes__legend{width:min(100%, 420px);justify-content:space-between}
   .stats dd{font-size:40px}
 
