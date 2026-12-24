@@ -929,15 +929,15 @@ window.LANTICA={
       {
        "id": "C9pqGbrFKh3Am8qFd",
        "name": "Insalata di casa",
-       "desc": "Lechuga de la estacion, rúcula, manzana, salsa de yogurt, queso de cabra, nueces y toque de romero",
+       "desc": "Lechuga de la estación, rúcula, manzana, salsa de yogurt, queso de cabra, nueces y toque de romero",
        "price": 8900,
        "url": "https://lanticapizza.getjusto.com/pedir/C9pqGbrFKh3Am8qFd/insalata-di-casa",
        "img": "assets/carta/insalata-di-casa.webp"
       },
       {
        "id": "6DGsd2uze6fLHLLtg",
-       "name": "Insalata lantica",
-       "desc": "Lechuga de la estación, rúcula, camarón ecuatoriano y berengenas salteadas, queso parmesano y vinagreta agridulde",
+       "name": "Insalata L'Antica",
+       "desc": "Lechuga de la estación, rúcula, camarón ecuatoriano y berenjenas salteadas, queso parmesano y vinagreta agridulde",
        "price": 9700,
        "url": "https://lanticapizza.getjusto.com/pedir/6DGsd2uze6fLHLLtg/insalata-lantica",
        "img": "assets/carta/insalata-lantica.webp"
@@ -1004,7 +1004,7 @@ window.LANTICA={
      "items": [
       {
        "id": "p5JddSXCkSkvA6ASH",
-       "name": "Bruschettas variadas (4unidades)",
+       "name": "Bruschettas variadas (4 unidades)",
        "desc": "",
        "price": 6900,
        "url": "https://lanticapizza.getjusto.com/pedir/p5JddSXCkSkvA6ASH/brusquetas-variadas-4unidades",
@@ -1063,7 +1063,7 @@ window.LANTICA={
      "items": [
       {
        "id": "avc3qYoggtJTqJoZ9",
-       "name": "Calzone L'antica",
+       "name": "Calzone L'Antica",
        "desc": "Base salsa italiana y mozzarella, Jamón ahumado, Salame y Champiñón",
        "price": 8100,
        "url": "https://lanticapizza.getjusto.com/pedir/avc3qYoggtJTqJoZ9/calzone-lantica-ind-25cm",
@@ -1071,7 +1071,7 @@ window.LANTICA={
       },
       {
        "id": "xNPGp3Q8n4qvmNrKs",
-       "name": "Calzone L´antica Pimiento",
+       "name": "Calzone L'Antica Pimiento",
        "desc": "Base italiana y mozzarella, pimiento, choclo y jamón ahumado.",
        "price": 7900,
        "url": "https://lanticapizza.getjusto.com/pedir/xNPGp3Q8n4qvmNrKs/calzone-lantica-pimiento-25-cm",
@@ -1092,7 +1092,7 @@ window.LANTICA={
      "items": [
       {
        "id": "xAA83dBcmKbNERxzF",
-       "name": "Calzone L'antica",
+       "name": "Calzone L'Antica",
        "desc": "Base salsa italiana y mozzarella, Jamón ahumado, Champiñón y Salame",
        "price": 13800,
        "url": "https://lanticapizza.getjusto.com/pedir/xAA83dBcmKbNERxzF/calzone-lantica-32cm-2pers",
@@ -1100,7 +1100,7 @@ window.LANTICA={
       },
       {
        "id": "9LTE2PTQgNABx7H5c",
-       "name": "Calzone L´antica Pimiento",
+       "name": "Calzone L'Antica Pimiento",
        "desc": "Base italiana y mozzarella, pimiento, choclo y jamón ahumado.",
        "price": 13500,
        "url": "https://lanticapizza.getjusto.com/pedir/9LTE2PTQgNABx7H5c/calzone-lantica-pimiento-32-cm",
@@ -1121,7 +1121,7 @@ window.LANTICA={
      "items": [
       {
        "id": "Gnz7hdD3syA4QAJSg",
-       "name": "Focaccia Clasica individual 25 cm",
+       "name": "Focaccia Clásica individual 25 cm",
        "desc": "Mozzarella, cebolla y toque de romero",
        "price": 6100,
        "url": "https://lanticapizza.getjusto.com/pedir/Gnz7hdD3syA4QAJSg/2-focaccia-clasica-individual-25-cm",
@@ -1129,7 +1129,7 @@ window.LANTICA={
       },
       {
        "id": "AX3oQd82hnXcL6qWR",
-       "name": "Focaccia Clasica Familiar 38 cm",
+       "name": "Focaccia Clásica Familiar 38 cm",
        "desc": "Mozzarella, cebolla y toque de romero",
        "price": 12900,
        "url": "https://lanticapizza.getjusto.com/pedir/AX3oQd82hnXcL6qWR/focaccia-clasica-familiar-38-cm",
@@ -1137,7 +1137,7 @@ window.LANTICA={
       },
       {
        "id": "s7FXhQ9q3Rwd2QnQQ",
-       "name": "Focaccia Clasica Mediana 32cm",
+       "name": "Focaccia Clásica Mediana 32 cm",
        "desc": "Mozzarella, Cebolla, Oliva y Toque Romero",
        "price": 9990,
        "url": "https://lanticapizza.getjusto.com/pedir/s7FXhQ9q3Rwd2QnQQ/focaccia-clasica-mediana-32cm",
@@ -1145,7 +1145,7 @@ window.LANTICA={
       },
       {
        "id": "KtvhfdMx39KoKpkth",
-       "name": "Focaccia Iberica 25 cm",
+       "name": "Focaccia Ibérica 25 cm",
        "desc": "Base crema mozzarella, jamón ahumado y champiñones.",
        "price": 7400,
        "url": "https://lanticapizza.getjusto.com/pedir/KtvhfdMx39KoKpkth/focaccia-iberica-25-cm",
@@ -1224,7 +1224,7 @@ window.LANTICA={
       },
       {
        "id": "aMz2snZHpW8ztQr7J",
-       "name": "Torta de chocolate l´antica",
+       "name": "Torta de chocolate L'Antica",
        "desc": "",
        "price": 4900,
        "url": "https://lanticapizza.getjusto.com/pedir/aMz2snZHpW8ztQr7J/torta-de-chocolate-lantica",
@@ -1232,8 +1232,8 @@ window.LANTICA={
       },
       {
        "id": "tqp74mSEqYqheRvYP",
-       "name": "Trilogia l´antica",
-       "desc": "Degustacion de tres postres de la casa",
+       "name": "Trilogía L'Antica",
+       "desc": "Degustación de tres postres de la casa",
        "price": 7300,
        "url": "https://lanticapizza.getjusto.com/pedir/tqp74mSEqYqheRvYP/trilogia-lantica",
        "img": "assets/carta/trilogia-l-antica.webp"
@@ -1241,7 +1241,7 @@ window.LANTICA={
       {
        "id": "o4AGMkfDtqv78kYFK",
        "name": "Delicia",
-       "desc": "una delicia de frambuesa",
+       "desc": "Una delicia de frambuesa",
        "price": 2500,
        "url": "https://lanticapizza.getjusto.com/pedir/o4AGMkfDtqv78kYFK/delicia",
        "img": "assets/carta/delicia.webp"
@@ -1268,7 +1268,7 @@ window.LANTICA={
       {
        "id": "KZPbE2aw2jmojWayC",
        "name": "Fuzz West Coat",
-       "desc": "American Ipa",
+       "desc": "American IPA",
        "price": 4500,
        "url": "https://lanticapizza.getjusto.com/pedir/KZPbE2aw2jmojWayC/cerveza-artesanal-fuzz",
        "img": "assets/carta/fuzz-west-coat.webp"
@@ -1308,7 +1308,7 @@ window.LANTICA={
       {
        "id": "gshGcDyjukyEvy7E7",
        "name": "Fuzz Hop Experience",
-       "desc": "American Pal Ale",
+       "desc": "American Pale Ale",
        "price": 4500,
        "url": "https://lanticapizza.getjusto.com/pedir/gshGcDyjukyEvy7E7/cerveza-artesanal-fuzz",
        "img": "assets/carta/fuzz-hop-experience.webp"
@@ -1329,7 +1329,7 @@ window.LANTICA={
       {
        "id": "pkABQwaheaZm7Z8J3",
        "name": "Nuyun",
-       "desc": "Pais · 12.9°",
+       "desc": "País · 12.9°",
        "price": 10700,
        "url": "https://lanticapizza.getjusto.com/pedir/pkABQwaheaZm7Z8J3/nuyun",
        "img": "assets/carta/nuyun.webp"
@@ -1345,7 +1345,7 @@ window.LANTICA={
       {
        "id": "6tK6ApDMwuSmHbAzX",
        "name": "Santa Ema G.R",
-       "desc": "Carmener Gran Reserva",
+       "desc": "Carménère Gran Reserva",
        "price": 11900,
        "url": "https://lanticapizza.getjusto.com/pedir/6tK6ApDMwuSmHbAzX/santa-ema-gr",
        "img": "assets/carta/santa-ema-g-r.webp"
@@ -1374,7 +1374,7 @@ window.LANTICA={
       {
        "id": "CmFdLnP8JJcAcZRg6",
        "name": "Quelhue Tierra Roja",
-       "desc": "Moscatel de Alejandria · 12°",
+       "desc": "Moscatel de Alejandría · 12°",
        "price": 9600,
        "url": "https://lanticapizza.getjusto.com/pedir/CmFdLnP8JJcAcZRg6/quelhue-tierra-roja",
        "img": "assets/carta/quelhue-tierra-roja.webp"
@@ -1382,7 +1382,7 @@ window.LANTICA={
       {
        "id": "2sh6ZMZnL2hJNoaGE",
        "name": "Quelhue Tierra Roja",
-       "desc": "Semillon · 12.3°",
+       "desc": "Sémillon · 12.3°",
        "price": 9600,
        "url": "https://lanticapizza.getjusto.com/pedir/2sh6ZMZnL2hJNoaGE/quelhue-tierra-roja",
        "img": "assets/carta/quelhue-tierra-roja-2.webp"
@@ -1390,7 +1390,7 @@ window.LANTICA={
       {
        "id": "rXce2DjaaZCxLfh2w",
        "name": "Rupanantu",
-       "desc": "Moscatel de Alejandria cosecha tardia · 12°",
+       "desc": "Moscatel de Alejandría cosecha tardía · 12°",
        "price": 9600,
        "url": "https://lanticapizza.getjusto.com/pedir/rXce2DjaaZCxLfh2w/rupanantu",
        "img": "assets/carta/rupanantu.webp"
@@ -1404,7 +1404,7 @@ window.LANTICA={
      "items": [
       {
        "id": "qPrscp2tHRF8o8uY7",
-       "name": "Bebida 1.5l",
+       "name": "Bebida 1,5 L",
        "desc": "",
        "price": 3000,
        "url": "https://lanticapizza.getjusto.com/pedir/qPrscp2tHRF8o8uY7/bebida-15l",
