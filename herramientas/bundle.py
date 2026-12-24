@@ -18,6 +18,7 @@ ASSET_RE = r'assets/[\w\-/]+\.(?:webp|png|jpe?g|svg|woff2)'
 static = lambda s: re.sub(ASSET_RE, lambda m: uri(m.group(0)) if os.path.exists(os.path.join(SITE, m.group(0))) else m.group(0), s)
 
 html = rd('index.html')
+html = re.sub(r'(\.(?:css|js))\?v=\d+"', r'\1"', html)  # la versión solo sirve para la caché del navegador
 # dynamic paths built in js/*.js -> lookup table
 dyn = {}
 def jsref(js):  # every literal asset path in JS becomes a lookup, so each image is stored once
@@ -31,7 +32,7 @@ for folder in ('props', 'arma'):
         dyn['assets/%s/%s' % (folder, f)] = uri('assets/%s/%s' % (folder, f))
 def script(name):
     js = re.sub(r'`(assets/(?:props|arma)/[^`]*)`', r'__A(`\1`)', rd(name))
-    if name == 'js/arma.js': assert '__A(`assets/arma/T_${k}.webp`)' in js, 'dynamic arma path not rewritten'
+    if name == 'js/arma.js': assert '__A(`assets/arma/${k}.webp`)' in js, 'dynamic arma path not rewritten'
     return jsref(js)
 lookup_fn = lambda: 'window.__AS=%s;window.__A=function(p){return window.__AS[p]||p};' % json.dumps(dyn)
 safe = lambda js: js.replace('</script', '<\\/script')

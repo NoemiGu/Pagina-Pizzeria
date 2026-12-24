@@ -4,6 +4,7 @@
 @media (max-width:1100px){
   .hero__info{width:min(44vw,460px)}
   .index__head,.row{grid-template-columns:minmax(150px,1fr) minmax(0,1.3fr) repeat(3,78px)}
+  .sizes .sz small{display:none}
 }
 
 /* ==========================================================
@@ -81,14 +82,42 @@
   .row__p::before{content:attr(data-s) " ";color:var(--marfil-3)}
   .index__float{display:none}
 
-  .arma__grid{grid-template-columns:1fr}
-  .arma__visual{position:relative;top:0;width:92%;margin:0 auto}
-  .sizes{gap:8px}
-  .sizes .sz{padding:12px}
+  /* arma tu pizza: tamaño y base, luego la pizza y justo debajo la bandeja, para ver el resultado al elegir */
+  .arma__grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .arma__form,.arma__groups{display:contents}
+  .sizes{order:1;gap:8px;margin-bottom:16px}
+  .arma__fijos{order:2;gap:14px;margin-bottom:16px}
+  .arma__fijos .agroup{flex:1 1 auto}
+  .arma__fijos .agroup:first-child{flex-basis:100%}
+  .arma__fijos .agroup:first-child .chips{display:grid;grid-template-columns:1.2fr 1fr}
+  .arma__fijos .agroup:first-child .chip span{width:100%;padding-right:10px}
+  .arma__visual{order:3;position:relative;top:0;gap:6px}
+  .arma__ing{order:4;min-height:0}
+  .arma__stage{width:min(100%, 42svh)}
+  .arma__pie{align-self:stretch;flex-wrap:nowrap}
+  .arma__reset{flex:none}
+  .arma__reset:disabled{display:none}
+  .arma__ing legend .libre{position:absolute;clip-path:inset(50%)}
+  .sizes legend,.agroup legend{margin-bottom:10px}
+  .sizes .sz{padding:10px 12px}
   .sizes .sz b{font-size:var(--fd-sm)}
-  .arma__bar{border-radius:var(--r-lg);padding:12px 12px 12px 18px;bottom:12px}
+  .arma__tabs,.fichas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}
+  .arma__tabs::-webkit-scrollbar,.fichas::-webkit-scrollbar{display:none}
+  .arma__tabs{margin-bottom:10px}
+  .arma__tabs button{flex:none;margin-bottom:0}
+  .fichas{display:flex;gap:4px;padding-block:5px}
+  .ficha{flex:0 0 96px}
+  .ficha__p,.ficha__q{height:44px}
+  .ficha__q button{width:40px;height:44px}
+  .ficha__q span{min-width:16px}
+  .arma__resumen p:first-child{justify-content:space-between}
+  .arma__bar .price{font-size:var(--fd-md)}
+  .arma__bar #armaSummary{font-size:var(--fs-sm)}
+  .arma__resumen p:first-child{column-gap:8px}
+  .arma__bar,.sin-pedidos .arma__bar{padding:10px 10px 10px 16px}
+  .sin-pedidos .arma__bar{padding-right:16px}
+  .arma__bar{margin-top:10px;border-radius:var(--r-lg);bottom:calc(10px + env(safe-area-inset-bottom))}
   .arma__bar .btn{padding:0 18px;height:46px}
-
 
   .footer nav{margin-left:0}
 
@@ -127,4 +156,21 @@
 /* celular horizontal: Tamaños no se fija (tamanos.js), así que usa el alto que necesite */
 @media (orientation:landscape) and (max-height:639px){
   .story__pin{height:auto;min-height:0;padding-block:calc(var(--nav-h) + 20px) 44px}
+}
+/* arma tu pizza, celular bajo: pizza, bandeja y total caben juntos en la pantalla */
+@media (max-width:760px) and (max-height:700px){
+  .arma__stage{width:min(100%, 38svh)}
+  .arma__visual{gap:2px}
+  .arma__tabs{margin-bottom:4px}
+  .ficha{flex-basis:88px}
+  .ficha__c{width:62px;height:62px;padding:8px}
+  .ficha__n{min-height:32px;margin-top:2px}
+}
+/* celular horizontal: la pizza limitada por el alto, junto al panel */
+@media (orientation:landscape) and (min-width:761px) and (max-height:500px){
+  .arma__visual{flex-direction:row;gap:12px}
+  .arma__stage{flex:none;width:min(66%, 100svh - var(--nav-h) - 84px);min-width:0}
+  .arma__pie{flex:1;flex-direction:column}
+  .arma__bar,.sin-pedidos .arma__bar{bottom:8px;padding-block:8px}
+  .arma__bar .arma__lista{display:none}
 }

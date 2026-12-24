@@ -2,46 +2,101 @@
    Arma tu pizza
    ========================================================== */
 .arma{overflow-x:clip;background:linear-gradient(180deg,var(--carbon-1) 0%,var(--carbon) 100%)}
-.arma__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:start}
-.arma__visual{position:sticky;top:calc(var(--nav-h) + 30px);aspect-ratio:1/.74}
-.arma__board{position:absolute;inset:0}
-.arma__disc,.arma__edge{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translateY(-50%) scaleY(.74)}
-.arma__edge{top:calc(50% + 14px);background:var(--tabla);box-shadow:0 40px 70px rgba(0,0,0,.6)}
-.arma__spin,.arma__spin img{width:100%;height:100%}
-/* layered Blender renders: every layer shares one camera, so they stack pixel-aligned */
-.arma__pizza{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1000/760;translate:-50% -50%;pointer-events:none}
-.arma__lift,.arma__tops{position:absolute;inset:0;transform-origin:50% 55%}
+.arma__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
+/* la pizza queda a la vista mientras se eligen ingredientes; va por encima del panel porque las piezas vuelan desde él */
+.arma__visual{position:sticky;top:calc(var(--nav-h) + 16px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px}
+.arma__stage{position:relative;width:min(100%, 100svh - var(--nav-h) - 190px);min-width:min(100%,280px);aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.arma__tabla{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:brightness(1.35)}
+.arma__pizza{position:absolute;inset:4.5%}
+.arma__pizza::before{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 6px 26px 8px rgba(20,10,4,.55)}
+.arma__stage::after{content:"";position:absolute;inset:-1.6%;border-radius:50%;border:2px solid var(--fuego-hi);opacity:0;pointer-events:none;transition:opacity .2s}
+.arma__stage.is-over::after{opacity:1}
+.arma__lift,.arma__relleno,.arma__tops{position:absolute;inset:0}
 .arma__tops{z-index:5}
-.arma__pizza .alayer{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity,clip-path}
-.sizes{display:flex;gap:12px;border:0;padding:0;margin:0 0 34px}
+.arma__pizza .alayer{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.arma__pizza .alayer[data-layer="queso"]{z-index:3}  /* al cambiar de base, la salsa nueva entra con z-index 2 */
+.pieza{position:absolute;aspect-ratio:1;border-radius:50%;cursor:grab;max-width:none}
+.pieza.is-sel{outline:2px solid var(--marfil);outline-offset:1px}
+.arma__x{position:absolute;z-index:6;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center}
+.arma__x::before{content:"";grid-area:1/1;width:30px;height:30px;border-radius:50%;background:var(--fuego-btn);border:2px solid var(--marfil)}
+.arma__x svg{grid-area:1/1;position:relative;width:14px;height:14px;fill:none;stroke:var(--marfil);stroke-width:3;stroke-linecap:round}
+.arma__ghost{position:fixed;left:0;top:0;z-index:80;pointer-events:none;max-width:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.4))}
+.arma-drag,.arma-drag *{cursor:grabbing!important}
+.arma__pie{display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;min-height:44px;font-size:var(--fs-sm)}
+.arma__aviso{margin:0;color:var(--marfil-2);text-align:center}
+.arma__aviso.is-msg{color:var(--fuego-hi)}
+.arma__reset{min-height:44px;color:var(--marfil);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--marfil-3)}
+.arma__reset:hover{text-decoration-color:currentColor}
+.arma__reset:disabled{visibility:hidden}
+.sizes{display:flex;gap:12px;border:0;padding:0;margin:0 0 24px;min-width:0}
 .sizes legend,.agroup legend{font:500 var(--fs-sm)/1 var(--f-text);letter-spacing:.08em;color:var(--marfil-3);margin-bottom:14px;padding:0}
 .sizes label{flex:1;cursor:pointer}
 .sizes input{position:absolute;opacity:0;pointer-events:none}
-.sizes .sz{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--hair);transition:border-color .3s, background-color .3s}
+.sizes .sz{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border-radius:var(--r-md);border:1px solid var(--hair);transition:border-color .3s, background-color .3s}
 .sizes .sz b{font:700 var(--fd-lg)/1 var(--f-display)}
 .sizes .sz span{font-size:var(--fs-sm);color:var(--marfil-2)}
 .sizes .sz em{font-style:normal;font-size:var(--fs-sm);color:var(--marfil-3);font-variant-numeric:tabular-nums}
+.sizes .sz em{white-space:nowrap}
+.sizes .sz small{font-size:inherit}
 .sizes input:checked + .sz{border-color:var(--fuego);background:var(--fuego-velo)}
 .sizes input:focus-visible + .sz{outline:2px solid var(--fuego-hi);outline-offset:3px}
-.agroup{border:0;padding:0;margin:0 0 28px}
+.agroup{border:0;padding:0;margin:0;min-width:0}
 .agroup legend{display:flex;gap:10px;align-items:baseline;width:100%}
 .agroup legend small{font-size:var(--fs-xs);letter-spacing:.02em;color:var(--marfil-3)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;cursor:pointer}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--hair);font-size:var(--fs-ui);transition:background-color .25s, border-color .25s, color .25s}
+.chip input,.ficha input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 16px 5px 6px;border-radius:var(--r-pill);border:1px solid var(--hair);font-size:var(--fs-ui);line-height:1.2;transition:border-color .25s, background-color .25s}
+.chip img{width:32px;height:32px;flex:none}
 .chip span i{font-style:normal;color:var(--marfil-3);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
-.chip input:checked + span{background:var(--marfil);color:var(--carbon);border-color:var(--marfil)}
-.chip input:checked + span i{color:var(--nogal)}
+.chip:hover span{border-color:var(--marfil-3)}
+.chip input:checked + span{border-color:var(--fuego);background:var(--fuego-velo)}
+.chip input:checked + span i{color:var(--marfil-2)}
 .chip input:focus-visible + span{outline:2px solid var(--fuego-hi);outline-offset:2px}
-.chip input:disabled + span{opacity:.35;cursor:not-allowed}
+.arma__fijos{display:flex;flex-wrap:wrap;gap:18px 28px;margin-bottom:22px}
+.arma__fijos .agroup__msg{display:none}
+
+/* categorías */
+.arma__tabs{position:relative;display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--hair);margin-bottom:18px}
+.arma__tabs button{display:flex;align-items:center;gap:8px;min-height:44px;font-size:var(--fs-md);color:var(--marfil-2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .25s, border-color .25s}
+.arma__tabs button:hover{color:var(--marfil)}
+.arma__tabs button[aria-selected="true"]{color:var(--marfil);border-color:var(--fuego)}
+.arma__tabs b{min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--fuego-btn);color:var(--marfil);font:600 var(--fs-xs)/1 var(--f-text)}
+/* la categoría ya la nombra la pestaña: de la leyenda queda visible solo la regla */
+.arma__ing{min-height:520px}
+.arma__ing .agroup legend{font-size:0;gap:0;margin-bottom:12px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px}
+.ficha{position:relative;text-align:center;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.ficha label{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.ficha__c{position:relative;width:76px;height:76px;padding:10px;border-radius:50%;background:var(--velo);border:1.5px solid var(--hair);transition:border-color .25s, background-color .25s, transform .25s var(--ease)}
+.ficha__c img{width:100%;height:100%}
+.ficha label:hover .ficha__c{border-color:var(--marfil-3);transform:translateY(-2px)}
+.ficha__n{display:grid;place-items:center;min-height:36px;margin-top:4px;font-size:var(--fs-sm);line-height:1.2}
+.ficha__p{height:32px;font-size:var(--fs-sm);line-height:24px;color:var(--marfil-3);font-variant-numeric:tabular-nums}
+.ficha input:checked ~ .ficha__c{border-color:var(--fuego);background:var(--fuego-velo)}
+.ficha input:checked ~ .ficha__c::after{
+  content:"";position:absolute;right:-3px;top:-3px;width:24px;height:24px;border-radius:50%;border:2px solid var(--carbon);
+  background:var(--fuego-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EBDF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;
+}
+.ficha input:focus-visible ~ .ficha__c{outline:2px solid var(--fuego-hi);outline-offset:3px}
+.ficha input:disabled ~ *{opacity:.35;cursor:not-allowed}
+/* al elegirlo, el precio (ya sumado en el total) deja su lugar al contador de piezas */
+.ficha:has(input:checked) .ficha__p{visibility:hidden}
+.ficha__q{position:absolute;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;height:32px;font-size:var(--fs-ui);font-variant-numeric:tabular-nums}
+.ficha:has(input:checked) .ficha__q{display:flex}
+.ficha__q span{min-width:22px}
+.ficha__q button{width:32px;height:32px;border-radius:50%;font-size:var(--fs-xl);line-height:1;color:var(--marfil-2);transition:background-color .2s}
+.ficha__q button:hover{background:var(--velo);color:var(--marfil)}
+.ficha__q button[aria-disabled="true"]{opacity:.35}
 .agroup__msg{font-size:var(--fs-sm);color:var(--fuego-hi);margin:10px 0 0;min-height:1em}
 .arma__bar{
-  position:sticky;bottom:18px;z-index:20;margin:40px auto 0;max-width:720px;
+  position:sticky;bottom:18px;z-index:20;margin:28px auto 0;max-width:760px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 24px;border-radius:var(--r-pill);
   background:var(--vidrio);border:1px solid var(--hair);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
 }
-.arma__bar p{margin:0;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-.sin-pedidos .arma__bar{max-width:420px;padding:14px 26px}
-.arma__bar #armaSummary{font-size:var(--fs-ui);color:var(--marfil-2)}
+.arma__resumen{min-width:0;flex:1}
+.arma__bar p{margin:0;display:flex;gap:4px 18px;align-items:baseline;flex-wrap:wrap}
+.arma__bar .arma__lista{display:block;font-size:var(--fs-sm);color:var(--marfil-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sin-pedidos .arma__bar{padding:12px 28px}
+.arma__bar #armaSummary{font-size:var(--fs-ui)}
 .arma__bar .price{font:700 var(--fd-lg)/1 var(--f-display)}

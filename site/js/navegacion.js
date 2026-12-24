@@ -40,6 +40,4 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     gsap.from($(".store__year", st), { yPercent: 35, opacity: 0, duration: 1.1, ease: "power4.out", scrollTrigger: { trigger: st, start: "top 60%" } });
     gsap.from($(".store__card", st), { y: 30, opacity: 0, duration: 1, delay: 0.1, ease: "power3.out", scrollTrigger: { trigger: st, start: "top 60%" } });
   });
-  // the board in "Arma tu pizza" turns slowly as you scroll past it
-  gsap.fromTo("#armaDisc", { rotate: -25 }, { rotate: 30, ease: "none", scrollTrigger: { trigger: ".arma", start: "top bottom", end: "bottom top", scrub: true } });
 });

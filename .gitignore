@@ -6,3 +6,6 @@ lantica-sitio.html
 
 # Archivos temporales de Playwright MCP
 .playwright-mcp/
+
+# Originales de las ilustraciones de «Arma tu pizza» (la web usa las versiones optimizadas)
+imagenes-gemini/

@@ -54,17 +54,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ?v=N: subir el número al cambiar ese archivo, para que el navegador no use la copia guardada -->
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/presentacion.css">
 <link rel="stylesheet" href="css/promociones.css">
 <link rel="stylesheet" href="css/tamanos.css">
 <link rel="stylesheet" href="css/carta.css">
-<link rel="stylesheet" href="css/arma.css">
+<link rel="stylesheet" href="css/arma.css?v=3">
 <link rel="stylesheet" href="css/locales.css">
 <link rel="stylesheet" href="css/sabores.css">
 <link rel="stylesheet" href="css/reservas.css">
 <link rel="stylesheet" href="css/paneles.css">
-<link rel="stylesheet" href="css/adaptable.css">
+<link rel="stylesheet" href="css/adaptable.css?v=3">
 </head>
 <body>
 <a class="skip" href="#la-carta">Saltar a la carta</a>
@@ -263,29 +264,38 @@
     <p class="part-kicker"><b>02</b> Arma tu pizza</p>
     <header class="section-head">
       <h3 class="display reveal" id="armaTitle">Arma tu pizza</h3>
-      <p class="fade">Elige el tamaño y la base, y suma los ingredientes que quieras. El precio se actualiza a medida que eliges.</p>
+      <p class="fade">Elige el tamaño y la base, y toca o arrastra los ingredientes sobre la masa. El precio se actualiza a medida que eliges.</p>
     </header>
     <div class="arma__grid">
-      <div class="arma__visual" aria-hidden="true">
-        <div class="arma__board" id="armaBoard"><div class="arma__edge"></div><div class="arma__disc"><div class="arma__spin" id="armaDisc"><img src="assets/props/board.webp" alt="" loading="lazy"></div></div></div>
-        <div class="arma__pizza" id="armaPizza">
-          <div class="arma__lift" id="armaLift">
-            <img class="alayer" data-layer="L_dough" loading="lazy" src="assets/arma/L_dough.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_dough_double" loading="lazy" src="assets/arma/L_dough_double.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_sauce_tomato" loading="lazy" src="assets/arma/L_sauce_tomato.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_sauce_cream" loading="lazy" src="assets/arma/L_sauce_cream.webp" alt="" decoding="async">
-            <img class="alayer" data-layer="L_cheese" loading="lazy" src="assets/arma/L_cheese.webp" alt="" decoding="async">
-            <div class="arma__tops" id="armaTops"></div>
+      <div class="arma__visual">
+        <div class="arma__stage" id="armaStage" aria-hidden="true">
+          <img class="arma__tabla" loading="lazy" src="assets/props/board.webp" alt="" decoding="async" draggable="false">
+          <div class="arma__pizza" id="armaPizza">
+            <div class="arma__lift" id="armaLift">
+              <img class="alayer" data-layer="masa" loading="lazy" src="assets/arma/masa.webp" alt="" decoding="async" draggable="false">
+              <img class="alayer" data-layer="masa-doble" loading="lazy" src="assets/arma/masa-doble.webp" alt="" decoding="async" draggable="false">
+              <div class="arma__relleno" id="armaRelleno">
+              <img class="alayer" data-layer="salsa-tomate" loading="lazy" src="assets/arma/salsa-tomate.webp" alt="" decoding="async" draggable="false">
+              <img class="alayer" data-layer="salsa-crema" loading="lazy" src="assets/arma/salsa-crema.webp" alt="" decoding="async" draggable="false">
+              <img class="alayer" data-layer="queso" loading="lazy" src="assets/arma/queso.webp" alt="" decoding="async" draggable="false">
+              <div class="arma__tops" id="armaTops"></div>
+              </div>
+            </div>
           </div>
+          <button class="arma__x" id="armaX" type="button" tabindex="-1" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="arma__pie">
+          <p class="arma__aviso" id="armaAviso" role="status"></p>
+          <button class="arma__reset" id="armaReset" type="button" disabled>Empezar de nuevo</button>
         </div>
       </div>
       <div class="arma__form">
         <fieldset class="sizes" id="armaSizes"><legend>Tamaño</legend></fieldset>
-        <div id="armaGroups"></div>
+        <div class="arma__groups" id="armaGroups"></div>
       </div>
     </div>
     <div class="arma__bar" id="armaBar">
-      <p><span id="armaSummary">Mediana, 32 cm</span><span class="price" id="armaTotal">$9.500</span></p>
+      <div class="arma__resumen"><p><span id="armaSummary">Mediana de 32 cm</span><span class="price" id="armaTotal">$9.500</span></p><p class="arma__lista" id="armaLista"></p></div>
       <button class="btn btn--fire" id="armaAdd" type="button" data-pedido>Añadir al pedido</button>
     </div>
   </section>
@@ -378,10 +388,10 @@
 <script src="js/tamanos.js"></script>
 <script src="js/sabores.js"></script>
 <script src="js/carta.js"></script>
-<script src="js/arma.js"></script>
+<script src="js/arma.js?v=3"></script>
 <script src="js/locales.js"></script>
 <script src="js/reservas.js"></script>
-<script src="js/navegacion.js"></script>
+<script src="js/navegacion.js?v=3"></script>
 <script src="js/inicio.js"></script>
 </body>
 </html>
