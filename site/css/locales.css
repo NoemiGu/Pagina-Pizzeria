@@ -41,6 +41,25 @@
   .store__facts div:last-child{grid-column:auto}
   .store__go{flex:0 0 auto;margin:0 8px 0 0}
 }
+/* Celular y tablet vertical: más aire. Ritmo: 12 y 20 dentro de un grupo, 32 entre grupos, 112 o más entre locales. */
+@media (max-width:899px){
+  .locales{--pad:max(24px,5.2vw)}
+  .locales .section-head{row-gap:20px;margin-bottom:48px}
+  .locales__grid{gap:clamp(112px,16vw,144px);padding-bottom:40px}
+  .store__frame{width:100%;max-height:max(260px,82svh)}   /* en horizontal la foto cabe en la pantalla */
+  .store__year{padding-left:14px;font-size:clamp(80px,23vw,190px)}   /* alineado con la placa de la dirección */
+  .store__card{padding-top:32px}
+  .store__tag{margin-bottom:12px}
+  .store h3{margin-bottom:20px}
+  .store__story{margin-bottom:32px;line-height:1.7}
+  .store__facts{gap:20px 24px;margin-bottom:32px;padding:28px 0}
+  .store__links{gap:12px 28px}
+}
+@media (max-width:599px){
+  .store__facts{grid-template-columns:1fr}   /* un dato por línea: la dirección no se parte */
+  .store__facts div:last-child{grid-column:auto}
+  .store__go{margin-bottom:0}
+}
 @media (min-width:900px){
   .store{grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
   .store__media{grid-column:5/13;grid-row:1}

@@ -1,7 +1,7 @@
 /* ==========================================================
    Arma tu pizza
    ========================================================== */
-.arma{background:linear-gradient(180deg,var(--carbon-1) 0%,var(--carbon) 100%)}
+.arma{overflow-x:clip;background:linear-gradient(180deg,var(--carbon-1) 0%,var(--carbon) 100%)}
 .arma__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:start}
 .arma__visual{position:sticky;top:calc(var(--nav-h) + 30px);aspect-ratio:1/.74}
 .arma__board{position:absolute;inset:0}

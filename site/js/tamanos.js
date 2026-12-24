@@ -14,10 +14,15 @@
   });
   ScrollTrigger.create({ trigger: ".story", start: "top 65%", once: true, onEnter: counters });
   const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // en pantallas bajas (celular horizontal) la sección no cabe entera: avanza con el scroll normal, sin fijarse, para no cortar los datos
+  mm.add({ anima: "(prefers-reduced-motion: no-preference)", baja: "(orientation: landscape) and (max-height: 639px)" }, ctx => {
+    if (!ctx.conditions.anima) return;
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: "#storyPin", start: "top top", end: "+=140%", pin: true, scrub: 0.8,
+        ...(ctx.conditions.baja
+          ? { trigger: ".story__visual", start: "top 80%", end: "top 10%" }
+          : { trigger: "#storyPin", start: "top top", end: "+=140%", pin: true }),
+        scrub: 0.8,
         onUpdate: self => mark(self.progress < 0.36 ? 0 : self.progress < 0.72 ? 1 : 2),
       },
     });

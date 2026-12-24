@@ -997,7 +997,7 @@ void main(){
 			const play = { progress: 0 };
 			let store, camera, slow, rect, raf = 0, painted = 0;
 			let dirty = true, visible = true;
-			const distance = () => Math.round(touch ? clamp$1(stage.clientHeight * 9.25, 5400, 9200) : clamp$1(stage.clientHeight * 2.45, 1800, 2400));
+			const distance = () => Math.round(touch ? clamp$1(stage.clientHeight * 2.5, 1500, 3000) : clamp$1(stage.clientHeight * 2.45, 1800, 2400));
 			function schedule() {
 				if (!raf && !controller.signal.aborted && visible && !document.hidden) raf = requestAnimationFrame(draw);
 			}

@@ -44,8 +44,33 @@ function init() {
   // triggers were created out of page order (the pinned sizes section sits mid-page): recompute in page order
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 }
+// Al girar el celular cambia el alto de toda la página: se recuerda la sección que se estaba viendo y se vuelve a ella.
+const anchoVista = () => document.documentElement.clientWidth;
+let ancho = anchoVista(), lugar = null, tLugar, tVolver = 0;
+const guardarLugar = () => {
+  if (anchoVista() !== ancho) return;   // girando: el scroll todavía no corresponde a la nueva medida
+  const linea = innerHeight * 0.4;
+  const s = $$("section, .footer").find(x => { const r = x.getBoundingClientRect(); return r.top <= linea && r.bottom > linea; });
+  if (s) { const r = s.getBoundingClientRect(); lugar = { s, f: (linea - r.top) / r.height }; }
+};
+const volverAlLugar = () => {
+  if (!lugar) return;
+  const r = lugar.s.getBoundingClientRect();
+  window.scrollTo({ top: scrollY + r.top + lugar.f * r.height - innerHeight * 0.4, behavior: "instant" });
+};
+window.addEventListener("scroll", () => { clearTimeout(tLugar); tLugar = setTimeout(guardarLugar, 120); }, { passive: true });
+["touchstart", "wheel"].forEach(ev => window.addEventListener(ev, () => { if (tVolver) { clearTimeout(tVolver); tVolver = 0; ancho = anchoVista(); } }, { passive: true }));
 let rz;
-window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { geometry(); placePill(false); ScrollTrigger.refresh(); }, 120); });
+window.addEventListener("resize", () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    geometry(); placePill(false); ScrollTrigger.refresh();
+    if (anchoVista() === ancho) return;   // solo cambió el alto (barra del navegador o teclado)
+    volverAlLugar();
+    clearTimeout(tVolver);
+    tVolver = setTimeout(() => { tVolver = 0; volverAlLugar(); ancho = anchoVista(); }, 400);   // ScrollTrigger vuelve a medir por su cuenta
+  }, 120);
+});
 init();
 // enlace directo (…/#reservas): al fijarse las secciones animadas cambia el alto de la página y el salto del navegador se pierde.
 // Se repite cuando todo está medido, salvo que el visitante ya se haya movido o esté recargando.

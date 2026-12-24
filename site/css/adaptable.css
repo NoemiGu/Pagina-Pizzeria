@@ -120,4 +120,11 @@
   .hero__title{font-size:clamp(44px,5.4vw,80px)}
   .hero__line{margin-bottom:14px}
   .hero__buy{margin-top:20px}
+  .hero__kicker{margin-bottom:8px}
+  .hero__index{margin-bottom:12px}
+  .hero__info{transform:translateY(-40%)}
+}
+/* celular horizontal: Tamaños no se fija (tamanos.js), así que usa el alto que necesite */
+@media (orientation:landscape) and (max-height:639px){
+  .story__pin{height:auto;min-height:0;padding-block:calc(var(--nav-h) + 20px) 44px}
 }

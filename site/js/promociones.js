@@ -204,8 +204,8 @@ const famWrap = $("#families");
 famWrap.innerHTML = `<span class="families__pill" aria-hidden="true"></span>` + HF.map((f, i) =>
   `<button type="button" role="tab" aria-selected="${i === 0}" data-f="${i}"><span>${escapeHTML(f.name)}</span></button>`).join("");
 const famPill = $(".families__pill");
-function placePill(animate) {
-  const b = $(`[data-f="${famIdx}"]`, famWrap);
+function placePill(animate, fi = famIdx) {
+  const b = $(`[data-f="${fi}"]`, famWrap);
   if (!b) return;
   gsap.to(famPill, { x: b.offsetLeft, width: b.offsetWidth, duration: animate ? dur(0.6) : 0, ease: "power3.inOut" });
 }
@@ -213,16 +213,22 @@ famWrap.addEventListener("click", e => { const b = e.target.closest("button[data
 famWrap.addEventListener("keydown", e => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   const n = mod(famIdx + (e.key === "ArrowRight" ? 1 : -1), HF.length);
-  switchFamily(n); $(`[data-f="${n}"]`, famWrap).focus(); e.preventDefault();
+  switchFamily(n); $(`[data-f="${n}"]`, famWrap).focus({ preventScroll: true }); e.preventDefault();
 });
-let switching = false;
+// marca la categoría y la centra moviendo solo su fila (scrollIntoView también corría la sección completa en móvil)
+function markFamily(fi) {
+  const b = $(`[data-f="${fi}"]`, famWrap);
+  $$("button[data-f]", famWrap).forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  placePill(true, fi);
+  famWrap.scrollTo({ left: b.offsetLeft - (famWrap.clientWidth - b.offsetWidth) / 2, behavior: RM ? "auto" : "smooth" });
+}
+let switching = false, nextFam = null;   // nextFam: categoría tocada mientras otra todavía está entrando
 async function switchFamily(fi) {
-  if (fi === famIdx || switching) return;
+  if (switching) { nextFam = fi; markFamily(fi); return; }
+  if (fi === famIdx) return;
   switching = true;
   famIdx = fi;
-  $$("button[data-f]", famWrap).forEach(b => b.setAttribute("aria-selected", +b.dataset.f === fi ? "true" : "false"));
-  placePill(true);
-  $(`[data-f="${fi}"]`, famWrap).scrollIntoView?.({ inline: "center", block: "nearest", behavior: RM ? "auto" : "smooth" });
+  markFamily(fi);
   const fid = HF[fi].id;
   const ready = Promise.all(familyAssets(fid).map(loadImg));
   rotTween?.kill(); lagTween?.kill();
@@ -243,6 +249,7 @@ async function switchFamily(fi) {
   const order = items.map((it, i) => ({ it, d: Math.abs(mod(i + items.length / 2, items.length) - items.length / 2) })).sort((a, b) => a.d - b.d).map(o => o.it);
   await gsap.to(order, { vis: 1, sc: 1, lift: 0, duration: dur(0.85), ease: "power3.out", stagger: dur(0.09) });
   switching = false;
+  if (nextFam !== null) { const n = nextFam; nextFam = null; switchFamily(n); }
 }
 
 /* --- drag / swipe --- */

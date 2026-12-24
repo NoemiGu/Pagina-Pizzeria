@@ -15,7 +15,7 @@
 /* ==========================================================
    Hero / turntable
    ========================================================== */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;overflow:clip;
   background:
     radial-gradient(120% 80% at 70% 60%, #2a1f18 0%, var(--carbon) 62%),
     var(--carbon);
