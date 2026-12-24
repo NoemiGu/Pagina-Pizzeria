@@ -4,7 +4,7 @@
 /* =================================================================
    ARMA TU PIZZA
    Las casillas (input) son la única fuente de verdad del precio y del pedido.
-   Las piezas dibujadas dependen de ellas: varias piezas de un ingrediente cuestan lo mismo.
+   Las piezas dibujadas dependen de ellas: son solo un dibujo, la cantidad real la decide el local.
 ================================================================= */
 (() => {
   const B = D.builder;
@@ -17,23 +17,23 @@
   const sizesFs = $("#armaSizes"), groupsWrap = $("#armaGroups"), avisoEl = $("#armaAviso"), resetBtn = $("#armaReset");
   const art = k => `assets/arma/${k}.webp`;
 
-  /* dibujo de cada ingrediente: [archivo, ancho respecto de la pizza, piezas al elegirlo, máximo de piezas].
+  /* dibujo de cada ingrediente: [archivo, ancho respecto de la pizza, piezas que se dibujan].
      El orden es el de las capas: lo plano y fundido abajo; hojas, queso rallado y salsas encima. */
   const ARTE = {
-    mozzarella: ["mozzarella", .15, 6, 12], roquefort: ["roquefort", .12, 6, 12], "salsa italiana": ["salsa", .15, 5, 10],
-    "carne molida": ["carne", .13, 8, 16], "jamon ahumado": ["jamon", .16, 6, 12], prosciutto: ["prosciutto", .22, 5, 10],
-    salmon: ["salmon", .17, 5, 10], salame: ["salame", .16, 6, 12], pepperoni: ["pepperoni", .145, 8, 16],
-    choricillo: ["choricillo", .11, 8, 16], tocino: ["tocino", .19, 6, 12], pollo: ["pollo", .15, 6, 12],
-    atun: ["atun", .14, 6, 12], choritos: ["choritos", .13, 6, 12], "camaron ecuatoriano": ["camaron", .135, 7, 14],
-    anchoas: ["anchoas", .2, 4, 8], berenjena: ["berenjena", .17, 5, 10], "zapallo italiano": ["zapallo", .14, 6, 12],
-    champinon: ["champinon", .13, 7, 14], cebolla: ["cebolla", .14, 6, 12], pimientos: ["pimientos", .13, 7, 14],
-    tomate: ["tomate", .16, 6, 12], palmitos: ["palmitos", .12, 6, 12], esparragos: ["esparragos", .25, 5, 10],
-    huevo: ["huevo", .3, 1, 3], pina: ["pina", .12, 7, 14], choclo: ["choclo", .11, 8, 16], aceitunas: ["aceitunas", .075, 9, 18],
-    alcaparras: ["alcaparras", .08, 8, 16], nueces: ["nueces", .095, 7, 14], parmesano: ["parmesano", .14, 7, 14],
-    rucula: ["rucula", .15, 7, 14], albahaca: ["albahaca", .14, 5, 10], crema: ["crema", .22, 4, 8], pesto: ["pesto", .2, 4, 8]
+    mozzarella: ["mozzarella", .15, 6], roquefort: ["roquefort", .12, 6], "salsa italiana": ["salsa", .15, 5],
+    "carne molida": ["carne", .13, 8], "jamon ahumado": ["jamon", .16, 6], prosciutto: ["prosciutto", .22, 5],
+    salmon: ["salmon", .17, 5], salame: ["salame", .16, 6], pepperoni: ["pepperoni", .145, 8],
+    choricillo: ["choricillo", .11, 8], tocino: ["tocino", .19, 6], pollo: ["pollo", .15, 6],
+    atun: ["atun", .14, 6], choritos: ["choritos", .13, 6], "camaron ecuatoriano": ["camaron", .135, 7],
+    anchoas: ["anchoas", .2, 4], berenjena: ["berenjena", .17, 5], "zapallo italiano": ["zapallo", .14, 6],
+    champinon: ["champinon", .13, 7], cebolla: ["cebolla", .14, 6], pimientos: ["pimientos", .13, 7],
+    tomate: ["tomate", .16, 6], palmitos: ["palmitos", .12, 6], esparragos: ["esparragos", .25, 5],
+    huevo: ["huevo", .3, 1], pina: ["pina", .12, 7], choclo: ["choclo", .11, 8], aceitunas: ["aceitunas", .075, 9],
+    alcaparras: ["alcaparras", .08, 8], nueces: ["nueces", .095, 7], parmesano: ["parmesano", .14, 7],
+    rucula: ["rucula", .15, 7], albahaca: ["albahaca", .14, 5], crema: ["crema", .22, 4], pesto: ["pesto", .2, 4]
   };
   const ART = new Map(), KEYS = Object.values(ARTE).map(a => a[0]);
-  Object.entries(ARTE).forEach(([n, [k, w, n0, max]]) => ART.set(same(n), { k, w, n0, max, z: 10 + KEYS.indexOf(k) }));
+  Object.entries(ARTE).forEach(([n, [k, w, n0]]) => ART.set(same(n), { k, w, n0, z: 10 + KEYS.indexOf(k) }));
   const artOf = name => ART.get(same(name));
   const infoOf = k => [...ART.values()].find(a => a.k === k);
 
@@ -63,8 +63,7 @@
     const a = artOf(o.name), n = escapeHTML(o.name);
     return `<div class="ficha" data-k="${a ? a.k : ""}"><label><input type="checkbox" ${attrs}>
       <span class="ficha__c">${a ? `<img src="${art(a.k)}" alt="" draggable="false" decoding="async">` : ""}</span>
-      <span class="ficha__n">${n}</span>${o.price ? `<span class="ficha__p">+${fmt(o.price)}</span>` : ""}</label>
-      ${a ? `<div class="ficha__q" role="group" aria-label="Piezas de ${n}"><button type="button" data-q="-1" aria-label="Quitar una pieza de ${n}">−</button><span></span><button type="button" data-q="1" aria-label="Agregar una pieza de ${n}">+</button></div>` : ""}</div>`;
+      <span class="ficha__n">${n}</span>${o.price ? `<span class="ficha__p">+${fmt(o.price)}</span>` : ""}</label></div>`;
   }
   function chip(o, attrs, radio) {
     const thumb = radio ? (plain(o.name).startsWith("crema") ? "salsa-crema" : "salsa-tomate") : "masa-doble";
@@ -226,30 +225,11 @@
       }
       if (!RM) gsap.delayedCall(wait + 0.5, land, [0.8]);
     }
-    function addOne(k, at) {
-      if (!built) return;
-      const a = infoOf(k), list = pieces.get(k) || [];
-      if (list.length >= a.max) { aviso(`Ya tiene el máximo de ${a.max} piezas.`); return; }
-      const q = make(k, at); if (!at) fly(q, chipCenter(k), 0); else if (!RM) land(0.5);
-      counts();
-    }
     function vanish(q) {
       gsap.killTweensOf(q.el); q.el.style.pointerEvents = "none";
       gsap.to(q.el, { opacity: 0, scale: q.s * 0.6, duration: dur(0.25), ease: "power2.in", onComplete: () => q.el.remove() });
     }
     function removeAll(k) { (pieces.get(k) || []).forEach(vanish); pieces.delete(k); }
-    function removeOne(q) { // sin piezas, el ingrediente se desmarca y sale del precio
-      const k = q.el.dataset.k, list = pieces.get(k); if (!list || !list.includes(q)) return;
-      if (list.length === 1) { setPick(inputOf(k), false); return; }
-      list.splice(list.indexOf(q), 1); vanish(q); counts();
-    }
-    function counts() {
-      $$(".ficha", groupsWrap).forEach(f => {
-        const n = (pieces.get(f.dataset.k) || []).length, a = infoOf(f.dataset.k), out = $(".ficha__q span", f); if (!out) return;
-        out.textContent = n; $('[data-q="1"]', f).setAttribute("aria-disabled", n >= a.max);
-      });
-    }
-
     let baseTl, doughTl;
     function spread(img, d = 0.9) { // la salsa se abre desde el centro
       return gsap.timeline().set(img, { opacity: 1, clipPath: CLIP0, scale: 0.96 }).to(img, { clipPath: CLIP1, scale: 1, duration: d, ease: "power2.out" }).set(img, { clipPath: "none" });
@@ -285,11 +265,11 @@
     function start() {
       built = true; cur = wanted();
       gsap.set(relleno, { scale: cur.dbl ? DOBLE : 1 });
-      if (RM) { gsap.set([dough(cur.dbl), sauce(cur.base), L("queso")], { opacity: 1 }); cur.keys.forEach(k => addAll(k)); counts(); return; }
+      if (RM) { gsap.set([dough(cur.dbl), sauce(cur.base), L("queso")], { opacity: 1 }); cur.keys.forEach(k => addAll(k)); return; }
       baseTl = gsap.timeline()
         .fromTo(dough(cur.dbl), { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.in" })
         .add(land(1.4)).add(spread(sauce(cur.base)), "-=0.4").add(melt(L("queso")), "-=0.35");
-      [...cur.keys].forEach((k, i) => addAll(k, 1.6 + i * 0.12)); counts();
+      [...cur.keys].forEach((k, i) => addAll(k, 1.6 + i * 0.12));
     }
     function sync() {
       if (!built) return;
@@ -298,15 +278,15 @@
       if (w.base !== cur.base) swapBase(w.base);
       cur.keys.forEach(k => { if (!w.keys.has(k)) removeAll(k); });
       w.keys.forEach(k => { if (!cur.keys.has(k)) addAll(k, n++ * 0.1); });
-      cur = w; counts();
+      cur = w;
     }
     ScrollTrigger.create({ trigger: stage, start: "top 80%", once: true, onEnter: intro });
     return {
-      sync, intro, addOne, removeOne, toLocal, width: () => box().width, last: k => (pieces.get(k) || []).at(-1),
+      sync, toLocal, width: () => box().width,
       inside: p => Math.hypot(p.x, p.y) <= 0.49,
-      dropAt(k, at) { // soltar una ficha: primera vez, elige el ingrediente; después, suma una pieza
+      dropAt(k, at) { // soltar una ficha en la pizza elige el ingrediente
         const i = inputOf(k);
-        if (i.checked) { addOne(k, at); return; }
+        if (i.checked) { aviso(`Ya agregaste ${i.value}.`); return; }
         drop = { k, at }; setPick(i, true); drop = null;
       },
       move(q, at) { Object.assign(q, fit(at, infoOf(q.el.dataset.k).w)); q.el.style.zIndex = ++front; place(q); if (!RM) land(0.4); },
@@ -314,15 +294,17 @@
     };
   })();
 
-  /* ---- pieza seleccionada: botón para quitarla ---- */
+  /* ---- pieza seleccionada: botón para quitar ese ingrediente ---- */
   let sel = null;
+  const quitar = q => { const i = inputOf(q.el.dataset.k); setPick(i, false); aviso(`Quitaste ${i.value}.`); };
+  const iguales = q => $$(`.pieza[data-k="${q.el.dataset.k}"]`, pizza); // se marcan todas: la × quita el ingrediente entero
   function select(q) {
-    unselect(); sel = q; q.el.classList.add("is-sel");
+    unselect(); sel = q; iguales(q).forEach(i => i.classList.add("is-sel"));
     const s = stage.getBoundingClientRect(), r = q.el.getBoundingClientRect();
     xBtn.style.left = clamp(r.right - s.left - r.width * 0.12, 22, s.width - 22) + "px"; xBtn.style.top = clamp(r.top - s.top + r.height * 0.12, 22, s.height - 22) + "px"; xBtn.hidden = false;
   }
-  function unselect() { sel?.el.classList.remove("is-sel"); sel = null; xBtn.hidden = true; }
-  xBtn.addEventListener("click", () => { const q = sel; unselect(); if (q) pz.removeOne(q); });
+  function unselect() { if (sel) iguales(sel).forEach(i => i.classList.remove("is-sel")); sel = null; xBtn.hidden = true; }
+  xBtn.addEventListener("click", () => { const q = sel; unselect(); if (q) quitar(q); });
   document.addEventListener("pointerdown", e => { if (sel && !e.target.closest("#armaX, .pieza")) unselect(); });
 
   /* ---- arrastre (ratón, lápiz y dedo) ----
@@ -368,7 +350,7 @@
     if (!g || e.pointerId !== g.id) return;
     const s = g, at = pz.toLocal(e.clientX, e.clientY), tap = !s.moved; end();
     if (s.live || !tap) { muteClick = true; setTimeout(() => { muteClick = false; }, 60); }
-    if (s.q) { if (tap) select(s.q); else if (pz.inside(at)) pz.move(s.q, at); else pz.removeOne(s.q); return; }
+    if (s.q) { if (tap) select(s.q); else if (pz.inside(at)) pz.move(s.q, at); else quitar(s.q); return; }
     if (tap) { if (s.live) setPick(s.input, !s.input.checked); return; } // toque largo sin mover: vale como toque
     if (pz.inside(at)) pz.dropAt(s.k, at);
   });
@@ -383,10 +365,6 @@
 
   groupsWrap.addEventListener("click", e => {
     const t = e.target.closest("[data-tab]"); if (t) { showTab(t.dataset.tab, true); return; }
-    const b = e.target.closest("[data-q]"); if (!b) return;
-    const f = b.closest(".ficha"), k = f.dataset.k; unselect(); pz.intro();
-    if (b.dataset.q === "1") pz.addOne(k);
-    else { const q = pz.last(k); if (q) pz.removeOne(q); if (!$("input", f).checked) $("input", f).focus({ preventScroll: true }); }
   });
   groupsWrap.addEventListener("change", e => {
     const i = e.target, fs = i.closest(".agroup"); unselect();
