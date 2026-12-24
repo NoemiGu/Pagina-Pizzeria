@@ -156,7 +156,7 @@
     const SCALE = { "25": 0.74, "32": 0.87, "38": 1 };
     const CLIP0 = "circle(0% at 50% 50%)", CLIP1 = "circle(60% at 50% 50%)";
     const pieces = new Map();   // archivo -> [{ x, y, r, s, el }]; x e y en anchos de pizza, desde el centro
-    let built = false, front = 100, drop = null, cur = { base: "tomate", dbl: false, keys: new Set() };
+    let built = false, asked = false, front = 100, drop = null, cur = { base: "tomate", dbl: false, keys: new Set() };
     gsap.set(pizza, { scale: SCALE[size] });
 
     function wanted() {
@@ -227,6 +227,7 @@
       if (!RM) gsap.delayedCall(wait + 0.5, land, [0.8]);
     }
     function addOne(k, at) {
+      if (!built) return;
       const a = infoOf(k), list = pieces.get(k) || [];
       if (list.length >= a.max) { aviso(`Ya tiene el máximo de ${a.max} piezas.`); return; }
       const q = make(k, at); if (!at) fly(q, chipCenter(k), 0); else if (!RM) land(0.5);
@@ -257,15 +258,19 @@
       return gsap.timeline().set(img, { clipPath: "circle(16% at 50% 50%)", opacity: 0, scale: 1.05 })
         .to(img, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }).to(img, { clipPath: CLIP1, duration: 0.85, ease: "power2.inOut" }, 0.1).set(img, { clipPath: "none" });
     }
+    // con conexión lenta, ninguna capa entra a escena antes de haberse descargado
+    const ready = img => (img.complete ? Promise.resolve() : img.decode().catch(() => {}));
     function swapBase(b) {
-      baseTl?.progress(1);
       const neu = sauce(b), old = sauce(b === "crema" ? "tomate" : "crema"), ch = L("queso");
+      if (!neu.complete) { ready(neu).then(() => { if (cur.base === b) swapBase(b); }); return; }
+      baseTl?.progress(1);
       if (RM) { gsap.set(old, { opacity: 0 }); gsap.set([neu, ch], { opacity: 1, clipPath: "none" }); return; }
       gsap.set(neu, { zIndex: 2 }); gsap.set(old, { zIndex: 1 });
       baseTl = gsap.timeline().to([ch, tops], { opacity: 0, duration: 0.25, ease: "power2.in" }).add(spread(neu, 0.7)).set(old, { opacity: 0 })
         .add(melt(ch), "-=0.25").to(tops, { opacity: 1, duration: 0.4, ease: "power2.out" }, "-=0.6");
     }
     function swapDough(d) {
+      if (!dough(d).complete) { ready(dough(d)).then(() => { if (cur.dbl === d) swapDough(d); }); return; }
       doughTl?.progress(1);
       gsap.to(relleno, { scale: d ? DOBLE : 1, duration: dur(0.45), ease: "power2.out" });
       const neu = dough(d), old = dough(!d);
@@ -273,7 +278,12 @@
       doughTl = gsap.timeline().fromTo(neu, { opacity: 0, scale: d ? 0.96 : 1.03 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }).set(old, { opacity: 0 }, 0.4).add(land(1.2), 0.15);
     }
     function intro() {
-      if (built) return; built = true; cur = wanted();
+      if (asked) return; asked = true;
+      const w = wanted();
+      Promise.all([dough(w.dbl), sauce(w.base), L("queso")].map(i => { i.loading = "eager"; return ready(i); })).then(start);
+    }
+    function start() {
+      built = true; cur = wanted();
       gsap.set(relleno, { scale: cur.dbl ? DOBLE : 1 });
       if (RM) { gsap.set([dough(cur.dbl), sauce(cur.base), L("queso")], { opacity: 1 }); cur.keys.forEach(k => addAll(k)); counts(); return; }
       baseTl = gsap.timeline()

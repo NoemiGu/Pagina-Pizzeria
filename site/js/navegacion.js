@@ -24,7 +24,8 @@ const nav = $("#nav");
   matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) set(false); });
 })();
 // Transparente durante el horno; se oscurece al llegar a la primera sección (refreshPriority bajo: se calcula después del pin del horno).
-ScrollTrigger.create({ trigger: "#locales", start: () => "top " + nav.offsetHeight + "px", end: "max", refreshPriority: -1, onToggle: self => nav.classList.toggle("is-solid", self.isActive) });
+const oscurecer = self => nav.classList.toggle("is-solid", self.isActive || self.progress > 0); // sigue oscuro al llegar al final de la página
+ScrollTrigger.create({ trigger: "#locales", start: () => "top " + nav.offsetHeight + "px", end: "max", refreshPriority: -1, onToggle: oscurecer, onUpdate: oscurecer });
 gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
   $$(".reveal").forEach(h => gsap.from($$(".ln > span", h), { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.09, scrollTrigger: { trigger: h, start: "top 85%" } }));
   $$(".fade").forEach(f => gsap.from(f, { opacity: 0, y: 24, duration: 1, ease: "power3.out", scrollTrigger: { trigger: f, start: "top 88%" } }));

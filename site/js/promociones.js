@@ -25,7 +25,7 @@ function geometry() {
   // Off-centre to the right, so the previous dish rests lower-left and the next one peeks at the top.
   let Rb, ax, ay, dishW, r, alpha;
   if (mobile) {
-    Rb = W * 1.25; dishW = Math.min(W * 0.84, H * 0.4 / K); r = Rb * 0.52; ax = W * 0.5; ay = H * 0.37; alpha = 0;
+    Rb = W * 1.25; dishW = Math.min(W * 0.84, H * 0.4 / K); r = Rb * 0.52; ax = W * 0.5; ay = Math.max(H * 0.37, 140 + dishW * K / 2); alpha = 0; // 140: debajo de las pestañas
   } else {
     Rb = clamp(W * 0.6, 560, 1200); dishW = Math.min(W * 0.36, (H * 0.6) / K); r = Rb * 0.62; ax = W * 0.655; ay = H * 0.565; alpha = 32;
   }

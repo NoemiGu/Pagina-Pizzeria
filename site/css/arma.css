@@ -5,7 +5,7 @@
 .arma__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
 /* la pizza queda a la vista mientras se eligen ingredientes; va por encima del panel porque las piezas vuelan desde él */
 .arma__visual{position:sticky;top:calc(var(--nav-h) + 16px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px}
-.arma__stage{position:relative;width:min(100%, 100svh - var(--nav-h) - 190px);min-width:min(100%,280px);aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.arma__stage{position:relative;width:min(100%, 860px, 100svh - var(--nav-h) - 190px);min-width:min(100%,280px);aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .arma__tabla{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:brightness(1.35)}
 .arma__pizza{position:absolute;inset:4.5%}
 .arma__pizza::before{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 6px 26px 8px rgba(20,10,4,.55)}
@@ -88,6 +88,11 @@
 .ficha__q button{width:32px;height:32px;border-radius:50%;font-size:var(--fs-xl);line-height:1;color:var(--marfil-2);transition:background-color .2s}
 .ficha__q button:hover{background:var(--velo);color:var(--marfil)}
 .ficha__q button[aria-disabled="true"]{opacity:.35}
+@media (pointer:coarse){
+  .ficha__p,.ficha__q{height:44px}
+  .ficha__q button{width:40px;height:44px}
+  .ficha__q span{min-width:16px}
+}
 .agroup__msg{font-size:var(--fs-sm);color:var(--fuego-hi);margin:10px 0 0;min-height:1em}
 .arma__bar{
   position:sticky;bottom:18px;z-index:20;margin:28px auto 0;max-width:760px;

@@ -5,6 +5,8 @@
   .hero__info{width:min(44vw,460px)}
   .index__head,.row{grid-template-columns:minmax(150px,1fr) minmax(0,1.3fr) repeat(3,78px)}
   .sizes .sz small{display:none}
+  .sizes .sz{padding:12px}
+  .sizes .sz b{font-size:var(--fd-sm);white-space:nowrap}
 }
 
 /* ==========================================================
@@ -25,6 +27,7 @@
   .nav.is-open{background:var(--carbon)}
   .nav__links{position:fixed;top:var(--nav-h);left:0;right:0;margin:0;flex-direction:column;gap:0;
     padding:4px var(--pad) 20px;background:var(--carbon);border-bottom:1px solid var(--hair);box-shadow:0 30px 50px rgba(0,0,0,.45);
+    max-height:calc(100svh - var(--nav-h));overflow-y:auto;
     opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s, transform .3s var(--ease), visibility 0s .3s}
   .nav.is-open .nav__links{opacity:1;visibility:visible;transform:none;transition:opacity .25s, transform .3s var(--ease)}
   .nav__links a{display:block;padding:16px 0;border-bottom:1px solid var(--hair);font:700 var(--fd-lg)/1 var(--f-display);letter-spacing:-.01em;color:var(--marfil)}
@@ -39,12 +42,11 @@
       linear-gradient(180deg, rgba(25,20,16,.9) 0%, rgba(25,20,16,0) 20%, rgba(25,20,16,0) 46%, rgba(25,20,16,.92) 64%, var(--carbon) 100%),
       radial-gradient(70% 40% at 50% 36%, rgba(255,196,140,.10), rgba(255,196,140,0) 70%)}
   .hero__ui{padding:calc(var(--nav-h) + 6px) 0 22px}
-  .families{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 20px;width:100%;scroll-snap-type:x proximity}
+  .families{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 20px;width:100%;scroll-snap-type:x proximity;scroll-padding-inline:20px}
   .families::-webkit-scrollbar{display:none}
   .families button{flex:none;scroll-snap-align:start}
-  .families > button:first-of-type{margin-left:20px}
-  .families > button:last-of-type{margin-right:20px}
   .families__pill{display:none}
+  .families button{background:rgba(25,20,16,.6)}  /* se lee aunque la pizza pase por detrás */
   .families button[aria-selected="true"]{background:var(--marfil)}
   .hero__info{left:20px;right:20px;top:auto;bottom:24px;transform:none;width:auto}
   .hero__index{margin-bottom:12px}
@@ -74,7 +76,7 @@
   .row{grid-template-columns:76px 1fr;grid-template-areas:"t n" "t i" "t p";gap:4px 16px;align-items:start;padding:18px 0}
   .row:hover,.row:focus-visible{padding-left:0}
   .row::before{display:none}
-  .row__thumb{display:block;grid-area:t;width:76px;align-self:center}
+  .row__thumb{display:block;grid-area:t;width:76px;align-self:center;border-radius:50%}
   .row__name{grid-area:n;font-size:var(--fd-md)}
   .row__ing{grid-area:i;font-size:var(--fs-ui)}
   .row__prices{grid-area:p;display:flex;gap:14px;margin-top:6px}
@@ -93,27 +95,24 @@
   .arma__fijos .agroup:first-child .chip span{width:100%;padding-right:10px}
   .arma__visual{order:3;position:relative;top:0;gap:6px}
   .arma__ing{order:4;min-height:0}
-  .arma__stage{width:min(100%, 42svh)}
+  .arma__stage{width:min(100%, 42svh);min-width:0}
   .arma__pie{align-self:stretch;flex-wrap:nowrap}
   .arma__reset{flex:none}
   .arma__reset:disabled{display:none}
   .arma__ing legend .libre{position:absolute;clip-path:inset(50%)}
   .sizes legend,.agroup legend{margin-bottom:10px}
   .sizes .sz{padding:10px 12px}
-  .sizes .sz b{font-size:var(--fd-sm)}
   .arma__tabs,.fichas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}
   .arma__tabs::-webkit-scrollbar,.fichas::-webkit-scrollbar{display:none}
   .arma__tabs{margin-bottom:10px}
   .arma__tabs button{flex:none;margin-bottom:0}
   .fichas{display:flex;gap:4px;padding-block:5px}
   .ficha{flex:0 0 96px}
-  .ficha__p,.ficha__q{height:44px}
-  .ficha__q button{width:40px;height:44px}
-  .ficha__q span{min-width:16px}
   .arma__resumen p:first-child{justify-content:space-between}
   .arma__bar .price{font-size:var(--fd-md)}
   .arma__bar #armaSummary{font-size:var(--fs-sm)}
   .arma__resumen p:first-child{column-gap:8px}
+  .sin-pedidos .arma__resumen p:first-child{flex-wrap:nowrap;align-items:center}
   .arma__bar,.sin-pedidos .arma__bar{padding:10px 10px 10px 16px}
   .sin-pedidos .arma__bar{padding-right:16px}
   .arma__bar{margin-top:10px;border-radius:var(--r-lg);bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -158,19 +157,65 @@
   .story__pin{height:auto;min-height:0;padding-block:calc(var(--nav-h) + 20px) 44px}
 }
 /* arma tu pizza, celular bajo: pizza, bandeja y total caben juntos en la pantalla */
-@media (max-width:760px) and (max-height:700px){
+@media (max-width:760px) and (max-height:760px){
   .arma__stage{width:min(100%, 38svh)}
   .arma__visual{gap:2px}
   .arma__tabs{margin-bottom:4px}
   .ficha{flex-basis:88px}
   .ficha__c{width:62px;height:62px;padding:8px}
   .ficha__n{min-height:32px;margin-top:2px}
+  .arma__bar .arma__lista{display:none}
+}
+@media (max-width:760px) and (max-height:620px){
+  .arma__stage{width:min(100%, 31svh)}
+  .arma__pie{min-height:36px}
+  .ficha__c{width:56px;height:56px}
+  .arma__aviso:not(.is-msg){position:absolute;clip-path:inset(50%)}  /* sigue disponible para lector de pantalla */
 }
 /* celular horizontal: la pizza limitada por el alto, junto al panel */
+@media (orientation:landscape) and (max-height:500px){
+  .arma__tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .arma__tabs button{flex:none;margin-bottom:0}
+  .arma__bar,.sin-pedidos .arma__bar{bottom:8px;padding-block:8px}
+  .arma__bar .arma__lista{display:none}
+}
 @media (orientation:landscape) and (min-width:761px) and (max-height:500px){
   .arma__visual{flex-direction:row;gap:12px}
   .arma__stage{flex:none;width:min(66%, 100svh - var(--nav-h) - 84px);min-width:0}
   .arma__pie{flex:1;flex-direction:column}
-  .arma__bar,.sin-pedidos .arma__bar{bottom:8px;padding-block:8px}
-  .arma__bar .arma__lista{display:none}
+}
+@media (orientation:landscape) and (min-width:480px) and (max-width:760px) and (max-height:500px){
+  .arma__grid{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px}
+  .arma__visual{grid-column:1;grid-row:1 / span 3;position:sticky;top:calc(var(--nav-h) + 8px);align-self:start}
+  .arma__stage{width:calc(100svh - var(--nav-h) - 124px)}
+  .sizes,.arma__fijos,.arma__ing{grid-column:2}
+  .arma__pie{justify-content:center}
+  .arma__aviso{max-width:calc(100svh - var(--nav-h) - 124px)}
+  .arma__tabs,.fichas{margin-inline:0;padding-inline:0}
+  .arma__fijos .agroup:first-child .chips{grid-template-columns:1fr 1fr}
+}
+/* pantallas táctiles de cualquier tamaño: zonas cómodas para el dedo */
+@media (pointer:coarse){
+  .footer nav a{padding:12px 0}
+  .store__facts a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .stepper button{width:44px;height:40px}
+  .dots button{width:36px}
+  .mitem{position:relative}
+  .mitem__name::after{content:"";position:absolute;inset:0}
+}
+/* promociones, celular bajo: los puntos suben junto al título y no tapan la pizza */
+@media (max-width:760px) and (max-height:760px){
+  .hero__hint,.hero__index{display:none}  /* los puntos ya indican la posición */
+  .hero__controls{top:calc(var(--nav-h) - 2px)}
+}
+@media (max-width:360px){
+  .row__prices{gap:10px}
+  .hero__title{font-size:40px}
+}
+/* celular horizontal angosto: pizza de Tamaños más grande y foto del detalle limitada por el alto */
+@media (orientation:landscape) and (max-width:760px) and (max-height:500px){
+  .story__sizes{width:min(60%,300px)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .drawer__img{width:auto;max-width:100%;max-height:45svh;margin-inline:auto}
 }
