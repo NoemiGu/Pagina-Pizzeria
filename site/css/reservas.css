@@ -95,6 +95,7 @@
 .rfield > input[aria-invalid="true"]:focus,.stepper:has(input[aria-invalid="true"]):focus-within{box-shadow:0 0 0 3px rgba(162,47,27,.14)}
 /* reserva lista: el aviso bajo el botón pasa a confirmación */
 .reserva__note.is-ok{color:#2f6b3a;font-weight:500}
+.reserva__note a{display:inline-block;padding:6px 4px;font-weight:600;text-underline-offset:3px}
 .reserva__note.is-ok::before{content:"";display:inline-block;vertical-align:-4px;margin-right:8px;width:18px;height:18px;border-radius:50%;
   background:#2f6b3a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 .reserva__send.is-busy{pointer-events:none;opacity:.8}

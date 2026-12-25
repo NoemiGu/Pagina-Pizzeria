@@ -26,7 +26,7 @@
 /* centred with offsets, not translate(-50%): GSAP scales/rotates this element and would bake a 0px offset in if the lazy image had no height yet */
 .sizes__pizza{position:absolute;left:17.1%;top:17.1%;width:65.8%;height:65.8%;object-fit:contain;transform-origin:50% 50%;
   filter:drop-shadow(4px 6px 4px rgba(80,41,13,.18)) drop-shadow(9px 15px 14px rgba(87,48,18,.22))}
-.sizes__pizza.sk{border-radius:50%;filter:none}
+.sizes__pizza:is(.sk,.foto-falla){border-radius:50%;filter:none}
 .sizes__legend{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:clamp(20px,3vw,44px)}
 .sizes__legend li{position:relative;display:flex;flex-direction:column;gap:2px;color:var(--size-muted);transition:color .4s}
 .sizes__legend li.is-on{color:var(--size-accent)}

@@ -19,12 +19,10 @@ reduce.addEventListener?.("change", e => { RM = e.matches; });
 const dur = d => (RM ? 0.001 : d);
 const famName = id => D.families.find(f => f.id === id)?.name || "";
 // the turntable shows promotions; the full menu lives in the carta below
-const HF = D.promoFamilies, HI = D.promos;
+const HI = D.promos || [], HF = (D.promoFamilies || []).filter(f => HI.some(p => p.family === f.id));   // sin las categorías vacías
 const heroFamName = id => HF.find(f => f.id === id)?.name || "";
 const defaultSize = p => (p.sizes["32"] ? "32" : Object.keys(p.sizes)[0]);
 const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------------------------------------------------------
    Preload: first family now, the rest when the browser is idle
@@ -44,10 +42,17 @@ function loadImg(src) {
 const skVista = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("sk--brilla", e.isIntersecting)));
 const skPoner = box => { box.classList.add("sk"); skVista.observe(box); };
 const skQuitar = box => { skVista.unobserve(box); box.classList.remove("sk", "sk--brilla"); };
+// foto que no cargó: se cambia por una vacía y el dibujo lo pone .foto-falla (base.css); el texto alternativo se conserva
+const FOTO_VACIA = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+function fotoFalla(img) { img.onload = img.onerror = null; img.classList.add("foto-falla"); img.src = FOTO_VACIA; }
 function skeleton(img, box = img) { // box: el marco que muestra la silueta, si no es la propia foto
+  if (img.getAttribute("src") === FOTO_VACIA) return;
+  img.classList.remove("foto-falla");
+  if (img.complete && img.getAttribute("src") && !img.naturalWidth) { skQuitar(box); fotoFalla(img); return; }   // ya había fallado
   if (img.complete && img.naturalWidth) { skQuitar(box); return; }
   skPoner(box);
-  img.onload = img.onerror = () => {
+  img.onerror = () => { skQuitar(box); fotoFalla(img); };
+  img.onload = () => {
     const seVio = box.classList.contains("sk--brilla");
     skQuitar(box);
     if (seVio && !RM && img.naturalWidth) img.animate([{ opacity: 0.25 }, {}], { duration: 350, easing: "ease-out" });
@@ -61,3 +66,5 @@ function skEspera(box, lista, espera = 150) {
 const familyAssets = fid => HI.filter(p => p.family === fid)
   .flatMap(p => [p.img, ...p.props.map(n => `assets/props/${n}.webp`)]);
 const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
+
+gsap.registerPlugin(ScrollTrigger);   // al final: si la animación no carga, lo de arriba (y las reservas) sigue funcionando

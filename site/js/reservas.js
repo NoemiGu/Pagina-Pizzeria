@@ -30,8 +30,8 @@
       photo.classList.add("is-swap");
       skPoner(marco);
       const img = new Image();
-      img.onload = () => { if (store() !== s) return; photo.src = img.src; photo.classList.remove("is-swap"); skQuitar(marco); };
-      img.onerror = () => { if (store() === s) skQuitar(marco); };
+      img.onload = () => { if (store() !== s) return; photo.src = img.src; photo.classList.remove("is-swap", "foto-falla"); skQuitar(marco); };
+      img.onerror = () => { if (store() !== s) return; skQuitar(marco); fotoFalla(photo); photo.classList.remove("is-swap"); };
       img.src = s.photo;
     } else { photo.classList.remove("is-swap"); skeleton(photo, marco); }
     photo.alt = `Fachada de ${s.name}, ${s.address}`;
@@ -54,6 +54,7 @@
   }
   // al corregir un campo se quita su marca; el mensaje se va cuando no queda ninguno
   f.addEventListener("input", e => {
+    if (note.classList.contains("is-ok")) resetNote(store());   // cambió un dato: el enlace del aviso ya no corresponde
     if (!e.target.hasAttribute("aria-invalid")) return;
     e.target.removeAttribute("aria-invalid");
     if (!$("[aria-invalid]", f)) err.textContent = "";
@@ -99,8 +100,9 @@
     if (s.whatsapp) {
       const detalle = f.detalle.value.trim();
       const msg = `Hola ${s.name}, soy ${f.nombre.value.trim()}. Quiero reservar una mesa para ${n} ${n === 1 ? "persona" : "personas"} el ${fecha} a las ${f.hora.value}.${detalle ? " " + detalle + (/[.!?…]$/.test(detalle) ? "" : ".") : ""} Mi teléfono: ${f.telefono.value.trim()}.`;
-      window.open(`https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-      note.textContent = "Listo: se abrió WhatsApp con tu reserva. Solo falta enviar el mensaje.";
+      const url = `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");   // el navegador no informa si la bloqueó: por eso el aviso trae el enlace
+      note.innerHTML = `Tu reserva está lista: envía el mensaje en WhatsApp para confirmarla. <a href="${escapeHTML(url)}" target="_blank" rel="noopener">¿No se abrió? Toca aquí</a>`;
     } else {
       note.textContent = `Llama y pide tu mesa para ${n} el ${fecha} a las ${f.hora.value}.`;
       window.location.href = `tel:${s.phone}`;

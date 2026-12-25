@@ -4,13 +4,20 @@
 /* =================================================================
    INIT
 ================================================================= */
-function init() {
+// sin promociones en data.js: se esconden la sección y sus enlaces, y las otras dos partes de la carta se renumeran
+function sinPromos() {
+  hero.hidden = true;
+  $$('a[href="#promos"]').forEach(a => { (a.closest("li") || a).hidden = true; });
+  $(".carta-parts").classList.add("sin-promos");
+  [$$(".carta-parts li:not([hidden]) b"), $$(".part-kicker:not(.hero__kicker) b")].forEach(g => g.forEach((b, i) => { b.textContent = "0" + (i + 1); }));
+  $(".carta-intro .section-head p").textContent = "Arma tu propia pizza o recorre todas las recetas de la casa.";
+}
+function initPromos() {
   const first = HF[0].id;
   buildFamily(first);
   geometry();
   placePill(false);
   document.fonts?.ready.then(() => placePill(false));   // con la tipografía cargada cambia el ancho
-  renderCart(false);
   active = 0; markDots(); setText(0, false);
   let fotosListas;
   const acercar = () => {
@@ -42,6 +49,10 @@ function init() {
       .fromTo(parts, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.05 }, 0.4);
     ScrollTrigger.create({ trigger: hero, start: "top 70%", once: true, onEnter: () => acercar().then(arrive) });
   }
+}
+function init() {
+  renderCart(false);
+  if (HF.length) initPromos(); else sinPromos();
   // triggers were created out of page order (the pinned sizes section sits mid-page): recompute in page order
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 }
@@ -73,6 +84,7 @@ window.addEventListener("resize", () => {
   }, 120);
 });
 init();
+window.LISTA = true;   // si algo impide llegar hasta aquí, index.html muestra el aviso .fallo
 // enlace directo (…/#reservas): al fijarse las secciones animadas cambia el alto de la página y el salto del navegador se pierde.
 // Se repite cuando todo está medido, salvo que el visitante ya se haya movido o esté recargando.
 if (location.hash.length > 1 && performance.getEntriesByType("navigation")[0]?.type === "navigate") {

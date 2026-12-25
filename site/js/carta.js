@@ -47,12 +47,12 @@ filter.addEventListener("click", e => {
   const yTo = gsap.quickTo(fl, "y", { duration: 0.55, ease: "power3" });
   const rTo = gsap.quickTo(fl, "rotation", { duration: 0.8, ease: "power3" });
   let lastX = 0, cur = null, shown = false;
-  const hide = () => { if (cur === null) return; cur = null; shown = false; fl.onload = null; skQuitar(fl); gsap.to(fl, { opacity: 0, scale: 0.85, duration: dur(0.25), overwrite: "auto" }); };
+  const hide = () => { if (cur === null) return; cur = null; shown = false; fl.onload = fl.onerror = null; skQuitar(fl); gsap.to(fl, { opacity: 0, scale: 0.85, duration: dur(0.25), overwrite: "auto" }); };
   function show(item) {
     cur = item;
     const foto = item.dataset.img, src = foto || cartaList[+item.dataset.i].thumb, pre = new Image();
     const aparecer = () => {
-      fl.src = src; fl.classList.toggle("is-foto", !!foto); shown = true;
+      fl.classList.remove("foto-falla"); fl.src = src; fl.classList.toggle("is-foto", !!foto); shown = true;
       gsap.to(fl, { opacity: 1, scale: 1, duration: dur(0.35), ease: "power3.out", overwrite: "auto" });
     };
     let conSilueta = false;
@@ -61,7 +61,7 @@ filter.addEventListener("click", e => {
     pre.src = src;
     pre.decode().then(() => {
       clearTimeout(t);
-      if (cur === item && !conSilueta) { fl.onload = null; skQuitar(fl); aparecer(); }
+      if (cur === item && !conSilueta) { fl.onload = fl.onerror = null; skQuitar(fl); aparecer(); }
     }).catch(() => { clearTimeout(t); if (cur === item) hide(); });
   }
   function follow(e) {

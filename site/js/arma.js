@@ -159,6 +159,7 @@
     let built = false, asked = false, front = 100, drop = null, cur = { base: "tomate", dbl: false, keys: new Set() };
     gsap.set(pizza, { scale: SCALE[size] });
     skeleton($(".arma__tabla", stage));
+    $$(".alayer", pizza).forEach(i => { i.onerror = () => fotoFalla(i); });
 
     function wanted() {
       const w = { base: "tomate", dbl: false, keys: new Set() };
@@ -194,6 +195,7 @@
     function make(k, at) {
       const a = infoOf(k), img = el("img", "pieza");
       img.alt = ""; img.draggable = false; img.src = art(k); img.dataset.k = k; img.style.width = a.w * 100 + "%";
+      img.onerror = () => { img.style.visibility = "hidden"; };   // sin dibujo, el ingrediente igual cuenta en el resumen y el precio
       const q = { ...(at ? fit(at, a.w) : spot(k, a.w)), r: Math.random() * 360, s: 0.9 + Math.random() * 0.2, el: img };
       img.style.zIndex = at ? ++front : a.z;
       gsap.set(img, { xPercent: -50, yPercent: -50, rotation: q.r, scale: q.s });
@@ -327,7 +329,7 @@
     if (g.live) return;
     g.live = true; unselect();
     const w = pz.width() * infoOf(g.k).w;
-    g.ghost = el("img", "arma__ghost"); g.ghost.alt = ""; g.ghost.src = art(g.k); g.ghost.style.width = w + "px";
+    g.ghost = el("img", "arma__ghost"); g.ghost.alt = ""; g.ghost.onerror = e => { e.target.style.visibility = "hidden"; }; g.ghost.src = art(g.k); g.ghost.style.width = w + "px";
     gsap.set(g.ghost, { xPercent: -50, yPercent: -50, x, y, rotation: g.q ? g.q.r : 0, scale: g.q ? g.q.s : 1 });
     document.body.append(g.ghost);
     if (!RM) gsap.to(g.ghost, { scale: "+=0.18", duration: 0.18, ease: "power2.out" });

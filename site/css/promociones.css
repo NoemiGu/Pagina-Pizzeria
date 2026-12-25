@@ -5,6 +5,7 @@
 .part-kicker b{font-weight:600;color:var(--fuego-hi)}
 .carta-intro{padding:clamp(90px,13vh,160px) var(--pad) clamp(60px,8vh,100px)}
 .carta-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (min-width:761px){.carta-parts.sin-promos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .carta-parts a{display:flex;flex-direction:column;gap:8px;height:100%;padding:26px 26px 24px;border-radius:var(--r-lg);text-decoration:none;
   border:1px solid var(--hair);transition:border-color .3s, background-color .3s}
 .carta-parts a:hover{border-color:var(--fuego);background:var(--fuego-velo)}
@@ -39,6 +40,8 @@
 .dish-shadow{border-radius:50%;
   background:radial-gradient(closest-side, rgba(8,5,3,.82), rgba(8,5,3,.5) 55%, rgba(8,5,3,0) 100%);
   filter:blur(6px)}
+.stage__board .foto-falla{background:#3a281b}
+.dish .foto-falla{--sk:#5a4636;aspect-ratio:1100/814;border-radius:50%}
 .prop img{width:100%;height:auto;user-select:none}
 .stage__light{position:absolute;inset:0;pointer-events:none;z-index:400;
   background:

@@ -104,11 +104,12 @@ function buildFamily(fid) {
     const dish = el("div", "dish");
     const img = el("img"); img.alt = ""; img.draggable = false;
     const shade = el("div", "dish__shade");
+    img.onerror = () => fotoFalla(img);
     pedirFoto(() => { img.src = p.img; shade.style.webkitMaskImage = shade.style.maskImage = `url(${p.img})`; });
     dish.append(img, shade);
     const shadow = el("div", "dish-shadow");
     const props = p.props.slice(0, 2).map((name, j) => {
-      const e = el("div", "prop"); const im = el("img"); pedirFoto(() => { im.src = `assets/props/${name}.webp`; }); im.alt = ""; im.draggable = false; e.append(im);
+      const e = el("div", "prop"); const im = el("img"); im.onerror = () => { e.hidden = true; }; pedirFoto(() => { im.src = `assets/props/${name}.webp`; }); im.alt = ""; im.draggable = false; e.append(im);
       return { el: e, slot: PROP_SLOTS[j], w: 0 };
     });
     dishesLayer.append(shadow, dish, ...props.map(x => x.el));
