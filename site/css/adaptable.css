@@ -83,6 +83,10 @@
   .row__p{text-align:left;font-size:var(--fs-ui)}
   .row__p::before{content:attr(data-s) " ";color:var(--marfil-3)}
   .index__float{display:none}
+  .mitem[data-img]{grid-template-columns:64px 1fr auto;grid-template-rows:auto 1fr;column-gap:14px}
+  .mitem[data-img] .mitem__thumb{display:block;grid-area:1/1/span 2/auto;width:64px;height:64px;object-fit:cover;border-radius:var(--r-sm)}
+  .mitem[data-img] .mitem__desc{grid-column:2/-1}
+  .mitem[data-img]:not(:has(.mitem__desc)) > :not(.mitem__thumb){grid-row:1/span 2;align-self:center}  /* sin descripción: nombre y precio centrados con la foto */
 
   /* arma tu pizza: tamaño y base, luego la pizza y justo debajo la bandeja, para ver el resultado al elegir */
   .arma__grid{display:flex;flex-direction:column;align-items:stretch;gap:0}

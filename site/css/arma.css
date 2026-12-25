@@ -6,7 +6,7 @@
 /* la pizza queda a la vista mientras se eligen ingredientes; va por encima del panel porque las piezas vuelan desde él */
 .arma__visual{position:sticky;top:calc(var(--nav-h) + 16px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px}
 .arma__stage{position:relative;width:min(100%, 860px, 100svh - var(--nav-h) - 190px);min-width:min(100%,280px);aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.arma__tabla{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:brightness(1.35)}
+.arma__tabla{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:brightness(.82) contrast(1.4) sepia(.14)}  /* el mármol, un poco más bajo que la pizza */
 .arma__pizza{position:absolute;inset:4.5%}
 .arma__pizza::before{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 6px 26px 8px rgba(20,10,4,.55)}
 .arma__stage::after{content:"";position:absolute;inset:-1.6%;border-radius:50%;border:2px solid var(--fuego-hi);opacity:0;pointer-events:none;transition:opacity .2s}

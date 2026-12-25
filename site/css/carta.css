@@ -32,6 +32,7 @@
   filter:drop-shadow(14px 20px 18px rgba(0,0,0,.5));will-change:transform,opacity
 }
 
+.index__float.is-foto{width:240px;aspect-ratio:1;object-fit:cover;border-radius:var(--r-lg)}  /* las demás comidas: foto completa, en tarjeta */
 .more{margin-top:110px}
 .more__tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:34px}
 .more__panel{--cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:20px 5vw;align-items:start}
@@ -42,6 +43,7 @@
 .mgroup h4{font:700 var(--fd-md)/1.1 var(--f-display);margin:18px 0 6px;letter-spacing:-.01em}
 .mgroup > p{margin:0 0 10px;color:var(--marfil-3);font-size:var(--fs-ui)}
 .mitem{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.mitem__thumb{display:none}  /* solo en celular (adaptable.css); con ratón, la foto sigue al cursor */
 .mitem a{text-decoration:none}
 .mitem__name{font-weight:500;font-size:var(--fs-base)}
 .mitem__desc{grid-column:1/2;color:var(--marfil-3);font-size:var(--fs-ui);line-height:1.4}

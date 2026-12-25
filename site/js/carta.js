@@ -38,36 +38,50 @@ filter.addEventListener("click", e => {
   } });
 });
 
-// floating photo that follows the cursor over the index
+// foto que sigue al cursor sobre las pizzas y sobre el resto de la carta (solo con ratón)
 (() => {
-  const fl = $("#indexFloat");
+  const fl = $("#indexFloat"), more = $("#morePanel"), ITEM = "#indexRows .row, #morePanel .mitem[data-img]";
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const xTo = gsap.quickTo(fl, "x", { duration: 0.55, ease: "power3" });
   const yTo = gsap.quickTo(fl, "y", { duration: 0.55, ease: "power3" });
   const rTo = gsap.quickTo(fl, "rotation", { duration: 0.8, ease: "power3" });
-  let lastX = 0, cur = null;
-  rowsWrap.addEventListener("pointermove", e => {
-    const row = e.target.closest(".row");
-    if (!row) return;
-    const p = cartaList[+row.dataset.i];
-    if (cur !== p) { cur = p; fl.src = p.thumb; gsap.to(fl, { opacity: 1, scale: 1, duration: dur(0.35), ease: "power3.out" }); }
-    xTo(e.clientX + 30); yTo(e.clientY - 110); rTo(clamp((e.clientX - lastX) * 0.6, -10, 10)); lastX = e.clientX;
-  });
-  const hide = () => { if (cur === null) return; cur = null; gsap.to(fl, { opacity: 0, scale: 0.85, duration: dur(0.25), overwrite: "auto" }); };
-  // Only visible while the cursor is really over a row of the index.
-  // Scrolling with the wheel moves rows without moving the pointer, so re-check on scroll too.
+  let lastX = 0, cur = null, shown = false;
+  const hide = () => { if (cur === null) return; cur = null; shown = false; gsap.to(fl, { opacity: 0, scale: 0.85, duration: dur(0.25), overwrite: "auto" }); };
+  function show(item) {
+    cur = item;
+    const foto = item.dataset.img, src = foto || cartaList[+item.dataset.i].thumb, pre = new Image();
+    pre.src = src;
+    pre.decode().then(() => { // espera la foto: nunca se ve la del plato anterior
+      if (cur !== item) return;
+      fl.src = src; fl.classList.toggle("is-foto", !!foto); shown = true;
+      gsap.to(fl, { opacity: 1, scale: 1, duration: dur(0.35), ease: "power3.out", overwrite: "auto" });
+    }).catch(() => { if (cur === item) hide(); });
+  }
+  function follow(e) {
+    const w = cur.dataset.img ? 240 : 280, h = cur.dataset.img ? 240 : 200;
+    const x = e.clientX + 30 + w > innerWidth - 12 ? e.clientX - 30 - w : e.clientX + 30; // sin espacio a la derecha, pasa a la izquierda
+    const y = clamp(e.clientY - 110, 12, Math.max(12, innerHeight - h - 12));
+    if (shown) { xTo(x); yTo(y); } else { xTo(x, x); yTo(y, y); lastX = e.clientX; } // al aparecer, ya está junto al cursor y derecha
+    rTo(clamp((e.clientX - lastX) * 0.6, -10, 10)); lastX = e.clientX;
+  }
+  // Al girar la rueda, las filas se mueven sin que se mueva el cursor: se revisa también al hacer scroll.
   let px = -1, py = -1, raf = 0;
   const check = () => {
     raf = 0;
     const under = px < 0 ? null : document.elementFromPoint(px, py);
-    if (!under || !under.closest("#indexRows .row")) hide();
+    if (!under || under.closest(ITEM) !== cur) hide();
   };
-  document.addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!e.target.closest?.("#indexRows .row")) hide(); }, { passive: true });
+  document.addEventListener("pointermove", e => {
+    px = e.clientX; py = e.clientY;
+    const item = e.target.closest?.(ITEM);
+    if (!item) { hide(); return; }
+    if (item !== cur) show(item);
+    follow(e);
+  }, { passive: true });
   window.addEventListener("scroll", () => { if (cur !== null && !raf) raf = requestAnimationFrame(check); }, { passive: true });
-  rowsWrap.addEventListener("pointerleave", hide);
-  document.addEventListener("pointerleave", hide);
+  [rowsWrap, more, document].forEach(z => z.addEventListener("pointerleave", hide));
   window.addEventListener("blur", hide);
-  filter.addEventListener("click", hide);
+  [filter, $("#moreTabs")].forEach(z => z.addEventListener("click", hide));
   gsap.set(fl, { opacity: 0, scale: 0.85 });
 })();
 
@@ -80,7 +94,7 @@ function renderMore(i, animate) {
   // one column per group (up to 3); a "wide" group goes underneath, across all of them
   const cols = Math.min(3, Math.max(1, m.groups.filter(g => !g.wide).length));
   const html = m.groups.map(g => `<div class="mgroup${g.wide ? " mgroup--wide" : ""}"><h4>${escapeHTML(g.title)}</h4>${g.note ? `<p>${escapeHTML(g.note)}</p>` : ""}
-    <div class="mgroup__items">${g.items.map(it => `<div class="mitem"><a class="mitem__name" href="${it.url}" target="_blank" rel="noopener">${escapeHTML(it.name)}</a><span class="mitem__price">${fmt(it.price)}</span>${it.desc ? `<span class="mitem__desc">${escapeHTML(it.desc)}</span>` : ""}</div>`).join("")}</div></div>`).join("");
+    <div class="mgroup__items">${g.items.map(it => `<div class="mitem"${it.img ? ` data-img="${it.img}"` : ""}>${it.img ? `<img class="mitem__thumb" src="${it.img}" alt="" width="64" height="64" loading="lazy" decoding="async">` : ""}<a class="mitem__name" href="${it.url}" target="_blank" rel="noopener">${escapeHTML(it.name)}</a><span class="mitem__price">${fmt(it.price)}</span>${it.desc ? `<span class="mitem__desc">${escapeHTML(it.desc)}</span>` : ""}</div>`).join("")}</div></div>`).join("");
   const put = () => { morePanel.style.setProperty("--cols", cols); morePanel.style.setProperty("--cols-md", Math.min(cols, 2)); morePanel.innerHTML = html; };
   if (!animate) { put(); return; }
   gsap.to(morePanel, { opacity: 0, y: 10, duration: dur(0.2), onComplete: () => {
