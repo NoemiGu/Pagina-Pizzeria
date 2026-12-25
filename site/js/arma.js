@@ -59,15 +59,23 @@
   /* ---- catálogo ---- */
   sizesFs.insertAdjacentHTML("beforeend", ["25", "32", "38"].map(s => `<label><input type="radio" name="asize" value="${s}" ${s === size ? "checked" : ""}><span class="sz"><b>${s} cm</b><span>${SIZE_NAME[s]}</span><em><small>desde</small> ${fmt(B[s].price)}</em></span></label>`).join(""));
   let tab = "";
+  // los dibujos se piden al acercarse a la sección; desde ahí, todos juntos, para que cambiar de pestaña o de tamaño sea inmediato
+  let espera = ' loading="lazy"';
+  const vigia = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    vigia.disconnect(); espera = "";
+    $$("img", groupsWrap).forEach(i => { i.loading = "eager"; });
+  }, { rootMargin: "1200px 0px" });
+  vigia.observe($("#arma"));
   function ficha(o, attrs) {
     const a = artOf(o.name), n = escapeHTML(o.name);
     return `<div class="ficha" data-k="${a ? a.k : ""}"><label><input type="checkbox" ${attrs}>
-      <span class="ficha__c">${a ? `<img src="${art(a.k)}" alt="" draggable="false" decoding="async">` : ""}</span>
+      <span class="ficha__c">${a ? `<img${espera} src="${art(a.k)}" alt="" draggable="false" decoding="async">` : ""}</span>
       <span class="ficha__n">${n}</span>${o.price ? `<span class="ficha__p">+${fmt(o.price)}</span>` : ""}</label></div>`;
   }
   function chip(o, attrs, radio) {
     const thumb = radio ? (plain(o.name).startsWith("crema") ? "salsa-crema" : "salsa-tomate") : "masa-doble";
-    return `<label class="chip"><input type="${radio ? "radio" : "checkbox"}" ${attrs}><span><img src="${art(thumb)}" alt="" draggable="false" decoding="async">${escapeHTML(o.name)}${o.price ? ` <i>+${fmt(o.price)}</i>` : ""}</span></label>`;
+    return `<label class="chip"><input type="${radio ? "radio" : "checkbox"}" ${attrs}><span><img${espera} src="${art(thumb)}" alt="" draggable="false" decoding="async">${escapeHTML(o.name)}${o.price ? ` <i>+${fmt(o.price)}</i>` : ""}</span></label>`;
   }
   function renderGroups() {
     const cfg = B[size], before = [...chosen.keys()];

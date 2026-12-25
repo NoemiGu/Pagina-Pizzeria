@@ -420,7 +420,7 @@
 	const empty = new Uint32Array([0xffff00]);
 	const pendingBlocks = /* @__PURE__ */ new Map();
 	function block(cam, index) {
-		const url = String(asset("ambiente/" + cam + "/" + index + ".js"));
+		const url = String(asset("ambiente/" + cam + "/" + index + ".js?v=2"));   // subir el número si cambian los archivos de ambiente/
 		if (pendingBlocks.has(url)) return pendingBlocks.get(url);
 		const request = new Promise((resolve, reject) => {
 			const script = document.createElement("script");
@@ -443,7 +443,7 @@
 		pendingBlocks.set(url, request);
 		return request;
 	}
-	async function unpack(encoded) {
+	async function unpack(encoded, width) {
 		let bytes;
 		if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(encoded);
 		else {
@@ -452,8 +452,16 @@
 			for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
 		}
 		const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-		const data = new Uint32Array(await new Response(stream).arrayBuffer());
-		if (data.length !== 518400) throw Error("Tamaño de máscara inválido");
+		// planos separados: profundidad (byte bajo, byte alto; en pasos de 32), brillo y número de brasa
+		const raw = new Uint8Array(await new Response(stream).arrayBuffer());
+		const size = 518400, small = raw.length === size * 2.5, n = small ? size / 4 : size;
+		if (raw.length !== 2 * n + 2 * size) throw Error("Tamaño de máscara inválido");
+		const data = new Uint32Array(size), half = width / 2;
+		for (let i = 0; i < size; i++) {
+			const j = small ? (Math.floor(i / width) >> 1) * half + (i % width >> 1) : i;
+			const q = raw[j] | raw[n + j] << 8;
+			data[i] = (raw[2 * n + i] << 24 | (q === 2047 ? 65535 : q * 32) << 8 | raw[2 * n + size + i]) >>> 0;
+		}
 		return data;
 	}
 	var Depth = class {
@@ -486,7 +494,7 @@
 			const index = Math.floor((frame - 1) / GROUP);
 			const frames = await this.group(index);
 			if (!frames || this.requested !== frame) return;
-			const pixels = await unpack(frames[frame]).catch(() => null);
+			const pixels = await unpack(frames[frame], this.width).catch(() => null);
 			if (this.requested !== frame || !pixels) return;
 			this.pixels = pixels;
 			this.known = frame;
