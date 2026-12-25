@@ -6,6 +6,8 @@
    TURNTABLE
 ================================================================= */
 const hero = $("#promos"), stage = $("#stage"), board = $("#board"), edge = $("#boardEdge"), dishesLayer = $("#dishes");
+const platoSk = el("div", "stage__sk"); dishesLayer.before(platoSk);   // silueta de la pizza del frente
+skeleton($("img", board));
 const K = 0.74; // ellipse ratio, matches the 32 cm photo shoot (~48° camera)
 const PROP_SLOTS = [
   { ox: 0.5, oy: -0.42, s: 0.3, r: -12 },
@@ -34,6 +36,7 @@ function geometry() {
   const sActive = depthScale((Math.cos(ar) + 1) / 2);
   G = { W, H, mobile, Rb, cx, cy, ax, ay, alpha, sActive, dishW, r, thick: Math.max(10, Rb * 0.03), shx: dishW * 0.045, shy: dishW * K * 0.085 };
   board.style.width = board.style.height = edge.style.width = edge.style.height = 2 * Rb + "px";
+  Object.assign(platoSk.style, { left: ax - dishW / 2 + "px", top: ay - dishW * K / 2 + "px", width: dishW + "px", height: dishW * K + "px" });
   items.forEach(sizeItem);
 }
 function sizeItem(it) {
@@ -231,6 +234,7 @@ async function switchFamily(fi) {
   markFamily(fi);
   const fid = HF[fi].id;
   const ready = Promise.all(familyAssets(fid).map(loadImg));
+  skEspera(platoSk, ready, 520);   // cuando ya salieron las pizzas anteriores
   rotTween?.kill(); lagTween?.kill();
   const old = items;
   const out = gsap.timeline();

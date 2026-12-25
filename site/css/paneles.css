@@ -10,7 +10,8 @@
 .drawer__body{flex:1;overflow:auto;padding:34px 34px 20px;overscroll-behavior:contain}
 .drawer__close{position:absolute;right:20px;top:20px;z-index:2;background:var(--carbon-1)}
 .drawer__grip{display:none}
-.drawer__img{display:none}
+.drawer__img{display:none;aspect-ratio:auto 1100/814}
+.drawer__img.sk{width:100%;border-radius:50%}
 .drawer__family{margin:0 0 10px;font-size:var(--fs-sm);letter-spacing:.07em;color:var(--fuego-hi)}
 .drawer__title{font:800 44px/.95 var(--f-display);letter-spacing:-.03em;margin:0 50px 16px 0}
 .drawer__line{color:var(--marfil-2);margin:0 0 26px}

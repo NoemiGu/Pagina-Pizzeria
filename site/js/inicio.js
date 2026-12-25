@@ -18,6 +18,7 @@ function init() {
       promosCerca = true;
       fotosEnEspera.splice(0).forEach(fn => fn());
       fotosListas = Promise.all(familyAssets(first).map(loadImg));
+      skEspera(platoSk, fotosListas);
       fotosListas.then(() => idle(() => HF.slice(1).forEach(f => familyAssets(f.id).forEach(loadImg))));
     }
     return fotosListas;

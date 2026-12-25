@@ -76,7 +76,7 @@
   .row{grid-template-columns:76px 1fr;grid-template-areas:"t n" "t i" "t p";gap:4px 16px;align-items:start;padding:18px 0}
   .row:hover,.row:focus-visible{padding-left:0}
   .row::before{display:none}
-  .row__thumb{display:block;grid-area:t;width:76px;align-self:center;border-radius:50%}
+  .row__thumb{display:block;grid-area:t;width:76px;aspect-ratio:auto 440/325;align-self:center;border-radius:50%}
   .row__name{grid-area:n;font-size:var(--fd-md)}
   .row__ing{grid-area:i;font-size:var(--fs-ui)}
   .row__prices{grid-area:p;display:flex;gap:14px;margin-top:6px}
@@ -222,4 +222,5 @@
 }
 @media (orientation:landscape) and (max-height:500px){
   .drawer__img{width:auto;max-width:100%;max-height:45svh;margin-inline:auto}
+  .drawer__img.sk{width:auto;height:45svh}
 }

@@ -8,6 +8,7 @@
   const legend = $$("#sizesLegend li");
   const mark = i => legend.forEach((li, j) => li.classList.toggle("is-on", j === i));
   mark(0);
+  skeleton($("#sizesPizza"));
   const counters = () => $$(".stats dd").forEach(dd => {
     const o = { v: 0 }, n = +dd.dataset.count;
     gsap.to(o, { v: n, duration: dur(1.6), ease: "power2.out", onUpdate: () => { dd.textContent = Math.round(o.v); } });

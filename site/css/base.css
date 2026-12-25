@@ -20,6 +20,8 @@
   --velo:rgba(243,235,223,.06);      /* relleno sutil sobre oscuro */
   --vidrio:rgba(33,26,21,.9);        /* paneles con desenfoque */
   --blur:blur(14px);
+  --sk:#30261e;              /* silueta de una foto que está cargando… */
+  --sk-hi:#4b3c31;           /* …y el brillo que la recorre */
   --tabla:linear-gradient(180deg,#2b1c12,#140e0a 70%);  /* canto de la tabla de madera */
 
   /* ── Color · secciones claras (tamaños, reservas) ── */
@@ -83,6 +85,12 @@ body::before{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 img{display:block;max-width:100%}
+/* silueta mientras carga una foto; la pone y la quita skeleton() en utilidades.js */
+.story,.reservas{--sk:#e8dcc9;--sk-hi:#f7f0e3}
+.sk,.reserva__photo.sk{color:transparent;background:linear-gradient(100deg,var(--sk) 38%,var(--sk-hi) 50%,var(--sk) 62%) 100% 0/300% 100%}
+.sk.sk--brilla{animation:sk 1.5s linear infinite}
+@keyframes sk{to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sk.sk--brilla{animation:none}}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit}

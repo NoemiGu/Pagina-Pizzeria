@@ -18,6 +18,7 @@ rowsWrap.innerHTML = cartaList.map((p, i) => {
     <span class="row__ing">${escapeHTML(p.tags.join(", "))}</span>
     <span class="row__prices">${prices}</span></button>`;
 }).join("");
+$$(".row__thumb", rowsWrap).forEach(t => skeleton(t));
 const style = document.createElement("style");
 style.textContent = `@media (min-width:761px){.row__prices{display:contents}}`;
 document.head.append(style);
@@ -46,16 +47,22 @@ filter.addEventListener("click", e => {
   const yTo = gsap.quickTo(fl, "y", { duration: 0.55, ease: "power3" });
   const rTo = gsap.quickTo(fl, "rotation", { duration: 0.8, ease: "power3" });
   let lastX = 0, cur = null, shown = false;
-  const hide = () => { if (cur === null) return; cur = null; shown = false; gsap.to(fl, { opacity: 0, scale: 0.85, duration: dur(0.25), overwrite: "auto" }); };
+  const hide = () => { if (cur === null) return; cur = null; shown = false; fl.onload = null; skQuitar(fl); gsap.to(fl, { opacity: 0, scale: 0.85, duration: dur(0.25), overwrite: "auto" }); };
   function show(item) {
     cur = item;
     const foto = item.dataset.img, src = foto || cartaList[+item.dataset.i].thumb, pre = new Image();
-    pre.src = src;
-    pre.decode().then(() => { // espera la foto: nunca se ve la del plato anterior
-      if (cur !== item) return;
+    const aparecer = () => {
       fl.src = src; fl.classList.toggle("is-foto", !!foto); shown = true;
       gsap.to(fl, { opacity: 1, scale: 1, duration: dur(0.35), ease: "power3.out", overwrite: "auto" });
-    }).catch(() => { if (cur === item) hide(); });
+    };
+    let conSilueta = false;
+    // espera la foto: nunca se ve la del plato anterior; si demora, muestra su silueta
+    const t = setTimeout(() => { if (cur === item) { conSilueta = true; fl.removeAttribute("src"); aparecer(); skeleton(fl); } }, 150);
+    pre.src = src;
+    pre.decode().then(() => {
+      clearTimeout(t);
+      if (cur === item && !conSilueta) { fl.onload = null; skQuitar(fl); aparecer(); }
+    }).catch(() => { clearTimeout(t); if (cur === item) hide(); });
   }
   function follow(e) {
     const w = cur.dataset.img ? 240 : 280, h = cur.dataset.img ? 240 : 200;
@@ -95,7 +102,7 @@ function renderMore(i, animate) {
   const cols = Math.min(3, Math.max(1, m.groups.filter(g => !g.wide).length));
   const html = m.groups.map(g => `<div class="mgroup${g.wide ? " mgroup--wide" : ""}"><h4>${escapeHTML(g.title)}</h4>${g.note ? `<p>${escapeHTML(g.note)}</p>` : ""}
     <div class="mgroup__items">${g.items.map(it => `<div class="mitem"${it.img ? ` data-img="${it.img}"` : ""}>${it.img ? `<img class="mitem__thumb" src="${it.img}" alt="" width="64" height="64" loading="lazy" decoding="async">` : ""}<a class="mitem__name" href="${it.url}" target="_blank" rel="noopener">${escapeHTML(it.name)}</a><span class="mitem__price">${fmt(it.price)}</span>${it.desc ? `<span class="mitem__desc">${escapeHTML(it.desc)}</span>` : ""}</div>`).join("")}</div></div>`).join("");
-  const put = () => { morePanel.style.setProperty("--cols", cols); morePanel.style.setProperty("--cols-md", Math.min(cols, 2)); morePanel.innerHTML = html; };
+  const put = () => { morePanel.style.setProperty("--cols", cols); morePanel.style.setProperty("--cols-md", Math.min(cols, 2)); morePanel.innerHTML = html; $$(".mitem__thumb", morePanel).forEach(t => skeleton(t)); };
   if (!animate) { put(); return; }
   gsap.to(morePanel, { opacity: 0, y: 10, duration: dur(0.2), onComplete: () => {
     put();

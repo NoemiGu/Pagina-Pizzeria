@@ -3,7 +3,7 @@
 
 /* --- reservas: table booking, sent to the chosen local --- */
 (() => {
-  const f = $("#reservaForm"), err = $("#reservaError"), hint = $("#reservaHint"), send = $("#reservaSend"), note = $("#reservaNote"), photo = $("#reservaPhoto");
+  const f = $("#reservaForm"), err = $("#reservaError"), hint = $("#reservaHint"), send = $("#reservaSend"), note = $("#reservaNote"), photo = $("#reservaPhoto"), marco = photo.parentElement;
   const ICON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.1L4 20Z"/><path d="M9 9.2c0 3 2.6 5.8 5.8 5.8l1-1.4-1.9-.9-.8.8a4.5 4.5 0 0 1-2.4-2.4l.8-.8-.9-1.9L9 9.2Z"/></svg>`;
   const ICON_TEL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>`;
   $("#reservaStores").innerHTML = D.stores.map(s => `<button type="button" class="rstore" data-reserve="${s.id}">
@@ -28,10 +28,12 @@
     $$(".rstore").forEach(b => b.classList.toggle("is-on", b.dataset.reserve === s.id));
     if (photo.getAttribute("src") !== s.photo) {
       photo.classList.add("is-swap");
+      skPoner(marco);
       const img = new Image();
-      img.onload = () => { photo.src = img.src; photo.classList.remove("is-swap"); };
+      img.onload = () => { if (store() !== s) return; photo.src = img.src; photo.classList.remove("is-swap"); skQuitar(marco); };
+      img.onerror = () => { if (store() === s) skQuitar(marco); };
       img.src = s.photo;
-    }
+    } else { photo.classList.remove("is-swap"); skeleton(photo, marco); }
     photo.alt = `Fachada de ${s.name}, ${s.address}`;
     clearErrors();
   }

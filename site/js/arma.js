@@ -85,6 +85,7 @@
     groupsWrap.innerHTML = `<div class="arma__fijos">${each(isFixed, field)}</div>
       <div class="arma__ing"><div class="arma__tabs" role="tablist" aria-label="Categorías de ingredientes">${each(g => !isFixed(g), (g, gi) => `<button type="button" role="tab" id="armaTab${gi}" aria-controls="armaPanel${gi}" data-tab="${escapeHTML(g.name)}">${escapeHTML(g.name)} <b hidden></b></button>`)}</div>
       ${each(g => !isFixed(g), (g, gi) => `<div role="tabpanel" id="armaPanel${gi}" aria-labelledby="armaTab${gi}" data-panel="${escapeHTML(g.name)}">${field(g, gi)}</div>`)}</div>`;
+    $$("img", groupsWrap).forEach(i => skeleton(i));
     showTab(tab);
     // un tamaño puede admitir menos ingredientes por categoría que el anterior: quedan los primeros elegidos
     const orden = i => before.findIndex(k => same(k) === same(i.value));
@@ -157,6 +158,7 @@
     const pieces = new Map();   // archivo -> [{ x, y, r, s, el }]; x e y en anchos de pizza, desde el centro
     let built = false, asked = false, front = 100, drop = null, cur = { base: "tomate", dbl: false, keys: new Set() };
     gsap.set(pizza, { scale: SCALE[size] });
+    skeleton($(".arma__tabla", stage));
 
     function wanted() {
       const w = { base: "tomate", dbl: false, keys: new Set() };
@@ -260,7 +262,8 @@
     function intro() {
       if (asked) return; asked = true;
       const w = wanted();
-      Promise.all([dough(w.dbl), sauce(w.base), L("queso")].map(i => { i.loading = "eager"; return ready(i); })).then(start);
+      const capas = Promise.all([dough(w.dbl), sauce(w.base), L("queso")].map(i => { i.loading = "eager"; return ready(i); }));
+      skEspera(pizza, capas); capas.then(start);
     }
     function start() {
       built = true; cur = wanted();

@@ -37,6 +37,27 @@ function loadImg(src) {
   const p = (im.decode ? im.decode() : new Promise(r => { im.onload = r; })).catch(() => {});
   imgCache.set(src, p); return p;
 }
+
+/* ---------------------------------------------------------------
+   Silueta (skeleton) mientras carga una foto. Brilla solo si está a la vista.
+--------------------------------------------------------------- */
+const skVista = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("sk--brilla", e.isIntersecting)));
+const skPoner = box => { box.classList.add("sk"); skVista.observe(box); };
+const skQuitar = box => { skVista.unobserve(box); box.classList.remove("sk", "sk--brilla"); };
+function skeleton(img, box = img) { // box: el marco que muestra la silueta, si no es la propia foto
+  if (img.complete && img.naturalWidth) { skQuitar(box); return; }
+  skPoner(box);
+  img.onload = img.onerror = () => {
+    const seVio = box.classList.contains("sk--brilla");
+    skQuitar(box);
+    if (seVio && !RM && img.naturalWidth) img.animate([{ opacity: 0.25 }, {}], { duration: 350, easing: "ease-out" });
+  };
+}
+// para varias fotos que entran juntas: la silueta aparece solo si la espera se nota
+function skEspera(box, lista, espera = 150) {
+  const t = setTimeout(skPoner, espera, box);
+  lista.then(() => { clearTimeout(t); skQuitar(box); });
+}
 const familyAssets = fid => HI.filter(p => p.family === fid)
   .flatMap(p => [p.img, ...p.props.map(n => `assets/props/${n}.webp`)]);
 const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));

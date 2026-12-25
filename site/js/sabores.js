@@ -43,6 +43,7 @@
         </figcaption>
       </figure>`);
     $("img", slide).src = dish.img;
+    skeleton($("img", slide));
     track.append(slide);
   }
 

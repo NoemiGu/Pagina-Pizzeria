@@ -30,6 +30,7 @@
   box-shadow:0 40px 80px rgba(0,0,0,.55), 0 10px 22px rgba(0,0,0,.6)}
 .stage__ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stage__ring text{font:700 30px var(--f-display);letter-spacing:.32em;fill:rgba(20,13,9,.5)}
+.stage__sk{--sk:#5a4636;--sk-hi:#7a614c;position:absolute;border-radius:50%}
 .stage__dishes{position:absolute;inset:0;pointer-events:none}
 .dish,.dish-shadow,.prop{position:absolute;left:0;top:0;will-change:transform,opacity;transform-origin:50% 50%}
 .dish img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}

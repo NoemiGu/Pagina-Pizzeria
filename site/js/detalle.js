@@ -22,7 +22,7 @@ function openDrawer(p, { fromHero = false } = {}) {
   $("#qVal").textContent = "1";
   const dImg = $("#dImg");
   dImg.style.display = fromHero ? "none" : "block";
-  if (!fromHero) { dImg.src = p.img || p.thumb; dImg.alt = `Pizza ${p.name}`; }
+  if (!fromHero) { dImg.removeAttribute("src"); dImg.src = p.img || p.thumb; dImg.alt = `Pizza ${p.name}`; skeleton(dImg); }   // sin src primero: no queda a la vista la pizza anterior
   const seg = $("#dSizes");
   seg.querySelectorAll("label").forEach(l => l.remove());
   ["25", "32", "38"].forEach(s => {

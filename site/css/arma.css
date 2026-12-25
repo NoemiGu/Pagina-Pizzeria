@@ -7,7 +7,9 @@
 .arma__visual{position:sticky;top:calc(var(--nav-h) + 16px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px}
 .arma__stage{position:relative;width:min(100%, 860px, 100svh - var(--nav-h) - 190px);min-width:min(100%,280px);aspect-ratio:1;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .arma__tabla{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.45);filter:brightness(.82) contrast(1.4) sepia(.14)}  /* el mármol, un poco más bajo que la pizza */
+.arma__tabla.sk{filter:none}
 .arma__pizza{position:absolute;inset:4.5%}
+.arma__pizza.sk{--sk:#c9a77c;--sk-hi:#dfc6a2;border-radius:50%}  /* silueta en tono masa */
 .arma__pizza::before{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 6px 26px 8px rgba(20,10,4,.55)}
 .arma__stage::after{content:"";position:absolute;inset:-1.6%;border-radius:50%;border:2px solid var(--fuego-hi);opacity:0;pointer-events:none;transition:opacity .2s}
 .arma__stage.is-over::after{opacity:1}
@@ -70,6 +72,7 @@
 .ficha label{display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .ficha__c{position:relative;width:76px;height:76px;padding:10px;border-radius:50%;background:var(--velo);border:1.5px solid var(--hair);transition:border-color .25s, background-color .25s, transform .25s var(--ease)}
 .ficha__c img{width:100%;height:100%}
+.chip img.sk,.ficha__c img.sk{--sk:#3a2e25;--sk-hi:#554538;border-radius:50%}
 .ficha label:hover .ficha__c{border-color:var(--marfil-3);transform:translateY(-2px)}
 .ficha__n{display:grid;place-items:center;min-height:36px;margin-top:4px;font-size:var(--fs-sm);line-height:1.2}
 .ficha__p{height:26px;font-size:var(--fs-sm);line-height:24px;color:var(--marfil-3);font-variant-numeric:tabular-nums}

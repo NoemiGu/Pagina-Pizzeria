@@ -34,4 +34,5 @@ $("#stores").innerHTML = D.stores.map(s => `<article class="store" aria-labelled
         </div>
       </div>
     </div></article>`).join("");
+$$(".store__frame img").forEach(i => skeleton(i));
 $("#footLinks").innerHTML = `${PEDIDOS ? `<a href="${D.order}" target="_blank" rel="noopener">Pedir en línea</a>` : ""}<a href="${D.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${D.facebook}" target="_blank" rel="noopener">Facebook</a>`;
